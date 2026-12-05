@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Try a live demo of the 24/7 Bangla chatbot that answers price, size and delivery questions and takes orders.">
+<meta property="og:title" content="Live chatbot demo for your shop · ScaleItUp BD">
+<meta property="og:description" content="Answers price, size and delivery questions in Bangla and takes orders 24/7. Try it now.">
+<meta property="og:image" content="https://scaleitupbd.pages.dev/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<title>Chatbot demo · ScaleItUp BD</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:#0b0d12;color:#e9ecf2;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:20px 12px}
+.top{max-width:440px;width:100%;margin-bottom:12px;font-size:13px;color:#9aa3b2;text-align:center;line-height:1.5}
+.top b{color:#fff}
+.phone{max-width:440px;width:100%;flex:1;max-height:760px;background:#151922;border:1px solid #252b38;border-radius:22px;display:flex;flex-direction:column;overflow:hidden}
+.head{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid #252b38;background:#1a1f2b}
+.av{width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,#ff7a59,#ffb347);display:grid;place-items:center;font-weight:800;color:#111}
+.head h1{font-size:16px}.head p{font-size:12px;color:#5fd38d}
+.msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:10px 13px;border-radius:16px;font-size:14.5px;line-height:1.45;white-space:pre-line}
+.bot{background:#232a38;align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:#3d7cff;align-self:flex-end;border-bottom-right-radius:4px;color:#fff}
+.card{background:#1d2330;border:1px solid #2b3344;border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center;align-self:flex-start;max-width:82%}
+.ph{width:54px;height:54px;border-radius:10px;flex:none;display:grid;place-items:center;font-size:24px}
+.card b{display:block;font-size:14px}.card span{font-size:13px;color:#9aa3b2}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+.chips button{background:#1d2330;border:1px solid #33405a;color:#cfe0ff;border-radius:999px;padding:7px 12px;font-size:13px;cursor:pointer}
+form{display:flex;gap:8px;padding:12px;border-top:1px solid #252b38}
+input{flex:1;background:#0f131a;border:1px solid #2b3344;border-radius:999px;padding:11px 15px;color:#fff;font-size:15px;outline:none}
+form button{background:#3d7cff;border:0;color:#fff;border-radius:999px;padding:0 18px;font-weight:700;cursor:pointer}
+.foot{max-width:440px;width:100%;margin-top:12px;text-align:center;font-size:13px;color:#9aa3b2}
+.foot a{color:#ffb347;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="top"><b id="shopTop">your shop</b>-এর জন্য বানানো <b>লাইভ ডেমো</b>। কাস্টমারের মতো বাটনে চাপুন বা বাংলায় লিখুন।<br><span style="opacity:.75">Live demo by ScaleItUp BD · prices and packages here are samples, we set your real ones</span></div>
+<div class="phone">
+  <div class="head"><div class="av" id="av">S</div><div><h1 id="shopName">Shop</h1><p>● Typically replies instantly</p></div></div>
+  <div class="msgs" id="msgs"></div>
+  <div class="chips" id="chips"></div>
+  <form id="f"><input id="i" placeholder="মেসেজ লিখুন…" autocomplete="off"><button>Send</button></form>
+</div>
+<div class="foot">Want this on your page? <a href="https://wa.me/8801601227435?text=Hi%20ScaleItUp%20BD%2C%20I%20saw%20the%20chatbot%20demo">WhatsApp ScaleItUp BD</a></div>
+<script>
+const q=new URLSearchParams(location.search);
+const shop=(q.get('shop')||'Your Shop').slice(0,40);
+const insideDhaka=+q.get('dhaka')||70, outside=+q.get('outside')||130;
+const type=(q.get('type')||'shop').toLowerCase();
+const colors=['#ff7a59','#8b5cf6','#22c55e','#3b82f6','#ec4899'];
+const defaults={food:[{n:'Kacchi Biryani (1:1)',p:350,e:'🍛',c:'#ff7a59'},{n:'Morog Polao',p:280,e:'🍗',c:'#8b5cf6'},{n:'Beef Tehari',p:220,e:'🥘',c:'#22c55e'},{n:'Borhani',p:60,e:'🥛',c:'#3b82f6'}],
+parlour:[{n:'Bridal makeup (full)',p:15000,e:'👰',c:'#ec4899'},{n:'Holud makeup',p:6000,e:'🌼',c:'#ff7a59'},{n:'Party makeup',p:2500,e:'💄',c:'#8b5cf6'},{n:'Hydra facial',p:1800,e:'✨',c:'#22c55e'},{n:'Haircut & style',p:800,e:'💇',c:'#3b82f6'}]};
+defaults.cake=[{n:'Chocolate Cake',p:600,e:'🎂',c:'#8b5cf6'},{n:'Vanilla Cake',p:500,e:'🍰',c:'#ff7a59'},{n:'Red Velvet Cake',p:750,e:'❤️',c:'#ec4899'},{n:'Black Forest Cake',p:650,e:'🍫',c:'#3b82f6'},{n:'Custom Design Cake',p:900,e:'✨',c:'#22c55e'}];
+const em={food:'🍽️',parlour:'💄',shop:'👗',cake:'🎂'}[type]||'👗';
+const kw=n=>{n=n.toLowerCase();return /cake|pastry/.test(n)?'🎂':/burger/.test(n)?'🍔':/pizza/.test(n)?'🍕':/biryani|kacchi|polao|tehari/.test(n)?'🍛':/coffee|latte/.test(n)?'☕':/noodle|ramen/.test(n)?'🍜':/pasta/.test(n)?'🍝':/brownie|cookie/.test(n)?'🍪':/chicken|wings/.test(n)?'🍗':/shake|tea|borhani|lassi/.test(n)?'🥤':em};
+const products=(q.get('items')?q.get('items').split('|').map((s,k)=>{const [n,p]=s.split(':');return{n:n.trim(),p:+p||1250,e:kw(n),c:colors[k%5]}}):defaults[type]||[
+ {n:'Cotton 3-piece',p:1450,e:'👗',c:'#ff7a59'},
+ {n:'Printed kurti',p:890,e:'👚',c:'#8b5cf6'},
+ {n:'Georgette party dress',p:2350,e:'✨',c:'#22c55e'},
+ {n:'Drop-shoulder tee',p:550,e:'👕',c:'#3b82f6'}]).slice(0,6);
+document.title=shop+' · Chatbot demo';
+shopName.textContent=shop;shopTop.textContent=shop;av.textContent=shop[0].toUpperCase();
+const M=document.getElementById('msgs');
+let state=null,order={};
+const say=(t,who='bot')=>{const d=document.createElement('div');d.className='m '+who;d.textContent=t;M.appendChild(d);M.scrollTop=1e9};
+const card=p=>{const d=document.createElement('div');d.className='card';d.innerHTML=`<div class="ph" style="background:${p.c}33">${p.e}</div><div><b></b><span>৳${p.p} · ${type==='food'?'Ready in 20–30 min':type==='cake'?'per pound · 1 day notice':type==='parlour'?'Book in advance':'Sizes M, L, XL · In stock'}</span></div>`;d.querySelector('b').textContent=p.n;M.appendChild(d);M.scrollTop=1e9};
+const chips=a=>{const c=document.getElementById('chips');c.innerHTML='';a.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>send(t);c.appendChild(b)})};
+const botSay=(t,ch)=>setTimeout(()=>{say(t);if(ch)chips(ch)},450);
+const main=type==='cake'?['কেক ও দাম','কেক অর্ডার','ডেলিভারি','কত আগে অর্ডার?']:type==='food'?['মেনু ও দাম','অর্ডার করব','ডেলিভারি চার্জ','আজ খোলা?']:type==='parlour'?['প্যাকেজ ও দাম','বুকিং দিব','Bridal','সময় ও লোকেশন']:['দাম কত?','Size chart','Delivery charge','অর্ডার করব'];
+const has=(t,w)=>w.some(x=>t.includes(x));
+function reply(t){
+ const l=t.toLowerCase();
+ if(type==='parlour')return parlour(t,l);
+ if(type==='cake')return cake(t,l);
+ if(type==='food'&&state==='size'){order.s=(t.match(/\d+/)||['1'])[0]+' জন';state='addr';chips([]);return botSay('ডেলিভারি নাকি পিকআপ? নাম, ফোন আর ঠিকানা লিখে দিন 📦 (পিকআপ হলে শুধু নাম আর ফোন)')}
+ if(type==='food'&&has(l,['delivery','ডেলিভারি','charge','চার্জ']))return botSay(`🛵 নারায়ণগঞ্জ শহরের ভেতরে ডেলিভারি ৳${+q.get('dc')||50}, ৩০-৪৫ মিনিট।\nপিকআপ করলে কোনো চার্জ নেই।`,main);
+ if(type==='food'&&has(l,['khola','খোলা','open','somoy','সময়']))return botSay('হ্যাঁ, আজ খোলা ✅ সকাল ১১টা – রাত ১১টা। আগে থেকে অর্ডার দিলে গিয়ে রেডি প্যাকেট নিয়ে যেতে পারবেন।',main);
+ if(state==='pick'){const k=products.findIndex((p,j)=>l.includes(String(j+1))||l.includes(p.n.toLowerCase()));if(k<0)return botSay('Number ta din please (1-'+products.length+') 🙏');order.p=products[k];state='size';if(type==='food')return botSay(order.p.n+' — কয় প্লেট লাগবে?',['1','2','3','4']);return botSay(order.p.n+' — ভালো পছন্দ! কোন সাইজ? (M / L / XL)',['M','L','XL'])}
+ if(state==='size'){order.s=(t.match(/xl|l|m/i)||['M'])[0].toUpperCase();state='addr';chips([]);return botSay('নাম, ফোন নম্বর আর পুরো ঠিকানা একসাথে লিখে দিন 📦')}
+ if(state==='addr'&&type==='food'){state=null;const qn=parseInt(order.s)||1;const sub=order.p.p*qn;const pick=has(l,['pickup','pick up','পিকআপ','nibo','নিব']);const dc=pick?0:(+q.get('dc')||50);const no='#'+(Math.floor(Math.random()*9000)+1000);
+  return botSay(`✅ অর্ডার কনফার্ম! ${no}\n\n${order.p.n} × ${qn} — ৳${sub}\n${pick?'পিকআপ — ডেলিভারি চার্জ নেই':'ডেলিভারি — ৳'+dc}\nমোট: ৳${sub+dc}\n\n${pick?'২০-৩০ মিনিটে রেডি থাকবে, এসে নাম বললেই প্যাকেট পেয়ে যাবেন।':'৩০-৪৫ মিনিটের মধ্যে পৌঁছে যাবে।'} অর্ডারটা ${shop}-এর কিচেনে চলে গেছে 🍽️`,main)}
+ if(state==='addr'){order.a=t;state=null;const dhaka=has(l,['dhaka','ঢাকা','mirpur','uttara','dhanmondi','gulshan','banani','mohammadpur','badda']);const dc=dhaka?insideDhaka:outside;const no='#'+(Math.floor(Math.random()*9000)+1000);
+  return botSay(`✅ অর্ডার কনফার্ম! ${no}\n\n${order.p.n} (${order.s}) — ৳${order.p.p}\nডেলিভারি (${dhaka?'ঢাকার ভেতরে':'ঢাকার বাইরে'}) — ৳${dc}\nমোট: ৳${order.p.p+dc} (ক্যাশ অন ডেলিভারি)\n\nঅর্ডারটা ${shop}-এর অর্ডার শিটে চলে গেছে। ২-৩ দিনের মধ্যে ডেলিভারি হবে। ধন্যবাদ! 💛`,main)}
+ if(has(l,['order','অর্ডার','nibo','নিব','kinbo','buy'])){state='pick';setTimeout(()=>{say('কোনটা নিতে চান? নম্বর লিখুন:');products.forEach((p,j)=>say((j+1)+'. '+p.n+' — ৳'+p.p))},400);return chips(products.map((p,j)=>String(j+1)))}
+ if(has(l,['dam','দাম','price','koto','কত','prize','মেনু','menu'])){botSay('আমাদের এখনকার কালেকশন 👇');setTimeout(()=>{products.forEach(card);say('কোনটা পছন্দ হলে "অর্ডার করব" লিখুন 😊');chips(main)},700);return}
+ if(has(l,['size','সাইজ','chart','মাপ']))return botSay('সাইজ চার্ট (বুক / লম্বা):\nM — 38" / 40"\nL — 40" / 41"\nXL — 42" / 42"\n\nকনফিউজড হলে আপনার উচ্চতা আর ওজন বলুন, সাইজ সাজেস্ট করে দিব।',main);
+ if(has(l,['delivery','ডেলিভারি','charge','চার্জ','shipping','koy din','কয় দিন']))return botSay(`🚚 ঢাকার ভেতরে ৳${insideDhaka} (১-২ দিন)\nঢাকার বাইরে ৳${outside} (২-৪ দিন)\nক্যাশ অন ডেলিভারি আছে, অগ্রিম লাগবে না।`,main);
+ if(has(l,['hi','hello','salam','সালাম','assalam','হ্যালো','hey']))return botSay(`ওয়ালাইকুম আসসালাম! ${shop}-এ স্বাগতম 👋 কী দেখতে চান?`,main);
+ if(has(l,['stock','আছে','ache','available']))return botSay('সবগুলো প্রোডাক্ট এখন স্টকে আছে ✅ কোনটা চান?',main);
+ if(has(l,['exchange','return','ফেরত','বদল']))return botSay('সাইজ না মিললে ৩ দিনের মধ্যে এক্সচেঞ্জ করা যাবে (ডেলিভারি চার্জ প্রযোজ্য)।',main);
+ botSay('বুঝতে পারিনি 😅 নিচের অপশন থেকে বেছে নিন, অথবা লিখে রাখুন — আমাদের টিম শীঘ্রই রিপ্লাই দিবে।',main);
+}
+
+
+let ck={};
+function cake(t,l){
+ if(state==='ck'){const k=products.findIndex((p,j)=>l.includes(String(j+1))||l.includes(p.n.toLowerCase()));if(k<0)return botSay('কেকের নম্বর দিন (1-'+products.length+') 🙏');ck.p=products[k];state='lb';return botSay(ck.p.n+' 🎂 কত পাউন্ড লাগবে?',['1 lb','2 lb','3 lb','4 lb'])}
+ if(state==='lb'){ck.lb=parseInt(t)||2;state='msg';return botSay('কেকের উপর কী লেখা থাকবে? (যেমন: Happy Birthday Riya) — না চাইলে "না" লিখুন',['Happy Birthday','না'])}
+ if(state==='msg'){ck.m=/^(না|na|no)$/i.test(t.trim())?'':t;state='date';return botSay('কবে লাগবে? তারিখ আর সময় লিখুন (যেমন: ২০ ডিসেম্বর, সন্ধ্যা ৬টা)\nডিজাইনের রেফারেন্স ছবি থাকলে পরে পাঠাতে পারবেন 📸')}
+ if(state==='date'){ck.d=t;state='who';return botSay('নাম, ফোন নম্বর দিন, আর ডেলিভারি নাকি পিকআপ লিখুন 📦')}
+ if(state==='who'){state=null;const no='#C'+(Math.floor(Math.random()*900)+100);const tot=ck.p.p*ck.lb;const adv=Math.round(tot*0.5/10)*10;
+  return botSay(`✅ কেক অর্ডার নেওয়া হয়েছে ${no}\n\n${ck.p.n} · ${ck.lb} পাউন্ড — ৳${tot}${ck.m?'\nলেখা: "'+ck.m+'"':''}\nকবে: ${ck.d}\nঅর্ডার কনফার্ম করতে অগ্রিম ৳${adv} (বিকাশ)\n\nসব ডিটেইল লিখিতভাবে ${shop}-এর কিচেনে চলে গেছে, তাই ভুল কেক যাওয়ার চান্স নেই। ডেলিভারির আগের দিন রিমাইন্ডার পাবেন 🔔`,main)}
+ if(has(l,['order','অর্ডার','nibo','নিব','বানাতে']))return void(state='ck',setTimeout(()=>{say('কোন কেক নিবেন? নম্বর লিখুন:');products.forEach((p,j)=>say((j+1)+'. '+p.n+' — ৳'+p.p+'/পাউন্ড'))},400),chips(products.map((p,j)=>String(j+1))));
+ if(has(l,['dam','দাম','price','koto','কত','কেক ও','menu','মেনু'])&&!has(l,['আগে'])){botSay('আমাদের কেক (প্রতি পাউন্ড) 👇');setTimeout(()=>{products.forEach(card);say('অর্ডার দিতে "কেক অর্ডার" চাপুন 😊');chips(main)},700);return}
+ if(has(l,['আগে','advance','notice','koto din']))return botSay('সাধারণ কেক ১ দিন আগে, কাস্টম ডিজাইন কেক ২-৩ দিন আগে অর্ডার দিন। অগ্রিম ৫০% দিলে অর্ডার কনফার্ম হয়।',main);
+ if(has(l,['delivery','ডেলিভারি']))return botSay('🛵 নারায়ণগঞ্জ শহরে ডেলিভারি ৳৬০-১০০ (এলাকা অনুযায়ী)। দোকান থেকে পিকআপ ফ্রি।',main);
+ if(has(l,['hi','hello','salam','সালাম','assalam']))return botSay(`ওয়ালাইকুম আসসালাম! ${shop}-এ স্বাগতম 🎂 কী কেক লাগবে?`,main);
+ botSay('বুঝতে পারিনি 😅 নিচের অপশন থেকে বেছে নিন, বা লিখে রাখুন, আমাদের টিম শীঘ্রই রিপ্লাই দিবে।',main);
+}
+let bk={};
+function parlour(t,l){
+ if(state==='pk'){const k=products.findIndex((p,j)=>l.includes(String(j+1))||l.includes(p.n.toLowerCase()));if(k<0)return botSay('প্যাকেজ নম্বর দিন (1-'+products.length+') 🙏');bk.p=products[k];state='date';return botSay(bk.p.n+' 💖 কোন তারিখে আর কয়টায় আসতে চান? (যেমন: ১৮ ডিসেম্বর, বিকাল ৪টা)')}
+ if(state==='date'){bk.d=t;state='who';return botSay('ঠিক আছে! আপনার নাম আর ফোন নম্বর দিন। চাইলে পছন্দের লুকের একটা ছবিও পাঠাতে পারেন 📸')}
+ if(state==='who'){state=null;const no='#B'+(Math.floor(Math.random()*900)+100);const adv=bk.p.p>=5000?Math.round(bk.p.p*0.3):0;
+  return botSay(`✅ বুকিং রিকোয়েস্ট নেওয়া হয়েছে ${no}\n\n${bk.p.n} — ৳${bk.p.p}\nসময়: ${bk.d}\n${adv?'স্লট কনফার্ম করতে অগ্রিম ৳'+adv+' (বিকাশ)\n':''}\n${shop}-এর টিম ১০ মিনিটের মধ্যে কনফার্ম করবে। আগের দিন রিমাইন্ডার পাঠানো হবে 🔔`,main)}
+ if(has(l,['book','বুক','বুকিং','appointment']))return void(state='pk',setTimeout(()=>{say('কোন সার্ভিস নিতে চান? নম্বর লিখুন:');products.forEach((p,j)=>say((j+1)+'. '+p.n+' — ৳'+p.p))},400),chips(products.map((p,j)=>String(j+1))));
+ if(has(l,['dam','দাম','price','package','প্যাকেজ','koto','কত'])){botSay('আমাদের সার্ভিস ও প্যাকেজ 👇');setTimeout(()=>{products.forEach(card);say('পছন্দ হলে "বুকিং দিব" লিখুন 😊');chips(main)},700);return}
+ if(has(l,['bridal','ব্রাইডাল','biye','বিয়ে','holud','হলুদ']))return botSay('👰 Bridal প্যাকেজে আছে: মেকআপ, হেয়ার স্টাইল, শাড়ি/লেহেঙ্গা ড্রেপিং, ফলস ল্যাশ। বিয়ের সিজনে স্লট দ্রুত শেষ হয়ে যায়, তাই ২-৩ সপ্তাহ আগে বুকিং দিন। Trial session ও আছে।',['বুকিং দিব','প্যাকেজ ও দাম']);
+ if(has(l,['somoy','সময়','location','লোকেশন','kothay','কোথায়','open','খোলা']))return botSay('🕘 প্রতিদিন সকাল ১০টা – রাত ৮টা\n📍 চাষাড়া, নারায়ণগঞ্জ\nশুধুমাত্র মহিলাদের জন্য।',main);
+ if(has(l,['hi','hello','salam','সালাম','assalam']))return botSay(`ওয়ালাইকুম আসসালাম! ${shop}-এ স্বাগতম 💖 কী জানতে চান?`,main);
+ botSay('বুঝতে পারিনি 😅 নিচের অপশন থেকে বেছে নিন — বা লিখে রাখুন, আমাদের টিম শীঘ্রই রিপ্লাই দিবে।',main);
+}
+function send(t){t=t.trim();if(!t)return;say(t,'me');chips([]);reply(t)}
+f.onsubmit=e=>{e.preventDefault();send(i.value);i.value=''};
+say(type==='cake'?`আসসালামু আলাইকুম! ${shop}-এ স্বাগতম 🎂\nকেকের দাম দেখতে বা কাস্টম কেক অর্ডার দিতে নিচে চাপুন।`:type==='parlour'?`আসসালামু আলাইকুম! ${shop}-এ স্বাগতম 💖\nআমি ২৪ ঘণ্টা আছি — প্যাকেজ, দাম জানতে বা অ্যাপয়েন্টমেন্ট বুক করতে নিচে চাপুন।`:type==='food'?`আসসালামু আলাইকুম! ${shop}-এ স্বাগতম 🍽️\nমেনু দেখতে বা আগে থেকে অর্ডার দিতে নিচে চাপুন।`:`আসসালামু আলাইকুম! ${shop}-এ স্বাগতম 👋\nআমি ২৪ ঘণ্টা আছি — দাম, সাইজ, ডেলিভারি জানতে বা অর্ডার করতে নিচে চাপুন।`);chips(main);
+</script>
+</body>
+</html>

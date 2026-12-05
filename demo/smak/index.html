@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SMAK · Burgers, pizza & more in Chashara (demo by ScaleItUp BD)</title>
+<meta name="description" content="Demo website and ordering system built for SMAK, Chashara, Narayanganj by ScaleItUp BD.">
+<meta name="theme-color" content="#0e0d0c">
+<meta property="og:title" content="SMAK · Order online, book a table, plan a party">
+<meta property="og:description" content="A full demo website and ordering system built for SMAK by ScaleItUp BD.">
+<meta property="og:image" content="https://scaleitupbd.pages.dev/og.jpg">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo" id="demoBar">Demo built for SMAK by <a href="https://scaleitupbd.pages.dev">ScaleItUp BD</a>. Not the official SMAK site; orders and bookings stay on this device.</div>
+
+<header id="hdr"><div class="bar">
+  <a class="logo" href="#/">SMAK<span>.</span></a>
+  <span class="open" id="openTag"></span>
+  <nav class="links" id="links">
+    <a href="#/menu" data-k="nav_menu">Menu</a>
+    <a href="#/deals" data-k="nav_deals">Deals</a>
+    <a href="#/book" data-k="nav_book">Book a table</a>
+    <a href="#/party" data-k="nav_party">Parties & catering</a>
+    <a href="#/about" data-k="nav_about">About</a>
+  </nav>
+  <div class="sp"></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">বাংলা</button>
+  <a class="ghost" href="#/track" data-k="track">Track order</a>
+  <button class="cartbtn" onclick="openCart()"><span data-k="cart">Cart</span> <b id="cc">0</b></button>
+  <button class="burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button>
+</div></header>
+
+<div id="tableBar" class="tablebar" hidden></div>
+<div id="app"></div>
+
+<footer id="ftr">
+  <div class="fgrid">
+    <div><div class="logo">SMAK<span>.</span></div><p class="mut" data-k="tagline">Straight outta Narayanganj.</p></div>
+    <div><b data-k="visit">Visit</b><p class="mut">MD Square, BB Road, Chashara<br>Narayanganj 1400</p></div>
+    <div><b data-k="hours">Hours</b><p class="mut">Sat–Thu 12 PM – 11 PM<br>Fri 3 PM – 11 PM</p></div>
+    <div><b data-k="contact">Contact</b><p class="mut">01735-080701<br><a href="https://www.facebook.com/smakqsr/" target="_blank" rel="noopener">facebook.com/smakqsr</a></p></div>
+  </div>
+  <p class="built">Website & ordering system by <a href="https://scaleitupbd.pages.dev">ScaleItUp BD</a> · <a href="#/admin">Staff login</a></p>
+</footer>
+
+<div class="fab" id="fab"><button class="cartbtn wide" onclick="openCart()"><span data-k="viewcart">View cart</span> · <span id="fabTot">৳0</span> <b id="cc2">0</b></button></div>
+
+<div class="drawer" id="drawer"><div class="shade" onclick="closeCart()"></div><div class="panel">
+  <div class="ph"><h3 id="ptitle">Your order</h3><button class="x" onclick="closeCart()">×</button></div>
+  <div class="pb" id="pb"></div>
+  <div class="sum" id="sum"></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="shade" onclick="closeModal()"></div><div class="mbox" id="mbox"></div></div>
+
+<button class="chatfab" id="chatfab" onclick="toggleChat()">💬</button>
+<div class="chat" id="chat">
+  <div class="chead"><div class="cav">S</div><div><b>SMAK</b><small>● <span data-k="replies">Replies instantly</span></small></div><button class="x" onclick="toggleChat()">×</button></div>
+  <div class="cmsgs" id="cmsgs"></div>
+  <div class="cchips" id="cchips"></div>
+  <form class="cform" onsubmit="event.preventDefault();chatSend(cin.value);cin.value=''"><input id="cin" placeholder="Type a message…" autocomplete="off"><button>➤</button></form>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
