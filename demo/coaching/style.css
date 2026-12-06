@@ -134,3 +134,9 @@ footer{border-top:1px solid var(--line);margin-top:40px;padding:30px 18px 26px}
 .mcard .stats{grid-template-columns:1fr 1fr}
 textarea.f{resize:vertical}
 .badge.b-ok{background:#0f2e1a;color:#5be38a}.badge.b-warn{background:#3a2a07;color:#fbbf24}.badge.b-bad{background:#3a1010;color:#f87171}.badge.b-new{background:#10223a;color:#7cb8ff}
+
+.vok{margin-top:16px;background:#0f2e1a;border:1px solid #1f5d36;border-radius:16px;padding:16px;text-align:center}.vok .row{text-align:left}
+.vbad{margin-top:16px;background:#3a1010;border:1px solid #7f1d1d;border-radius:16px;padding:16px;color:#fca5a5}
+.hero>div,.split>div{min-width:0}
+h1,h2{overflow-wrap:anywhere}
+@media(max-width:400px){h1{font-size:32px;letter-spacing:-1.4px}.logo{font-size:18px}.bar{gap:8px;padding:10px 12px}.bar .btn.sm{padding:8px 10px;font-size:12.5px}.wrap{padding:0 14px}.eyebrow{letter-spacing:.08em}.lead{font-size:16px}.facts{gap:18px}.facts b{font-size:22px}}

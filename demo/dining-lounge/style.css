@@ -226,3 +226,10 @@ body.has-fab .chatfab{bottom:88px}
 .callrow{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--bg2);margin-top:6px}
 .callrow.late{background:#3a1414;box-shadow:inset 0 0 0 1px var(--bad)}
 .tablebar[hidden]{display:none}
+
+.ticket.late{border-color:var(--bad)!important;box-shadow:0 0 0 1px var(--bad),0 10px 30px rgba(255,93,93,.15)}
+.latetag{background:var(--bad);color:#fff;font-weight:800;font-size:12px;border-radius:8px;padding:4px 8px;margin-bottom:8px;display:inline-block}
+.fb button{background:none;border:1px solid var(--line);border-radius:10px;padding:6px 9px;margin:6px 4px 0 0;color:var(--acc2);font-size:13px}
+.fbrow{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px}.fbrow:last-child{border:0}.fbrow b{color:var(--acc2)}
+.fbrow.bad{background:rgba(255,93,93,.07)}
+@media(max-width:560px){.fbrow{grid-template-columns:1fr}}
