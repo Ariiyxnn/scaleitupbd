@@ -10,3 +10,5 @@ RewriteRule ^demo/sumaiya/?$ /demo/?type=food&shop=Sumaiya\%20Biryani\%20House [
 RewriteRule ^smak/?$ /demo/smak/ [R=302,L]
 RewriteRule ^demo/smilezone/?$ /demo/smile-zone/ [R=302,L]
 RewriteRule ^demo/xenith$ /demo/xenith/ [R=302,L]
+RewriteRule ^demo/dininglounge/?$ /demo/dining-lounge/ [R=302,L]
+RewriteRule ^demo/gym/?$ /demo/powerhouse/ [R=302,L]
