@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Cross Fit Narayanganj · Chashara (demo by ScaleItUp BD)</title>
+<meta name="description" content="Demo website and membership system built for The Cross Fit Narayanganj, Chashara, Narayanganj by ScaleItUp BD.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="The Cross Fit Narayanganj · Join online, renew with bKash, never miss a due">
+<meta property="og:description" content="A demo website and membership system built for The Cross Fit Narayanganj by ScaleItUp BD.">
+<meta property="og:image" content="https://scaleitupbd.com/og.jpg">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo">Demo built for The Cross Fit Narayanganj by <a href="https://scaleitupbd.com">ScaleItUp BD</a>. Not the official site; sample prices, and all data stays on this device.</div>
+<header><div class="bar">
+  <a class="logo" href="#/">CROSS<span>FIT</span></a>
+  <span class="open" id="openTag"></span>
+  <nav class="links" id="links">
+    <a href="#/plans">Plans</a><a href="#/trial">Free trial</a><a href="#/member">My membership</a><a href="#/about">Location</a>
+  </nav>
+  <div class="sp"></div>
+  <a class="btn sm" href="#/join">Join now</a>
+  <button class="burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button>
+</div></header>
+<div id="app"></div>
+<footer>
+  <div class="fgrid">
+    <div><div class="logo">CROSS<span>FIT</span></div><p class="mut">Strength.</p></div>
+    <div><b>Visit</b><p class="mut">B B Road, Balur Math<br>Narayanganj</p></div>
+    <div><b>Hours</b><p class="mut">Sat–Thu 8 AM – 11 PM<br>Friday closed</p></div>
+    <div><b>Contact</b><p class="mut">01672-737373</p></div>
+  </div>
+  <p class="built">Website & membership system by <a href="https://scaleitupbd.com">ScaleItUp BD</a> · <a href="#/admin">Staff login</a></p>
+</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
