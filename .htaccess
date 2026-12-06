@@ -1,0 +1,12 @@
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+RewriteCond %{HTTP_HOST} ^www\.scaleitupbd\.com$ [NC]
+RewriteRule ^ https://scaleitupbd.com%{REQUEST_URI} [L,R=301]
+RewriteRule ^demo/aklima/?$ /demo/?type=parlour&shop=Aklima's\%20Beauty\%20Parlour [R=302,L,NE]
+RewriteRule ^demo/soniya-taniya/?$ /demo/?type=parlour&shop=Soniya\%20\%26\%20Taniya\%20Beauty\%20Parlour [R=302,L,NE]
+RewriteRule ^demo/paris-baguette/?$ /demo/?type=cake&shop=Paris\%20Baguette [R=302,L,NE]
+RewriteRule ^demo/sumaiya/?$ /demo/?type=food&shop=Sumaiya\%20Biryani\%20House [R=302,L,NE]
+RewriteRule ^smak/?$ /demo/smak/ [R=302,L]
+RewriteRule ^demo/smilezone/?$ /demo/smile-zone/ [R=302,L]
+RewriteRule ^demo/xenith$ /demo/xenith/ [R=302,L]
