@@ -210,7 +210,7 @@ function chatSend(x){x=(x||'').trim();if(!x)return;cm(x,'u');$('cchips').innerHT
 
 /* ---------- admin ---------- */
 let adminTab='orders',lastSeen=0,authed=(()=>{try{return sessionStorage.getItem('tdl_admin')==='1'}catch(e){return false}})();
-function pageAdmin(){if(!authed)return `<div class="wrap"><div class="login"><div class="logo" style="font-size:34px">Dining<span>Lounge</span></div><p class="mut" style="margin:8px 0 18px">Staff dashboard</p><form onsubmit="event.preventDefault();login()"><input class="f" id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:20px;letter-spacing:.3em"><button class="go">Log in</button></form><p class="note">Demo PIN: <b>1234</b></p></div></div>`;
+function pageAdmin(){if(!authed)return `<div class="wrap"><div class="login"><div class="logo" style="font-size:34px">Dining<span>Lounge</span></div><p class="mut" style="margin:8px 0 18px">Staff dashboard</p><form onsubmit="event.preventDefault();login()"><input class="f" id="pin" type="password" inputmode="numeric" placeholder="PIN" value="1234" style="text-align:center;font-size:20px;letter-spacing:.3em"><button class="go">Log in</button></form><p class="note">Demo PIN <b>1234</b> is already filled in. Just tap Log in.</p></div></div>`;
  const newN=DB.orders.filter(o=>o.status==='new').length,bk=DB.bookings.filter(b=>b.status==='pending').length;
  const tabs=[['orders','🧾 Live orders',newN],['bookings','📅 Bookings',bk],['menu','🍲 Menu & stock'],['offers','🏷️ Offers'],['customers','👥 Customers'],['insights','📈 Insights'],['qr','🔳 Table QR codes']];
  return `<div class="wrap"><div class="admin"><div class="side">${tabs.map(([k,l,n])=>`<button class="${adminTab===k?'on':''}" onclick="adminTab='${k}';route()">${l}${n?`<i>${n}</i>`:''}</button>`).join('')}<button onclick="logout()">↩ Log out</button></div><div id="adm">${adminBody()}</div></div></div>`}
@@ -258,7 +258,7 @@ function seed(){if(S.get('seeded',false))return;S.set('calls',[{id:1,table:'7',k
 function route(soft){const h=location.hash||'#/';const [,p,arg]=h.split('/');let html;const y=scrollY;
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+(p||'')));document.body.classList.remove('nav-open');
  const isAdmin=p==='admin';$('ftr').style.display=isAdmin?'none':'';$('chatfab').style.display=isAdmin?'none':'';if(isAdmin)$('chat').classList.remove('on');
- if(!p)html=pageHome();else if(p==='menu')html=pageMenu(arg&&decodeURIComponent(arg));else if(p==='deals')html=pageDeals();else if(p==='book')html=pageBook();else if(p==='party')html=pageParty();else if(p==='about')html=pageAbout();else if(p==='track')html=pageTrack(arg);else if(isAdmin)html=pageAdmin();else html=pageHome();
+ if(!p)html=pageHome();else if(p==='menu')html=pageMenu(arg&&decodeURIComponent(arg));else if(p==='deals')html=pageDeals();else if(p==='book')html=pageBook();else if(p==='party')html=pageParty();else if(p==='about')html=pageAbout();else if(p==='track')html=pageTrack(arg);else if(isAdmin){if(arg)adminTab=arg;html=pageAdmin()}else html=pageHome();
  if(soft&&p==='menu'&&$('menuBody')){const q=($('q')||{}).value;$('menuBody').innerHTML=menuBody(q&&q.trim().toLowerCase());badge();return}
  $('app').innerHTML=html;badge();
  if(soft)window.scrollTo(0,y);else{window.scrollTo(0,0);if(p==='menu'&&arg)setTimeout(()=>jump(decodeURIComponent(arg)),60)}
@@ -274,3 +274,11 @@ function callsPanel(){const open=(S.get('calls',[])).filter(c=>!c.done);const L=
  return `<div class="panelc calls"><h4>🔔 Table requests <span class="mut">${open.length}</span></h4>${open.length?open.map(c=>`<div class="callrow ${Date.now()-c.t>180000?'late':''}"><b>Table ${esc(c.table)}</b><span>${L[c.k]||c.k}</span><small class="mut">${ago(c.t)}</small><button class="btn sm" onclick="doneCall(${c.id})">Done</button></div>`).join(''):'<p class="mut" style="font-size:13px">No one is waiting. Requests from table QR codes show up here, and turn red after 3 minutes.</p>'}</div>`}
 seed();applyLang();hoursTag();setInterval(hoursTag,60000);route();
 setInterval(()=>{if(location.hash.startsWith('#/admin')&&authed&&adminTab==='orders'){const y=scrollY;$('adm').innerHTML=adminBody();window.scrollTo(0,y)}},30000);
+
+window.TOUR={name:'The Dining Lounge',color:'#b8862f',steps:[
+ ['Order as a guest at table 5','Scan-and-order from the table, no waiter needed','?table=5#/menu'],
+ ['Call a waiter or ask for the bill','Use the buttons in the green bar at the top','?table=5#/menu'],
+ ['Open the staff screen','Table requests turn red after 3 minutes','#/admin/orders'],
+ ['Print table QR codes','One code per table, ready to stick','#/admin/qr'],
+ ['See sales insights','Best sellers and daily sales','#/admin/insights']]};
+(function(){const s=document.createElement('script');s.src='../tour.js';document.body.appendChild(s)})();

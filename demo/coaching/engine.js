@@ -75,7 +75,7 @@ function pageContact(){return `<div class="wrap"><section class="split"><div><sp
 
 /* ---------- teacher / office dashboard ---------- */
 let tab='att',selB=B[0].id,authed=(()=>{try{return sessionStorage.getItem(C.key+'_admin')==='1'}catch(e){return false}})(),absent=new Set();
-function pageAdmin(){if(!authed)return `<div class="wrap"><div class="login"><div class="logo" style="font-size:28px">${C.logo}</div><p class="mut" style="margin:8px 0 18px">Teacher & office login</p><form onsubmit="event.preventDefault();login()"><input class="f" id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:20px;letter-spacing:.3em"><button class="go">Log in</button></form><p class="note">Demo PIN: <b>1234</b></p></div></div>`;
+function pageAdmin(){if(!authed)return `<div class="wrap"><div class="login"><div class="logo" style="font-size:28px">${C.logo}</div><p class="mut" style="margin:8px 0 18px">Teacher & office login</p><form onsubmit="event.preventDefault();login()"><input class="f" id="pin" type="password" inputmode="numeric" placeholder="PIN" value="1234" style="text-align:center;font-size:20px;letter-spacing:.3em"><button class="go">Log in</button></form><p class="note">Demo PIN <b>1234</b> is already filled in. Just tap Log in.</p></div></div>`;
  load();const dueN=DB.st.filter(s=>!paid(s)).length,newA=DB.adm.filter(a=>a.status==='new').length;
  const tabs=[['att','✅ Attendance'],['fees','💳 Fees',dueN],['tests','📝 Tests & results'],['adm','🎓 Admissions',newA],['st','👥 Students'],['notice','📌 Notices'],['sms','💬 SMS log']];
  return `<div class="wrap"><div class="admin"><div class="side">${tabs.map(([k,l,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';route(true)">${l}${n?`<i>${n}</i>`:''}</button>`).join('')}<button onclick="logout()">↩ Log out</button></div><div id="adm">${adminBody()}</div></div></div>`}
@@ -117,13 +117,25 @@ function seed(){if(S.get('seeded',false))return;const F=['Nafis','Riya','Tahsin'
  B.forEach((b,bi)=>[4,3,2,1].forEach((w,wi)=>{const marks={};DB.st.filter(s=>s.batch===b.id).forEach((s,j)=>marks[s.id]=Math.min(20,9+((j*7+wi*3+bi)%10)+(wi>1?1:0)));DB.tests.push({name:b.subj.split(',')[wi%b.subj.split(',').length].trim()+' test',batch:b.id,of:20,t:Date.now()-w*7*DAY,marks,pub:1})}));
  DB.adm=[{id:'A101',name:'Sajid Hossain',school:'Narayanganj High School',phone:'01812345671',batch:B[0].id,type:'Free class',t:Date.now()-3*3600e3,status:'new'},{id:'A102',name:'Tania Islam',school:'Morgan Girls School',phone:'01912345672',batch:B[1%B.length].id,type:'Enrol',t:Date.now()-DAY,status:'new'},{id:'A103',name:'Hasib Rahman',school:'Govt. Tolaram College',phone:'01612345673',batch:B[2%B.length].id,type:'Free class',t:Date.now()-3*DAY,status:'enrolled'}];
  DB.notices=[{text:`${monthName()} fees are due by the 10th. Pay with bKash from the parent portal.`,t:Date.now()-4*DAY},{text:'Monthly model test this Saturday for all batches. Bring your admit card.',t:Date.now()-2*DAY},{text:C.notice||'New batch starting next week. Book a free class to try it.',t:Date.now()-DAY}];
- ['st','att','tests','fees','adm','notices'].forEach(save);S.set('seeded',true)}
+ const tk0=dkey(Date.now());DB.att[tk0]={};B.slice(1).forEach(b=>{DB.att[tk0][b.id]=DB.st.filter(s=>s.batch===b.id).filter((s,j)=>j===2||j===5).map(s=>s.id)});
+ Object.entries(DB.att[tk0]).forEach(([bid,ids])=>ids.forEach(id=>{const s=DB.st.find(x=>x.id===id);DB.sms.push({to:s.phone,body:`${C.short}: ${s.name.split(' ')[0]} was absent today (${batch(bid).name}). Please call ${C.phone} if this is unexpected.`,t:Date.now()-2*3600e3})}));
+ DB.tests.filter(t=>Date.now()-t.t<8*DAY).forEach(t=>Object.keys(t.marks).slice(0,3).forEach(id=>{const s=DB.st.find(x=>x.id===id);DB.sms.unshift({to:s.phone,body:`${C.short}: ${s.name.split(' ')[0]} got ${t.marks[id]}/${t.of} in ${t.name} (rank ${rank(t,id)} of ${Object.keys(t.marks).length}).`,t:t.t+3600e3})}));
+ DB.sms.sort((a,b)=>a.t-b.t);
+ ['st','att','tests','fees','adm','notices','sms'].forEach(save);S.set('seeded',true)}
 
 /* ---------- router ---------- */
 function route(soft){const h=location.hash.slice(2),i=h.indexOf('/'),p=i<0?h:h.slice(0,i),arg=i<0?'':decodeURIComponent(h.slice(i+1));document.body.classList.remove('nav-open');
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+p));const y=scrollY;
- $('app').innerHTML=!p?pageHome():p==='courses'?pageCourses():p==='admission'?pageAdmission(arg):p==='results'?pageResults():p==='parent'?pageParent(arg):p==='contact'?pageContact():p==='admin'?pageAdmin():pageHome();
+ $('app').innerHTML=!p?pageHome():p==='courses'?pageCourses():p==='admission'?pageAdmission(arg):p==='results'?pageResults():p==='parent'?pageParent(arg):p==='contact'?pageContact():p==='admin'?(arg&&(tab=arg),pageAdmin()):pageHome();
  soft?scrollTo(0,y):scrollTo(0,0)}
 window.addEventListener('hashchange',()=>route());
 window.addEventListener('storage',e=>{if(e.key&&e.key.startsWith(C.key+'_')&&location.hash.startsWith('#/admin')&&authed){load();const y=scrollY;$('adm').innerHTML=adminBody();scrollTo(0,y);if(e.key.endsWith('_adm'))toast('🎓 New admission request');if(e.key.endsWith('_fees'))toast('💳 Fee payment received')}});
 seed();route();
+
+window.TOUR={name:C.name,color:C.acc,steps:[
+ ['Mark today\'s attendance','Tap who is absent, parents get an SMS','#/admin/att'],
+ ['Publish test marks','Every parent gets the score and rank','#/admin/tests'],
+ ['Send fee reminders','See who hasn\'t paid and remind them in one tap','#/admin/fees'],
+ ['See what parents see','Attendance, marks, fees and bKash payment','#/parent/'+(DB.st[1]||{}).id],
+ ['Book a free class','It lands in the admissions list instantly','#/admission']]};
+(function(){const s=document.createElement('script');s.src='../tour.js';document.body.appendChild(s)})();

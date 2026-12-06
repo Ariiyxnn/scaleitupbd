@@ -20,16 +20,17 @@ const PLANS=[
  {id:'m6',n:'6 months',d:180,p:10000,f:['Everything in 3 months','Save ৳2,000','Freeze up to 15 days','2 guest passes']},
  {id:'pt',n:'Personal training',d:30,p:6000,f:['Gym access included','1-on-1 trainer, 12 sessions','Custom workout & diet plan','Progress check every 2 weeks']}];
 const ADMISSION=1500;
-const HRS={0:[7,23],1:[7,23],2:[7,23],3:[7,23],4:[7,23],5:null,6:[7,23]};
+const HRS={0:[[7,14],[16.5,23]],1:[[7,14],[16.5,23]],2:[[7,14],[16.5,23]],3:[[7,14],[16.5,23]],4:[[7,14],[16.5,23]],5:null,6:[[7,14],[16.5,23]]};
 
 let DB={members:S.get('members',[]),trials:S.get('trials',[]),visits:S.get('visits',[]),pays:S.get('pays',[])};
 const save=k=>S.set(k,DB[k]);
 const reload=()=>{DB={members:S.get('members',[]),trials:S.get('trials',[]),visits:S.get('visits',[]),pays:S.get('pays',[])}};
 
-function isOpen(){const d=new Date(),h=d.getHours()+d.getMinutes()/60,x=HRS[d.getDay()];return !!x&&h>=x[0]&&h<x[1]}
+const RG=x=>x?(Array.isArray(x[0])?x:[x]):[];
+function isOpen(){const d=new Date(),h=d.getHours()+d.getMinutes()/60;return RG(HRS[d.getDay()]).some(([o,c])=>h>=o&&h<c)}
 function hoursTag(){const e=$('openTag');if(!e)return;const o=isOpen();e.innerHTML=o?'<span style="color:var(--ok)">●</span> Open now':'<span style="color:var(--bad)">●</span> Closed now'}
-function hoursTable(){const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],td=new Date().getDay(),f=h=>(h>12?h-12:h)+(h>=12?' PM':' AM');
- return `<h3 style="margin-bottom:8px">🕗 Hours</h3><table class="hours" style="width:100%">${[6,0,1,2,3,4,5].map(d=>`<tr class="${d===td?'today':''}"><td>${names[d]}</td><td>${HRS[d]?f(HRS[d][0])+' – '+f(HRS[d][1]):'Closed'}</td></tr>`).join('')}</table>`}
+function hoursTable(){const names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],td=new Date().getDay(),f=h=>{const H=Math.floor(h),M=Math.round((h-H)*60);return (H>12?H-12:H)+(M?':'+String(M).padStart(2,'0'):'')+(H>=12?' PM':' AM')};
+ return `<h3 style="margin-bottom:8px">🕗 Hours</h3><table class="hours" style="width:100%">${[6,0,1,2,3,4,5].map(d=>`<tr class="${d===td?'today':''}"><td>${names[d]}</td><td>${HRS[d]?RG(HRS[d]).map(([o,c])=>f(o)+' – '+f(c)).join(', '):'Closed'}</td></tr>`).join('')}</table>`}
 function pill(b){[...b.parentNode.children].forEach(x=>x.classList.remove('on'));b.classList.add('on')}
 const pv=id=>($(id).querySelector('.on')||{}).dataset?.v;
 
@@ -37,7 +38,12 @@ const pv=id=>($(id).querySelector('.on')||{}).dataset?.v;
 function planCards(cta){return PLANS.map(p=>`<div class="plan ${p.hot?'hot':''}">${p.hot?'<span class="pill">MOST POPULAR</span>':''}<h3>${p.n}</h3><div class="pr">${tk(p.p)} <small>/ ${p.d} days</small></div><ul>${p.f.map(x=>`<li>${x}</li>`).join('')}</ul>${cta?`<a class="btn ${p.hot?'':'alt'}" style="justify-content:center" href="#/join/${p.id}">Choose ${p.n}</a>`:''}</div>`).join('')}
 function pageHome(){return `<div class="wrap"><section class="hero"><div><span class="eyebrow">7th floor · Fajar Ali Trade Center · 2 no. Rail Gate · Narayanganj</span><h1>Train <em>hard.</em><br>Pay easy.</h1><p class="lead">Morning and evening sessions on the 7th floor of Fajar Ali Trade Center. Book a free trial, join online and renew with bKash in 30 seconds, no queue at the desk.</p><div class="ctas"><a class="btn" href="#/trial">💪 Book a free trial</a><a class="btn alt" href="#/plans">See plans</a></div>
  <div class="facts"><div><b>5.0 ★</b><small>on Google</small></div><div><b>Morning & evening</b><small>Saturday to Thursday</small></div><div><b>2 shifts</b><small>morning and evening</small></div></div></div>
- <div class="heroimg">🏋️<div class="tag t1"><small>Renew from your phone</small><b>bKash · 30 seconds</b></div><div class="tag t2"><small>Before your plan ends</small><b>WhatsApp reminder</b></div></div></section>
+ <div class="phone"><div class="ph-h"><span class="dot"></span>WhatsApp · Fitness Club Gym</div>
+ <div class="wa">Assalamu alaikum Rakib! Your Fitness Club Gym membership ends on <b>${fmt(Date.now()+3*DAY)}</b>.<br>Renew in 30 seconds with bKash 👇<span class="lnk">Renew my membership</span></div>
+ <div class="mcardm"><div class="mh"><span>FITNESS CLUB GYM</span><span class="badge b-ok">ACTIVE</span></div><b>Rakib Hasan</b><small>Member FC1001 · 3 months</small><div class="bar2"><i style="width:72%"></i></div><small>65 days left · 14 visits this month</small></div>
+ <div class="wa me">Paid ${tk(5500)} with bKash ✓<small>Receipt sent · valid till ${fmt(Date.now()+65*DAY)}</small></div></div></section>
+ <section><div class="owner"><div><span class="eyebrow">For the owner</span><h2>One screen. <em>Every taka accounted for.</em></h2><p class="mut" style="margin:12px 0 18px">Open your dashboard in the morning and see who paid, who is due this week and who came in today. Send every renewal reminder with one tap. No register book, no chasing people at the desk.</p><a class="btn" href="#/admin/dues">Open the owner dashboard →</a></div>
+ <div class="ostats"><div><small>Collected this month</small><b style="color:var(--ok)">${tk(DB.pays.filter(p=>new Date(p.t).getMonth()===new Date().getMonth()).reduce((a,p)=>a+p.amt,0))}</b></div><div><small>Fees due this week</small><b style="color:var(--warn)">${due().length} members</b></div><div><small>Checked in today</small><b>${DB.visits.filter(v=>isToday(v.t)).length}</b></div><div><small>Free trials booked</small><b>${DB.trials.length}</b></div></div></div></section>
  <section><span class="eyebrow">Membership</span><h2>Pick a plan, <em>start today.</em></h2><p class="mut" style="margin:8px 0 18px">Sample prices for this demo. Admission ${tk(ADMISSION)} one-time.</p><div class="cards4">${planCards(1)}</div></section>
  <section><h2>Made for members, not paperwork</h2><div class="cards3" style="margin-top:16px">
   <div class="feature"><div class="ic">📲</div><h3>Join & renew online</h3><p>Pick a plan, pay with bKash, done. Your membership updates instantly, no register book.</p></div>
@@ -79,7 +85,7 @@ function pageAbout(){return `<div class="wrap"><section class="split"><div><span
 let tab='today',filt='all',authed=(()=>{try{return sessionStorage.getItem('fcg_admin')==='1'}catch(e){return false}})();
 function st(m){const d=daysLeft(m);return d<0?'<span class="badge b-bad">EXPIRED</span>':d<=3?'<span class="badge b-warn">'+(d===0?'ENDS TODAY':'ENDS IN '+d+'D')+'</span>':'<span class="badge b-ok">ACTIVE</span>'}
 const due=()=>DB.members.filter(m=>daysLeft(m)<=3).sort((a,b)=>a.exp-b.exp);
-function pageAdmin(){if(!authed)return `<div class="wrap"><div class="login"><div class="logo" style="font-size:30px">FITNESS<span>CLUB</span></div><p class="mut" style="margin:8px 0 18px">Staff dashboard</p><form onsubmit="event.preventDefault();login()"><input class="f" id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;font-size:20px;letter-spacing:.3em"><button class="go">Log in</button></form><p class="note">Demo PIN: <b>1234</b></p></div></div>`;
+function pageAdmin(){if(!authed)return `<div class="wrap"><div class="login"><div class="logo" style="font-size:30px">FITNESS<span>CLUB</span></div><p class="mut" style="margin:8px 0 18px">Staff dashboard</p><form onsubmit="event.preventDefault();login()"><input class="f" id="pin" type="password" inputmode="numeric" placeholder="PIN" value="1234" style="text-align:center;font-size:20px;letter-spacing:.3em"><button class="go">Log in</button></form><p class="note">Demo PIN <b>1234</b> is already filled in. Just tap Log in.</p></div></div>`;
  reload();const tabs=[['today','📍 Today & check-in'],['dues','⏰ Dues & reminders',due().length],['members','👥 Members'],['trials','💪 Free trials',DB.trials.filter(t=>t.status==='new').length],['money','📈 Collections']];
  return `<div class="wrap"><div class="admin"><div class="side">${tabs.map(([k,l,n])=>`<button class="${tab===k?'on':''}" onclick="tab='${k}';route()">${l}${n?`<i>${n}</i>`:''}</button>`).join('')}<button onclick="logout()">↩ Log out</button></div><div id="adm">${adminBody()}</div></div></div>`}
 function login(){if($('pin').value==='1234'){authed=true;try{sessionStorage.setItem('fcg_admin','1')}catch(e){}route()}else toast('Wrong PIN')}
@@ -125,8 +131,16 @@ function seed(){if(S.get('seeded',false))return;const N=['Rakib Hasan','Tanvir A
 /* ---------- router ---------- */
 function route(soft){const h=location.hash.slice(2),[p,arg]=h.split('/');document.body.classList.remove('nav-open');
  document.querySelectorAll('.links a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+p));const y=scrollY;
- $('app').innerHTML=!p?pageHome():p==='plans'?pagePlans():p==='trial'?pageTrial():p==='join'?pageJoin(arg):p==='member'?pageMember(arg&&clean(arg)):p==='about'?pageAbout():p==='admin'?pageAdmin():pageHome();
+ $('app').innerHTML=!p?pageHome():p==='plans'?pagePlans():p==='trial'?pageTrial():p==='join'?pageJoin(arg):p==='member'?pageMember(arg&&clean(arg)):p==='about'?pageAbout():p==='admin'?(arg&&(tab=arg),pageAdmin()):pageHome();
  if(p==='join')jsum();if(soft)scrollTo(0,y);else scrollTo(0,0)}
 window.addEventListener('hashchange',()=>route());
 window.addEventListener('storage',e=>{if(e.key&&e.key.startsWith('fcg1_')&&location.hash.startsWith('#/admin')&&authed){reload();const y=scrollY;$('adm').innerHTML=adminBody();scrollTo(0,y);if(e.key==='fcg1_trials')toast('💪 New free-trial booking');if(e.key==='fcg1_pays')toast('💰 New payment')}});
 seed();hoursTag();setInterval(hoursTag,60000);route();
+
+window.TOUR={name:'Fitness Club Gym',color:getComputedStyle(document.documentElement).getPropertyValue('--acc').trim(),steps:[
+ ['Open the owner dashboard','Who paid, who is due, today\'s check-ins','#/admin/today'],
+ ['Send renewal reminders','One tap WhatsApp to every member whose plan is ending','#/admin/dues'],
+ ['See this month\'s collections','Daily chart, bKash vs cash','#/admin/money'],
+ ['Try it as a member','See days left and renew with bKash','#/member/01711000002'],
+ ['Book a free trial','It lands in the owner dashboard instantly','#/trial']]};
+(function(){const s=document.createElement('script');s.src='../tour.js';document.body.appendChild(s)})();
