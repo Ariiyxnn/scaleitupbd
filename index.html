@@ -867,5 +867,14 @@ Now taking our first 10 founding clients
 })();
 
 </script>
+<script>
+/* Re-aim in-page links after images above the target finish loading and shift the layout */
+(function(){
+  function aim(id){var el=document.getElementById(id);if(!el)return;
+    [500,1200,2200].forEach(function(t){setTimeout(function(){var top=el.getBoundingClientRect().top;if(Math.abs(top-80)>24)el.scrollIntoView({behavior:'smooth',block:'start'});},t);});}
+  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var id=a.getAttribute('href').slice(1);if(id&&document.getElementById(id))aim(id);});
+  if(location.hash.length>1)window.addEventListener('load',function(){aim(location.hash.slice(1));});
+})();
+</script>
 </body>
 </html>
