@@ -1,15 +1,14 @@
 /**
  * ScaleItUp BD lead + demo-open logger (Google Apps Script).
- * Setup (2 min): open the Leads sheet > Extensions > Apps Script > paste this > Save >
- * Deploy > New deployment > Web app > Execute as: Me, Who has access: Anyone > Deploy.
+ * Standalone script deployed as web app (Execute as: Me, Anyone). Writes to the Leads sheet by ID.
  * Copy the /exec URL into SHEET_URL in /track.js.
  */
-var NOTIFY_EMAIL = Session.getActiveUser().getEmail(); // emails you on every lead and demo open
+var NOTIFY_EMAIL = Session.getEffectiveUser().getEmail(); // emails you on every lead and demo open
 
 function doPost(e) {
   var d = {};
   try { d = JSON.parse(e.postData.contents); } catch (err) { return ContentService.createTextOutput('bad'); }
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SpreadsheetApp.openById('1mMNMHMAReAxdNZfqkVyHAlHMq1L2XGMAoYF1jXmbClI');
   var tz = 'Asia/Dhaka';
   var when = Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd HH:mm');
   var clean = function (v) { v = String(v || '').slice(0, 300); return /^[=+\-@]/.test(v) ? "'" + v : v; };
