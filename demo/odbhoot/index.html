@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Odbhoot: full system preview</title>
+<meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Odbhoot: demo system by ScaleItUp BD</title>
 <style>:root{--hero:#15100B;--hi:#F3EBDD;--mu:#B9AE9B;--gold:#E0A800;--ln:#3A2E22}*{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:flex;flex-direction:column;background:#221a12;font:15px system-ui,sans-serif;color:var(--hi)}
 .bar{background:var(--hero);display:flex;align-items:center;gap:8px;padding:8px 14px;flex-wrap:wrap;border-bottom:1px solid var(--ln)}
@@ -33,7 +33,7 @@ pre{margin:0;white-space:pre-wrap;font:12.5px/1.55 ui-monospace,Menlo,monospace;
 @media(max-width:800px){.arch{grid-template-columns:1fr 1fr}.brand small,.t i{display:none}}
 </style><script src="/track.js?v=2" defer></script>
 </head><body>
-<div class="bar"><span class="brand"><span class="mk"></span>Odbhoot <small>system preview</small></span><button class="t on"><i>1</i>Website + ordering</button><button class="t"><i>2</i>Staff desk</button><button class="t"><i>3</i>Rider app</button><button class="t"><i>4</i>Google Sheet</button><button class="t"><i>5</i>Backend + setup</button><span class="sp"></span><button class="m" id="rst" title="Clear sample orders, cart and settings">↺ Reset demo</button><button class="m" id="ph">📱 Phone view</button></div>
+<div class="bar"><span class="brand"><span class="mk"></span>Odbhoot <small>demo by ScaleItUp BD</small></span><button class="t on"><i>1</i>Website + ordering</button><button class="t"><i>2</i>Staff desk</button><button class="t"><i>3</i>Rider app</button><button class="t"><i>4</i>Google Sheet</button><button class="t"><i>5</i>Backend + setup</button><span class="sp"></span><button class="m" id="rst" title="Clear sample orders, cart and settings">↺ Reset demo</button><button class="m" id="ph">📱 Phone view</button></div>
 <div class="hint" id="hint"><span><b>Live preview with sample data</b> (no real backend). Order something on tab 1 (bKash TrxID: any 8+ letters/digits, e.g. <b>TEST1234</b>; voucher <b>WELCOME10</b>) and share a location (the preview uses a demo spot), then accept it on tab 2 with a time: the customer sees the countdown. Press “Send out” and the rider app (tab 3) shows it on the map with Navigate.</span><button aria-label="Hide tip" onclick="this.parentNode.remove()">×</button></div>
 <div class="stage" id="st"><iframe id="f0" class="on" title="Website" allow="geolocation"></iframe><iframe id="f1" title="Staff desk"></iframe><iframe id="f2" title="Rider app" allow="geolocation"></iframe>
 <div class="pn" id="p2"></div>
