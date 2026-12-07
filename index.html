@@ -204,6 +204,89 @@ a[href="#demo"][style*="border: 1px solid rgba(24,28,42,.22)"]:hover{background:
 @keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.45)}50%{box-shadow:0 0 0 8px rgba(22,163,74,0)}}
 .hero-x .glow{background:#16A34A !important}
 </style>
+<style>/* craft v1 */
+/* type scale: a more confident hero and section headings */
+.hero-x h1{font-size:clamp(46px,6.6vw,96px)!important;letter-spacing:-.045em!important;line-height:.98!important}
+.hero-x h1+p,.hero-x h1~p{max-width:540px}
+section h2[style*="clamp(32px, 3.8vw, 48px)"]{font-size:clamp(34px,4.3vw,56px)!important;letter-spacing:-.035em!important;line-height:1.05!important}
+#top{padding-top:104px!important;padding-bottom:120px!important}
+/* hero automation card: more depth */
+#top>div:last-child>div{box-shadow:0 1px 0 rgba(24,28,42,.04),0 40px 80px -30px rgba(24,28,42,.35),0 0 0 1px rgba(24,28,42,.06)!important}
+
+/* automation steps: filled check instead of an empty radio circle */
+#top span[style*="border-radius: 50%"][style*="border: 2px solid #181C2A"]{width:22px!important;height:22px!important;margin-left:0!important;border:0!important;background:#181C2A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat!important}
+
+/* tool strip label */
+.tools-strip{display:flex;align-items:center;gap:40px}
+.tools-label{flex:none;padding-left:max(32px,calc((100vw - 1200px)/2 + 32px));font-size:13px;font-weight:600;color:#6B7183;max-width:150px;line-height:1.35;position:relative;z-index:1}
+.tools-track{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+
+/* work showcase */
+.wk{max-width:1200px;margin:0 auto;padding:8px 32px 120px}
+.wk-head{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:40px}
+.wk-head h2{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(34px,4.3vw,56px);letter-spacing:-.035em;line-height:1.05;margin:12px 0 0;max-width:640px}
+.wk-side{max-width:320px}
+.wk-side p{font-size:16px;line-height:1.6;color:#525252;margin:0 0 14px}
+.wk-all{display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:15px;color:#181C2A;text-decoration:none;border-bottom:2px solid #181C2A;padding-bottom:3px}
+.wk-all span{transition:transform .25s}.wk-all:hover span{transform:translateX(4px)}
+.wk-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.wk-card{grid-column:span 2;display:flex;flex-direction:column;text-decoration:none;color:#181C2A;background:#fff;border:1px solid #E5E5E5;border-radius:22px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s,border-color .35s}
+.wk-card:nth-child(1){grid-column:span 4}
+.wk-card:nth-child(2){grid-column:span 2}
+.wk-card:hover{transform:translateY(-4px);border-color:#D4D4D4;box-shadow:0 30px 60px -30px rgba(24,28,42,.35)}
+.wk-frame{margin:14px 14px 0;border-radius:12px;overflow:hidden;background:#181C2A;border:1px solid rgba(24,28,42,.08);aspect-ratio:16/10;position:relative}
+.wk-big .wk-frame{aspect-ratio:auto;flex:1 1 auto;min-height:300px}
+.wk-bar{position:absolute;top:0;left:0;right:0;height:22px;display:flex;gap:5px;align-items:center;padding:0 10px;background:rgba(255,255,255,.92);z-index:1;border-bottom:1px solid #EBEBEB}
+.wk-bar i{width:7px;height:7px;border-radius:50%;background:#D4D4D4}
+.wk-frame img{position:absolute;top:22px;left:0;width:100%;height:calc(100% - 22px);object-fit:cover;object-position:top left;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.wk-card:hover .wk-frame img{transform:scale(1.03)}
+.wk-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:18px 20px 20px}
+.wk-kicker{font-size:12px;font-weight:600;color:#6B7183;letter-spacing:.02em}
+.wk-meta h3{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:20px;letter-spacing:-.02em;margin:4px 0 4px}
+.wk-big .wk-meta h3{font-size:26px}
+.wk-meta p{font-size:14px;line-height:1.55;color:#525252;margin:0}
+.wk-tag,.wk-live{flex:none;font-size:12px;font-weight:600;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.wk-tag{background:#F2F2F2;color:#3A4052}
+.wk-live{background:#181C2A;color:#fff;display:inline-flex;align-items:center;gap:6px}
+.wk-live i{width:6px;height:6px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25)}
+
+/* about: numbers instead of adjectives */
+.ab-grid{flex:1 1 380px;min-width:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid #DADADA}
+.ab-stat{padding:24px 20px 24px 0;border-bottom:1px solid #DADADA}
+.ab-stat:nth-child(odd){border-right:1px solid #DADADA}
+.ab-stat:nth-child(even){padding-left:24px}
+.ab-num{white-space:nowrap;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(30px,3vw,42px);letter-spacing:-.04em;line-height:1;color:#181C2A}
+.ab-stat p{font-size:14px;line-height:1.5;color:#525252;margin:10px 0 0}
+
+/* tablet */
+@media (max-width:980px){
+  .wk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wk-card,.wk-card:nth-child(2){grid-column:span 1}
+  .wk-card:nth-child(1){grid-column:span 2}
+}
+/* phone: tighter rhythm, less scrolling */
+@media (max-width:640px){
+  #top{padding-top:40px!important;padding-bottom:64px!important;gap:40px!important}
+  .hero-x h1{font-size:clamp(42px,12.5vw,54px)!important}
+  .hero-x p{font-size:17px!important;line-height:1.6!important}
+  #top div[style*="font-size: 12px; color: #6B7183; margin-top: 2px"]{display:none}
+  #top div[style*="padding: 12px 14px"]{padding:10px 12px!important}
+  section[id]>div[style*="padding: 108px"],section[id]>div[style*="padding:108px"]{padding-top:72px!important;padding-bottom:72px!important}
+  section[style*="padding: 112px 32px"],section[style*="padding: 108px 32px"]{padding-top:72px!important;padding-bottom:72px!important}
+  section[style*="max-width: 1200px"]{padding-left:20px!important;padding-right:20px!important}
+  .wk{padding:0 20px 80px}
+  .wk-head{margin-bottom:28px}
+  .wk-grid{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84%;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+  .wk-grid::-webkit-scrollbar{display:none}
+  .wk-card{scroll-snap-align:start}
+  .wk-card,.wk-card:nth-child(1),.wk-card:nth-child(2){grid-column:span 1}
+  .wk-big .wk-frame{min-height:0;aspect-ratio:16/10}
+  .wk-big .wk-meta h3{font-size:22px}
+  .tools-strip{flex-direction:column;align-items:stretch;gap:12px;padding:18px 0!important}
+  .tools-label{padding-left:20px;max-width:none}
+  .ab-num{font-size:30px}
+}
+</style>
 </head>
 <body>
 
@@ -317,9 +400,11 @@ Now taking our first 10 founding clients
 </div>
 </section>
 
-<div style="background: #FFFFFF; border-bottom: 1px solid #E5E5E5; padding: 24px 0; overflow: hidden">
-<div class="marq" style="display: flex; width: max-content; gap: 64px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #A3A3A3; white-space: nowrap">
+<div class="tools-strip" style="background: #FFFFFF; border-bottom: 1px solid #E5E5E5; padding: 24px 0; overflow: hidden">
+<div class="tools-label">Works with the tools you already use</div>
+<div class="tools-track"><div class="marq" style="display: flex; width: max-content; gap: 64px; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 21px; font-weight: 700; color: #A3A3A3; white-space: nowrap">
 <span>WhatsApp Business</span><span>Messenger</span><span>Instagram</span><span>ChatGPT</span><span>Google Sheets</span><span>Shopify</span><span>WordPress</span><span>n8n</span><span>Make</span><span>Canva</span><span>WhatsApp Business</span><span>Messenger</span><span>Instagram</span><span>ChatGPT</span><span>Google Sheets</span><span>Shopify</span><span>WordPress</span><span>n8n</span><span>Make</span><span>Canva</span>
+</div>
 </div>
 </div>
 
@@ -549,12 +634,39 @@ Now taking our first 10 founding clients
 </section>
 
 
-<section id="demos" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 112px">
-<div style="background:#181C2A;color:#fff;border-radius:24px;padding:48px 40px;display:flex;flex-wrap:wrap;gap:28px;justify-content:space-between;align-items:center">
-<div style="max-width:640px"><div class="rv" style="font-size:14px;font-weight:600;color:#A3A3A3">Our work</div>
-<h2 class="rv" style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(28px,3.4vw,42px);letter-spacing:-0.03em;line-height:1.15;margin:12px 0 10px">Real systems, built end to end.</h2>
-<p class="rv" style="font-size:17px;line-height:1.65;color:#BDBDBD;margin:0">A full restaurant ordering system, studio websites, and systems for gyms, coaching centres, parlours and clinics. Open any one and try it: every button works.</p></div>
-<a class="rv" href="/systems/" style="background:#fff;color:#181C2A;text-decoration:none;font-weight:700;font-size:16px;padding:16px 26px;border-radius:12px;white-space:nowrap">See our work →</a>
+<section id="demos" class="wk">
+<div class="wk-head">
+<div><div class="rv" style="font-size: 14px; font-weight: 600; color: #181C2A">Our work</div>
+<h2 class="rv">Real systems, built end&nbsp;to&nbsp;end.</h2></div>
+<div class="wk-side rv"><p>Open any one and try it. Every button works.</p>
+<a href="/systems/" class="wk-all">See all work <span>→</span></a></div>
+</div>
+<div class="wk-grid">
+<a class="wk-card rv wk-big" href="/demo/odbhoot/">
+<div class="wk-frame"><div class="wk-bar"><i></i><i></i><i></i></div>
+<img src="/work/od-site.jpg" alt="Odbhoot restaurant website with menu and Order now button" loading="lazy" decoding="async"></div>
+<div class="wk-meta"><div><div class="wk-kicker">Restaurant · Chashara</div><h3>Odbhoot</h3><p>Online ordering, staff desk and rider app. Orders come in without a single phone call.</p></div><span class="wk-live"><i></i>Live client</span></div>
+</a>
+<a class="wk-card rv" href="/systems/">
+<div class="wk-frame"><div class="wk-bar"><i></i><i></i><i></i></div>
+<img src="/work/vg-hero.jpg" alt="Vintage Global website homepage with an animated globe" loading="lazy" decoding="async"></div>
+<div class="wk-meta"><div><div class="wk-kicker">Studio website</div><h3>Vintage Global</h3><p>A fast, modern site for a remote creative team.</p></div><span class="wk-live"><i></i>Live client</span></div>
+</a>
+<a class="wk-card rv" href="/demo/gym71/">
+<div class="wk-frame"><div class="wk-bar"><i></i><i></i><i></i></div>
+<img src="/work/demo-gym.jpg" alt="Gym71 dashboard with members, dues and WhatsApp reminders" loading="lazy" decoding="async"></div>
+<div class="wk-meta"><div><div class="wk-kicker">Gym</div><h3>Gym71</h3><p>Members, dues and one-tap WhatsApp reminders.</p></div><span class="wk-tag">Working demo</span></div>
+</a>
+<a class="wk-card rv" href="/demo/dining-lounge/">
+<div class="wk-frame"><div class="wk-bar"><i></i><i></i><i></i></div>
+<img src="/work/demo-restaurant.jpg" alt="Dining Lounge live order board" loading="lazy" decoding="async"></div>
+<div class="wk-meta"><div><div class="wk-kicker">Restaurant</div><h3>Dining Lounge</h3><p>Live order board from table QR to kitchen.</p></div><span class="wk-tag">Working demo</span></div>
+</a>
+<a class="wk-card rv" href="/demo/smile-zone/">
+<div class="wk-frame"><div class="wk-bar"><i></i><i></i><i></i></div>
+<img src="/work/demo-clinic.jpg" alt="Smile Zone dental clinic booking website" loading="lazy" decoding="async"></div>
+<div class="wk-meta"><div><div class="wk-kicker">Dental clinic</div><h3>Smile Zone</h3><p>Online booking across three branches.</p></div><span class="wk-tag">Working demo</span></div>
+</a>
 </div>
 </section>
 
@@ -647,28 +759,11 @@ Now taking our first 10 founding clients
 <h2 class="rv" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 3.8vw, 48px); letter-spacing: -0.03em; line-height: 1.12; margin: 12px 0 18px">Built by a new generation of makers.</h2>
 <p class="rv" style="font-size: 17px; line-height: 1.7; color: #525252; margin: 0">We're a small team of developers and creators from Dhaka who work around the clock to deliver fast. Our mission is simple: give small businesses the kind of systems big companies rely on, at a price that makes sense. When you work with us, you talk directly to the people building your project.</p>
 </div>
-<div style="flex: 1 1 360px; min-width: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px">
-
-<div class="rv card" style="background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 16px; padding: 22px">
-<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Fast</div>
-<p style="font-size: 14px; line-height: 1.55; color: #525252; margin: 8px 0 0">Demos in 24 hours. Most projects live in days.</p>
-</div>
-
-<div class="rv card" style="background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 16px; padding: 22px">
-<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Honest</div>
-<p style="font-size: 14px; line-height: 1.55; color: #525252; margin: 8px 0 0">Clear quotes, and no promises we can’t keep.</p>
-</div>
-
-<div class="rv card" style="background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 16px; padding: 22px">
-<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Always on</div>
-<p style="font-size: 14px; line-height: 1.55; color: #525252; margin: 8px 0 0">We work day and night so you never wait.</p>
-</div>
-
-<div class="rv card" style="background: #FFFFFF; border: 1px solid #E5E5E5; border-radius: 16px; padding: 22px">
-<div style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 17px">Hands-on</div>
-<p style="font-size: 14px; line-height: 1.55; color: #525252; margin: 8px 0 0">We stay with you long after launch.</p>
-</div>
-
+<div class="ab-grid">
+<div class="ab-stat rv"><div class="ab-num">24h</div><p>Free working demo, built for your business</p></div>
+<div class="ab-stat rv"><div class="ab-num">2–5 days</div><p>Most projects go live</p></div>
+<div class="ab-stat rv"><div class="ab-num">30 days</div><p>Of free fixes after launch</p></div>
+<div class="ab-stat rv"><div class="ab-num">1</div><p>Direct line to the people building it</p></div>
 </div>
 </section>
 
