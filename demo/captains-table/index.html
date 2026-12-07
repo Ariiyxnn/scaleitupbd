@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captain's Table · Reserve a Table & Order Online</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf8f3;--card:#fff;--ink:#1c1917;--muted:#6b6259;--line:#ece4d8;--brand:#9a3412;--brand2:#7c2d12;--soft:#fdf0e6;--navy:#0f2a43;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.demo{background:#0B1B33;color:#c7d2fe;font-size:12.5px;text-align:center;padding:7px 12px}.demo b{color:#fff}
+header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{font-weight:800;font-size:18px;letter-spacing:.01em}.logo span{color:#fdba74}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:8px;font:500 14px Inter,sans-serif;color:#cbd5e1;cursor:pointer;position:relative}
+.tabs button.on{background:rgba(255,255,255,.12);color:#fff}
+.badge{background:#f97316;color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;margin-left:4px}
+section{display:none;padding:26px 0 60px}section.on{display:block}
+.hero{background:linear-gradient(135deg,var(--navy),#1e3a5f);color:#fff;border-radius:18px;padding:34px;display:grid;grid-template-columns:1.3fr 1fr;gap:24px;align-items:center}
+.hero h1{font-size:36px;line-height:1.15;letter-spacing:-.02em}
+.hero p{color:#cbd5e1;margin:12px 0 20px;font-size:16px}
+.btn{display:inline-block;border:0;background:var(--brand);color:#fff;padding:11px 18px;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--brand2);border:1px solid var(--line)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:8px}
+.hcard{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:14px;padding:18px;font-size:14.5px}
+.hcard div{display:flex;justify-content:space-between;padding:5px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+h2{font-size:23px;margin:30px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:14.5px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:14px}
+.pill{display:inline-block;background:var(--soft);color:var(--brand2);padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600}
+.cats{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.cats button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 14px;font:500 14px Inter,sans-serif;cursor:pointer}
+.cats button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.item{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.item h3{font-size:15.5px}.item p{color:var(--muted);font-size:13.5px}
+.item .row{justify-content:space-between;align-items:center}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start}
+.cart{position:sticky;top:80px}
+.cl{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.qty button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:#fff;cursor:pointer}
+label{display:block;font-size:13.5px;font-weight:600;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:9px;font:15px Inter,sans-serif;background:#fff}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:9px;font:600 13.5px Inter,sans-serif;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--navy);color:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 11px;font:500 13.5px Inter,sans-serif;cursor:pointer}
+.slots button small{display:block;font-size:11px;color:var(--muted)}
+.slots button.on{background:var(--brand);color:#fff;border-color:var(--brand)}.slots button.on small{color:#fed7aa}
+.slots button:disabled{opacity:.35;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ok{background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;border-radius:12px;padding:16px;margin-top:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}.kpi b{display:block;font-size:23px}.kpi span{color:var(--muted);font-size:13px}
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.col{background:#f5efe6;border-radius:12px;padding:10px;min-height:120px}
+.col h4{font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:8px}
+.oc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px;font-size:13.5px}
+.oc b{font-size:14px}
+.tag{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:#e0e7ff;color:#3730a3}
+.tag.Pickup{background:#fef3c7;color:#92400e}.tag.Delivery{background:#dcfce7;color:#166534}.tag.Dine-in{background:#e0e7ff;color:#3730a3}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line)}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.foot{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;border-top:1px solid var(--line)}.foot a{color:var(--brand2)}
+.hide{display:none}
+.track{display:flex;gap:6px;margin-top:10px}.track span{flex:1;text-align:center;font-size:12px;padding:7px 4px;border-radius:8px;background:#f1f5f9;color:#64748b}.track span.d{background:#dcfce7;color:#166534;font-weight:600}
+@media(max-width:820px){.hero,.layout,.two,.grid3{grid-template-columns:1fr}.board,.kpis{grid-template-columns:1fr 1fr}.cart{position:static}.hero h1{font-size:28px}.nav{height:auto;padding:10px 0;flex-direction:column;align-items:flex-start}}
+</style>
+<script src="/track.js" defer></script>
+</head>
+<body>
+<div class="demo"><b>Demo</b> made by ScaleItUp BD for Captain's Table. The menu, prices and data are samples, and no real orders are placed. It's all saved only on this device. Staff PIN: <b>1234</b></div>
+<header><div class="wrap nav">
+  <div class="logo">⚓ Captain's <span>Table</span></div>
+  <nav class="tabs">
+    <button data-t="home" class="on">Home</button>
+    <button data-t="order">Order<span class="badge hide" id="cBadge">0</span></button>
+    <button data-t="reserve">Reserve table</button>
+    <button data-t="track">Track</button>
+    <button data-t="staff">Staff</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<section id="home" class="on">
+  <div class="hero">
+    <div>
+      <span class="pill">Allama Iqbal Rd · Narayanganj</span>
+      <h1 style="margin-top:10px">Skip the queue. Reserve your table or order before you arrive.</h1>
+      <p>Book a table for Friday night in seconds. Or order ahead for pickup and your food is ready when you get here, so there's no circling for parking or waiting at the counter.</p>
+      <div class="row"><button class="btn" onclick="go('reserve')">Reserve a table</button><button class="btn ghost" onclick="go('order')">Order online</button></div>
+    </div>
+    <div class="hcard">
+      <b>Opening hours</b>
+      <div><span>Sat – Thu</span><span>11:15 AM – 10:00 PM</span></div>
+      <div><span>Friday</span><span>3:00 – 11:00 PM</span></div>
+      <p style="color:#cbd5e1;margin-top:10px;font-size:13px">🔥 Busiest: Friday evening &amp; Saturday afternoon. Reserve early.</p>
+    </div>
+  </div>
+  <h2>Three ways to eat with us</h2>
+  <div class="grid3">
+    <div class="card"><b>🪑 Dine-in reservation</b><p class="sub">Pick date, time and number of guests. Rooftop or indoor. Birthday setup on request.</p></div>
+    <div class="card"><b>🛍️ Order ahead &amp; pick up</b><p class="sub">Choose a pickup time. We'll have it packed and ready at the counter.</p></div>
+    <div class="card"><b>🛵 Home delivery</b><p class="sub">Order from the menu, choose your area and track your order live.</p></div>
+  </div>
+  <h2>Crowd favourites</h2>
+  <div class="menu" id="favs" style="margin-top:14px"></div>
+</section>
+
+<section id="order">
+  <div class="layout">
+    <div>
+      <h2 style="margin-top:0">Menu</h2>
+      <div class="cats" id="cats"></div>
+      <div class="menu" id="menu"></div>
+    </div>
+    <div class="card cart">
+      <b>Your order</b>
+      <div id="cartList" style="margin-top:6px"><p class="sub">Cart is empty.</p></div>
+      <div class="seg" style="margin-top:12px" id="mode"><button data-m="Pickup" class="on">Pickup</button><button data-m="Delivery">Delivery</button><button data-m="Dine-in">At table</button></div>
+      <div id="modeFields"></div>
+      <label>Name</label><input id="oName" placeholder="Your name">
+      <label>Phone</label><input id="oPhone" placeholder="01XXXXXXXXX" inputmode="tel">
+      <label>Promo code</label><input id="oPromo" placeholder="Try CAPTAIN10">
+      <div id="totals" style="margin-top:12px;font-size:14px"></div>
+      <button class="btn" style="width:100%;margin-top:12px" onclick="place()">Place order</button>
+      <div id="oDone"></div>
+    </div>
+  </div>
+</section>
+
+<section id="reserve">
+  <h2 style="margin-top:0">Reserve a table</h2>
+  <p class="sub">Real-time availability. No phone call needed.</p>
+  <div class="card" style="max-width:660px;margin-top:14px">
+    <div class="two">
+      <div><label>Date</label><input type="date" id="rDate"></div>
+      <div><label>Guests</label><select id="rPax"></select></div>
+    </div>
+    <label>Seating</label><div class="seg" id="rArea"><button data-a="Indoor" class="on">Indoor</button><button data-a="Rooftop">Rooftop</button></div>
+    <label>Time</label><div class="slots" id="rSlots"></div>
+    <div class="two">
+      <div><label>Name</label><input id="rName" placeholder="Your name"></div>
+      <div><label>Phone</label><input id="rPhone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+    </div>
+    <label>Occasion (optional)</label><select id="rOcc"><option>None</option><option>Birthday</option><option>Anniversary</option><option>Family get-together</option><option>Office / group</option></select>
+    <button class="btn" style="margin-top:16px" onclick="reserve()">Confirm reservation</button>
+    <div id="rDone"></div>
+  </div>
+</section>
+
+<section id="track">
+  <h2 style="margin-top:0">Track order / reservation</h2>
+  <div class="card" style="max-width:620px;margin-top:14px">
+    <div class="row"><input id="tPhone" placeholder="Phone number used" style="flex:1"><button class="btn" onclick="trackIt()">Track</button></div>
+    <div id="tOut" style="margin-top:12px"></div>
+  </div>
+</section>
+
+<section id="staff">
+  <div id="lock" class="card" style="max-width:380px"><b>Staff login</b><p class="sub">Demo PIN is 1234</p><div class="row" style="margin-top:10px"><input id="pin" type="password" placeholder="PIN" style="flex:1"><button class="btn" onclick="unlock()">Open</button></div></div>
+  <div id="panel" class="hide">
+    <div class="row" style="justify-content:space-between;align-items:center"><div><h2 style="margin:0">Live dashboard</h2><p class="sub">Orders and reservations for today. Updates as customers order.</p></div><button class="btn ghost sm" onclick="resetDemo()">Reset demo data</button></div>
+    <div class="kpis">
+      <div class="kpi"><b id="k1">0</b><span>Orders today</span></div>
+      <div class="kpi"><b id="k2">৳0</b><span>Online sales today</span></div>
+      <div class="kpi"><b id="k3">0</b><span>Reservations today</span></div>
+      <div class="kpi"><b id="k4">0</b><span>Guests expected</span></div>
+    </div>
+    <div class="board" id="board"></div>
+    <div class="card" style="margin-top:14px"><b>Today's reservations</b>
+      <div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Name</th><th>Guests</th><th>Seating</th><th>Note</th><th></th></tr></thead><tbody id="resRows"></tbody></table></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="foot">Demo built by <a href="https://scaleitupbd.com" target="_blank">ScaleItUp BD</a> · Less busywork. More business.</div>
+
+<script>
+const MENU=[
+ {id:1,c:'Burgers',n:"Captain's Special Burger",d:'Double patty, cheese, house sauce',p:390,fav:1},
+ {id:2,c:'Burgers',n:'Crispy Chicken Burger',d:'Fried chicken, slaw, mayo',p:290},
+ {id:3,c:'Pasta',n:'Oven Baked Pasta',d:'Creamy chicken, mozzarella, baked',p:420,fav:1},
+ {id:4,c:'Pasta',n:'Red Chili Pasta',d:'Spicy tomato & chili sauce',p:380,fav:1},
+ {id:5,c:'Chinese',n:'Thai Soup',d:'Hot & sour with prawn and chicken (bowl)',p:350,fav:1},
+ {id:6,c:'Chinese',n:'Special Chicken Chowmein',d:'Wok-tossed noodles, vegetables',p:320,fav:1},
+ {id:7,c:'Chinese',n:'Fried Rice & Chilli Chicken',d:'Set for one',p:360},
+ {id:8,c:'Snacks',n:'BBQ Spicy Momo',d:'8 pcs with dip',p:260,fav:1},
+ {id:9,c:'Snacks',n:'French Fries',d:'Regular, salted',p:150},
+ {id:10,c:'Drinks',n:'Mint Lemonade',d:'Fresh, chilled',p:120},
+ {id:11,c:'Drinks',n:'Cold Coffee',d:'With ice cream',p:180}];
+const AREAS={'Chashara':40,'Jamtala':50,'Masdair':60,'Fatullah':80,'Narayanganj town':50};
+const CAP={Indoor:40,Rooftop:24};
+const KEY='ct_demo_v1';const $=s=>document.querySelector(s);const fmt=n=>'৳'+Math.round(n).toLocaleString('en-IN');
+const today=()=>new Date().toISOString().slice(0,10);
+function t12(t){let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap}
+function seed(){const t=today();return{orders:[
+ {id:101,name:'Tanvir',phone:'01711111111',mode:'Delivery',area:'Jamtala',items:[[1,2],[9,1]],total:980,status:'Cooking',date:t,at:'1:10 PM'},
+ {id:102,name:'Sadia',phone:'01822222222',mode:'Pickup',time:'19:30',items:[[3,1],[11,2]],total:780,status:'New',date:t,at:'1:25 PM'},
+ {id:103,name:'Table 6',phone:'',mode:'Dine-in',table:'6',items:[[5,1],[6,2]],total:990,status:'Ready',date:t,at:'1:30 PM'}],
+ res:[{id:201,name:'Farhana Islam',phone:'01933333333',date:t,time:'20:00',pax:6,area:'Rooftop',occ:'Birthday'},{id:202,name:'Imran',phone:'01644444444',date:t,time:'20:30',pax:4,area:'Indoor',occ:'None'},{id:203,name:'Office group',phone:'01555555555',date:t,time:'13:30',pax:10,area:'Indoor',occ:'Office / group'}],next:300}}
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+let cart={},mode='Pickup',area='Indoor',rPick=null;
+const item=id=>MENU.find(m=>m.id===id);
+
+function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));window.scrollTo(0,0);if(t==='staff'&&!$('#panel').classList.contains('hide'))drawStaff()}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+const card=m=>`<div class="card item"><div><h3>${m.n}</h3><p>${m.d}</p></div><div class="row"><b>${fmt(m.p)}</b><button class="btn sm" onclick="add(${m.id})">+ Add</button></div></div>`;
+$('#favs').innerHTML=MENU.filter(m=>m.fav).map(card).join('');
+const CATS=['All',...new Set(MENU.map(m=>m.c))];let cat='All';
+function drawMenu(){$('#cats').innerHTML=CATS.map(c=>`<button class="${c===cat?'on':''}" onclick="cat='${c}';drawMenu()">${c}</button>`).join('');$('#menu').innerHTML=MENU.filter(m=>cat==='All'||m.c===cat).map(card).join('')}
+drawMenu();
+function badge(){const n=Object.values(cart).reduce((a,b)=>a+b,0);$('#cBadge').textContent=n;$('#cBadge').classList.toggle('hide',!n)}
+function add(id){cart[id]=(cart[id]||0)+1;drawCart();badge()}
+function qty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];drawCart();badge()}
+function calc(){const sub=Object.entries(cart).reduce((s,[id,q])=>s+item(+id).p*q,0);const disc=$('#oPromo').value.trim().toUpperCase()==='CAPTAIN10'?Math.round(sub*.1):0;const del=mode==='Delivery'?(AREAS[($('#oArea')||{}).value]||0):0;return{sub,disc,del,total:sub-disc+del}}
+function drawCart(){const e=Object.entries(cart);$('#cartList').innerHTML=e.length?e.map(([id,q])=>`<div class="cl"><span>${item(+id).n}</span><span class="qty row" style="align-items:center"><button onclick="qty(${id},-1)">−</button>${q}<button onclick="qty(${id},1)">+</button></span></div>`).join(''):'<p class="sub">Cart is empty.</p>';const c=calc();$('#totals').innerHTML=`<div class="cl"><span>Subtotal</span><span>${fmt(c.sub)}</span></div>${c.disc?`<div class="cl"><span>Promo CAPTAIN10</span><span>−${fmt(c.disc)}</span></div>`:''}${mode==='Delivery'?`<div class="cl"><span>Delivery</span><span>${fmt(c.del)}</span></div>`:''}<div class="cl" style="border:0"><b>Total</b><b>${fmt(c.total)}</b></div>`}
+function pickupTimes(){const out=[];const n=new Date();let m=Math.ceil((n.getHours()*60+n.getMinutes()+25)/15)*15;for(let i=0;i<10;i++,m+=15){if(m>=22*60)break;out.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'))}late=!out.length;return out.length?out:['12:00','12:30','13:00','13:30']}
+let late=false;
+function drawMode(){document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m===mode));
+ $('#modeFields').innerHTML=mode==='Pickup'?`<label>Pickup time</label><select id="oTime">${pickupTimes().map(t=>`<option value="${t}">${t12(t)}${late?' (tomorrow)':''}</option>`).join('')}</select><p class="sub" style="font-size:12.5px;margin-top:6px">Parking is tight nearby, so your order will be packed and waiting.</p>`:mode==='Delivery'?`<label>Area</label><select id="oArea" onchange="drawCart()">${Object.keys(AREAS).map(a=>`<option>${a}</option>`).join('')}</select><label>Address</label><input id="oAddr" placeholder="House, road, landmark">`:`<label>Table number</label><input id="oTable" placeholder="Scan QR on table or type number">`;drawCart()}
+document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;drawMode()});$('#oPromo').oninput=drawCart;drawMode();
+function place(){const e=Object.entries(cart);const name=$('#oName').value.trim(),phone=$('#oPhone').value.replace(/\D/g,'');if(!e.length){alert('Add something from the menu first.');return}if(!name||(mode!=='Dine-in'&&phone.length<11)){alert('Please enter your name and an 11-digit phone number.');return}if(mode==='Delivery'&&!$('#oAddr').value.trim()){alert('Please enter your address.');return}
+ const c=calc();const o={id:db.next++,name,phone,mode,items:e.map(([id,q])=>[+id,q]),total:c.total,status:'New',date:today(),at:new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'})};if(mode==='Pickup'){o.time=$('#oTime').value;o.tmr=late}if(mode==='Delivery'){o.area=$('#oArea').value;o.addr=$('#oAddr').value}if(mode==='Dine-in')o.table=$('#oTable').value||'?';db.orders.push(o);save();cart={};drawCart();badge();
+ $('#oDone').innerHTML=`<div class="ok"><b>✅ Order #${o.id} placed!</b><br>${mode}${o.time?' · ready at '+t12(o.time):''} · ${fmt(o.total)}<br><span style="font-size:13px">Track it in the "Track" tab with your phone number. The kitchen sees it right away on the staff dashboard.</span></div>`}
+
+$('#rDate').min=today();$('#rDate').value=today();$('#rPax').innerHTML=[...Array(12)].map((_,i)=>`<option value="${i+1}">${i+1} guest${i?'s':''}</option>`).join('');
+function rTimes(d){const fri=new Date(d+'T12:00').getDay()===5;const s=fri?15*60:11*60+30,e=fri?22*60:21*60+30;const out=[];for(let m=s;m<=e;m+=30)out.push(String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0'));return out}
+function seatsLeft(d,t,a){const used=db.res.filter(r=>r.date===d&&r.area===a&&Math.abs(toM(r.time)-toM(t))<90).reduce((s,r)=>s+ +r.pax,0);return CAP[a]-used}
+const toM=t=>+t.slice(0,2)*60+ +t.slice(3);
+function drawR(){const d=$('#rDate').value,pax=+$('#rPax').value;rPick=null;const nowM=new Date().getHours()*60+new Date().getMinutes();$('#rSlots').innerHTML=rTimes(d).map(t=>{const left=seatsLeft(d,t,area);const past=d===today()&&toM(t)<=nowM;const dis=past||left<pax;return`<button data-t="${t}" ${dis?'disabled':''}>${t12(t)}<small>${past?'passed':left<pax?'full':left<=8?'few left':'available'}</small></button>`}).join('');document.querySelectorAll('#rSlots button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#rSlots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');rPick=b.dataset.t})}
+document.querySelectorAll('#rArea button').forEach(b=>b.onclick=()=>{area=b.dataset.a;document.querySelectorAll('#rArea button').forEach(x=>x.classList.toggle('on',x===b));drawR()});$('#rDate').onchange=drawR;$('#rPax').onchange=drawR;drawR();
+function reserve(){const name=$('#rName').value.trim(),phone=$('#rPhone').value.replace(/\D/g,'');if(!name||phone.length<11||!rPick){alert('Please choose a time and enter your name and an 11-digit phone number.');return}const r={id:db.next++,name,phone,date:$('#rDate').value,time:rPick,pax:+$('#rPax').value,area,occ:$('#rOcc').value};db.res.push(r);save();$('#rDone').innerHTML=`<div class="ok"><b>✅ Table reserved, ${name}!</b><br>${new Date(r.date+'T12:00').toDateString()} · ${t12(r.time)} · ${r.pax} guests · ${r.area}${r.occ!=='None'?' · '+r.occ:''}<br><span style="font-size:13px">In the real system you'd get a WhatsApp confirmation and a reminder 2 hours before.</span></div>`;drawR()}
+
+const STEPS=['New','Cooking','Ready','Done'];
+function trackIt(){const p=$('#tPhone').value.replace(/\D/g,'');const os=db.orders.filter(o=>o.phone===p&&o.date===today());const rs=db.res.filter(r=>r.phone===p&&r.date>=today());if(!os.length&&!rs.length){$('#tOut').innerHTML='<p class="sub">Nothing found. Try 01711111111 (sample).</p>';return}
+ $('#tOut').innerHTML=os.map(o=>{const i=STEPS.indexOf(o.status);return`<div class="card" style="margin-bottom:10px"><b>Order #${o.id}</b> <span class="tag ${o.mode}">${o.mode}</span> · ${fmt(o.total)}<div class="track">${['Received','Cooking',o.mode==='Delivery'?'On the way':'Ready','Done'].map((s,j)=>`<span class="${j<=i?'d':''}">${s}</span>`).join('')}</div></div>`}).join('')+rs.map(r=>`<div class="card" style="margin-bottom:10px"><b>Reservation</b> · ${new Date(r.date+'T12:00').toDateString()} · ${t12(r.time)} · ${r.pax} guests · ${r.area} ✅ Confirmed</div>`).join('')}
+
+function unlock(){if($('#pin').value==='1234'){$('#lock').classList.add('hide');$('#panel').classList.remove('hide');drawStaff()}else alert('Wrong PIN (demo PIN is 1234)')}
+function drawStaff(){const t=today();const os=db.orders.filter(o=>o.date===t);const rs=db.res.filter(r=>r.date===t).sort((a,b)=>a.time.localeCompare(b.time));
+ $('#k1').textContent=os.length;$('#k2').textContent=fmt(os.reduce((s,o)=>s+o.total,0));$('#k3').textContent=rs.length;$('#k4').textContent=rs.reduce((s,r)=>s+ +r.pax,0);
+ $('#board').innerHTML=STEPS.map(st=>`<div class="col"><h4>${st} (${os.filter(o=>o.status===st).length})</h4>${os.filter(o=>o.status===st).map(o=>`<div class="oc"><div class="row" style="justify-content:space-between"><b>#${o.id} ${o.name}</b><span class="tag ${o.mode}">${o.mode}</span></div><div class="sub" style="font-size:12.5px">${o.at}${o.time?' · pickup '+t12(o.time)+(o.tmr?' tomorrow':''):''}${o.area?' · '+o.area:''}${o.table?' · table '+o.table:''}</div><div style="margin:6px 0">${o.items.map(([id,q])=>`${q}× ${item(id).n}`).join('<br>')}</div><div class="row" style="justify-content:space-between;align-items:center"><b>${fmt(o.total)}</b>${st!=='Done'?`<button class="btn sm" onclick="adv(${o.id})">→ ${STEPS[STEPS.indexOf(st)+1]}</button>`:''}</div></div>`).join('')}</div>`).join('');
+ $('#resRows').innerHTML=rs.length?rs.map(r=>`<tr><td><b>${t12(r.time)}</b></td><td>${r.name}<br><span class="sub" style="font-size:12px">${r.phone}</span></td><td>${r.pax}</td><td>${r.area}</td><td>${r.occ!=='None'?'🎉 '+r.occ:''}</td><td><a class="btn sm" target="_blank" href="https://wa.me/88${r.phone}?text=${encodeURIComponent(`Assalamu Alaikum ${r.name}, your table at Captain's Table is confirmed for today at ${t12(r.time)} (${r.pax} guests, ${r.area}). See you soon!`)}">Remind</a></td></tr>`).join(''):'<tr><td colspan="6" class="sub">No reservations today.</td></tr>'}
+function adv(id){const o=db.orders.find(x=>x.id===id);o.status=STEPS[STEPS.indexOf(o.status)+1];save();drawStaff()}
+function resetDemo(){if(confirm('Reset all demo data?')){db=seed();save();drawStaff();drawR()}}
+</script>
+</body>
+</html>

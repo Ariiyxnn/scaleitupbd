@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Signature Smile by Dr. Raji · Book an Appointment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f8fb;--card:#fff;--ink:#0f1e33;--muted:#5b6b80;--line:#e3e8ef;--brand:#0e7c86;--brand2:#0b5e66;--soft:#e6f4f5;--warn:#b45309;--ok:#15803d;--bad:#b91c1c}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+.demo{background:#0B1B33;color:#c7d2fe;font-size:12.5px;text-align:center;padding:7px 12px}
+.demo b{color:#fff}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.nav{display:flex;align-items:center;justify-content:space-between;height:62px;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--brand);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs button{border:0;background:none;padding:8px 12px;border-radius:8px;font:500 14px Inter,sans-serif;color:var(--muted);cursor:pointer}
+.tabs button.on{background:var(--soft);color:var(--brand2)}
+section{display:none;padding:28px 0 60px}
+section.on{display:block}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.hero h1{font-size:38px;line-height:1.15;letter-spacing:-.02em}
+.hero p{color:var(--muted);margin:14px 0 22px;font-size:16.5px}
+.btn{display:inline-block;border:0;background:var(--brand);color:#fff;padding:12px 20px;border-radius:10px;font:600 15px Inter,sans-serif;cursor:pointer}
+.btn:hover{background:var(--brand2)}
+.btn.ghost{background:#fff;color:var(--brand2);border:1px solid var(--line)}
+.btn.sm{padding:7px 12px;font-size:13px;border-radius:8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.hours li{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14.5px;list-style:none}
+.hours li:last-child{border:0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.svc h3{font-size:16px;margin-bottom:4px}
+.svc p{color:var(--muted);font-size:14px}
+h2{font-size:24px;margin:34px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);font-size:15px}
+.pill{display:inline-block;background:var(--soft);color:var(--brand2);padding:3px 10px;border-radius:99px;font-size:12.5px;font-weight:600}
+label{display:block;font-size:13.5px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;font:15px Inter,sans-serif;background:#fff}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slots button{border:1px solid var(--line);background:#fff;border-radius:8px;padding:8px 12px;font:500 14px Inter,sans-serif;cursor:pointer}
+.slots button.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.slots button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ok{background:#ecfdf3;border:1px solid #bbf7d0;color:#14532d;border-radius:12px;padding:18px;margin-top:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.st{font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px}
+.st.Booked{background:#eef2ff;color:#3730a3}.st.Arrived{background:#fef3c7;color:var(--warn)}.st.Done{background:#dcfce7;color:var(--ok)}.st.No-show{background:#fee2e2;color:var(--bad)}.st.Cancelled{background:#f1f5f9;color:#64748b}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi b{display:block;font-size:24px}
+.kpi span{color:var(--muted);font-size:13px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.bar{height:8px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.stages{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.stages span{font-size:12px;padding:3px 8px;border-radius:6px;background:#f1f5f9;color:#64748b;cursor:pointer}
+.stages span.d{background:#dcfce7;color:var(--ok)}
+.foot{color:var(--muted);font-size:13px;text-align:center;padding:24px 0;border-top:1px solid var(--line)}
+.foot a{color:var(--brand2)}
+.hide{display:none}
+@media(max-width:760px){.hero,.two,.grid3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.hero h1{font-size:30px}.tabs button{padding:7px 9px;font-size:13px}.nav{height:auto;padding:10px 0;flex-direction:column;align-items:flex-start}table{font-size:13px}}
+</style>
+<script src="/track.js" defer></script>
+</head>
+<body>
+<div class="demo"><b>Demo</b> made by ScaleItUp BD for Signature Smile. Prices, hours and data are samples, and nothing here is sent anywhere. It's all saved only on this device. Staff PIN: <b>1234</b></div>
+<header><div class="wrap nav">
+  <div class="logo"><i>✦</i>Signature Smile</div>
+  <nav class="tabs">
+    <button data-t="home" class="on">Home</button>
+    <button data-t="book">Book</button>
+    <button data-t="mine">My appointment</button>
+    <button data-t="staff">Staff panel</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<!-- HOME -->
+<section id="home" class="on">
+  <div class="hero">
+    <div>
+      <span class="pill">Advanced Dental &amp; Implant Centre · Narayanganj</span>
+      <h1>Book your visit with Dr. Raji in 30 seconds, any time of day.</h1>
+      <p>Implants, crowns &amp; bridges, dentures, smile makeovers and general dental care. Pick a free time slot and get a reminder before your visit. No calling needed.</p>
+      <div class="row"><button class="btn" onclick="go('book')">Book appointment</button><button class="btn ghost" onclick="go('mine')">Check my booking</button></div>
+    </div>
+    <div class="card">
+      <b>Chamber hours</b>
+      <ul class="hours" style="margin-top:8px">
+        <li><span>Sat – Thu</span><span>4:00 – 9:00 PM</span></li>
+        <li><span>Friday</span><span>5:00 – 8:00 PM</span></li>
+      </ul>
+      <p class="sub" style="margin-top:10px">📍 Masjid Market, Allama Iqbal Rd, Narayanganj<br>Consultations are by appointment.</p>
+    </div>
+  </div>
+
+  <h2>Treatments</h2>
+  <p class="sub">Every treatment is planned with you first, with the cost and number of visits explained up front.</p>
+  <div class="grid3" id="svcList"></div>
+
+  <h2>Why patients book online</h2>
+  <div class="grid3">
+    <div class="card svc"><h3>No waiting on the phone</h3><p>See real free slots and book even when the chamber is closed.</p></div>
+    <div class="card svc"><h3>Reminders before every visit</h3><p>Implant and RCT treatments take several visits. You'll get a reminder before each one.</p></div>
+    <div class="card svc"><h3>Your treatment plan, clearly</h3><p>Which stage you're at, what's next, and what's paid and still due, all in one place.</p></div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book">
+  <h2 style="margin-top:0">Book an appointment</h2>
+  <p class="sub">Choose a treatment, a date and a free slot.</p>
+  <div class="card" style="margin-top:16px;max-width:640px">
+    <div class="two">
+      <div><label>Your name</label><input id="bName" placeholder="e.g. Rahim Uddin"></div>
+      <div><label>Phone (WhatsApp)</label><input id="bPhone" placeholder="01XXXXXXXXX" inputmode="tel"></div>
+    </div>
+    <label>Treatment</label><select id="bSvc"></select>
+    <label>Date</label><input type="date" id="bDate">
+    <label>Free slots</label><div class="slots" id="bSlots"><span class="sub">Pick a date first.</span></div>
+    <label>Problem / notes (optional)</label><textarea id="bNote" rows="2" placeholder="e.g. pain in lower left tooth for 3 days"></textarea>
+    <div style="margin-top:18px"><button class="btn" onclick="book()">Confirm booking</button></div>
+    <div id="bDone"></div>
+  </div>
+</section>
+
+<!-- MINE -->
+<section id="mine">
+  <h2 style="margin-top:0">My appointment &amp; treatment</h2>
+  <p class="sub">Enter the phone number you booked with.</p>
+  <div class="card" style="margin-top:16px;max-width:640px">
+    <div class="row"><input id="mPhone" placeholder="01XXXXXXXXX" style="flex:1"><button class="btn" onclick="lookup()">Find</button></div>
+    <div id="mOut" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="staff">
+  <div id="lock" class="card" style="max-width:380px">
+    <b>Staff login</b><p class="sub">Demo PIN is 1234</p>
+    <div class="row" style="margin-top:10px"><input id="pin" type="password" placeholder="PIN" style="flex:1"><button class="btn" onclick="unlock()">Open</button></div>
+  </div>
+  <div id="panel" class="hide">
+    <div class="row" style="justify-content:space-between;align-items:center">
+      <div><h2 style="margin:0">Staff panel</h2><p class="sub">Today's chamber, patients and dues.</p></div>
+      <div class="row"><input type="date" id="sDate" style="width:auto"><button class="btn ghost sm" onclick="resetDemo()">Reset demo data</button></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi"><b id="k1">0</b><span>Appointments this day</span></div>
+      <div class="kpi"><b id="k2">0</b><span>Booked online</span></div>
+      <div class="kpi"><b id="k3">0</b><span>No-shows</span></div>
+      <div class="kpi"><b id="k4">৳0</b><span>Total due (all patients)</span></div>
+    </div>
+    <div class="card"><b>Schedule</b>
+      <div style="overflow-x:auto"><table><thead><tr><th>Time</th><th>Patient</th><th>Treatment</th><th>Status</th><th>Actions</th></tr></thead><tbody id="sRows"></tbody></table></div>
+    </div>
+    <div class="card" style="margin-top:14px"><b>Ongoing treatment plans</b><p class="sub">Click a stage to mark it done. Reminders open WhatsApp with the message already written.</p>
+      <div id="plans" style="margin-top:8px"></div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="foot">Demo built by <a href="https://scaleitupbd.com" target="_blank">ScaleItUp BD</a> · Less busywork. More business.</div>
+
+<script>
+const SERVICES=[
+ {id:'consult',n:'Consultation & check-up',d:'Full mouth check and treatment plan.',fee:500,stages:['Consultation']},
+ {id:'implant',n:'Dental implant',d:'Permanent replacement for a missing tooth.',fee:55000,stages:['Consultation & X-ray','Implant placement','Healing check','Crown fitting']},
+ {id:'crown',n:'Crown & bridge',d:'Restore broken or missing teeth.',fee:6000,stages:['Tooth preparation','Impression','Fitting']},
+ {id:'rct',n:'Root canal (RCT)',d:'Save an infected tooth without pain.',fee:7000,stages:['Visit 1: cleaning','Visit 2: filling','Visit 3: final check']},
+ {id:'denture',n:'Dentures',d:'Comfortable partial or full dentures.',fee:12000,stages:['Impression','Trial','Fitting']},
+ {id:'makeover',n:'Smile makeover',d:'Whitening, shaping and cosmetic work.',fee:15000,stages:['Smile design','Treatment','Review']},
+ {id:'scaling',n:'Scaling & polishing',d:'Clean, fresh teeth and healthy gums.',fee:1500,stages:['Scaling']}
+];
+const KEY='ss_demo_v1';
+const $=s=>document.querySelector(s);
+const fmt=n=>'৳'+Number(n).toLocaleString('en-IN');
+const today=()=>new Date().toISOString().slice(0,10);
+function addDays(d,n){const x=new Date(d);x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)}
+function slotsFor(date){const day=new Date(date+'T12:00').getDay();let s,e;if(day===5){s=17;e=20}else{s=16;e=21}const out=[];for(let h=s;h<e;h++){for(const m of [0,30]){out.push(String(h).padStart(2,'0')+':'+(m?'30':'00'))}}return out}
+function t12(t){let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return h+':'+String(m).padStart(2,'0')+' '+ap}
+function seed(){const t=today();return{appts:[
+ {id:1,name:'Nasrin Akter',phone:'01711000001',svc:'rct',date:t,time:'16:30',status:'Arrived',src:'Online',note:'Visit 2'},
+ {id:2,name:'Kamal Hossain',phone:'01811000002',svc:'implant',date:t,time:'17:00',status:'Booked',src:'Online',note:'Healing check'},
+ {id:3,name:'Shirin Sultana',phone:'01911000003',svc:'consult',date:t,time:'18:00',status:'Booked',src:'Phone',note:'Gum bleeding'},
+ {id:4,name:'Rafiq Ahmed',phone:'01611000004',svc:'scaling',date:t,time:'19:30',status:'Booked',src:'Online',note:''},
+ {id:5,name:'Mitu Rahman',phone:'01511000005',svc:'crown',date:addDays(t,1),time:'16:00',status:'Booked',src:'Online',note:''}],
+ plans:[
+ {phone:'01811000002',name:'Kamal Hossain',svc:'implant',done:2,total:55000,paid:30000,next:addDays(t,0)},
+ {phone:'01711000001',name:'Nasrin Akter',svc:'rct',done:1,total:7000,paid:3500,next:addDays(t,0)},
+ {phone:'01511000005',name:'Mitu Rahman',svc:'crown',done:1,total:6000,paid:2000,next:addDays(t,1)}],nextId:6}}
+let db;try{db=JSON.parse(localStorage.getItem(KEY))||seed()}catch(e){db=seed()}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}}
+const svc=id=>SERVICES.find(s=>s.id===id);
+
+function go(t){document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===t));document.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));window.scrollTo(0,0)}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>go(b.dataset.t));
+
+$('#svcList').innerHTML=SERVICES.map(s=>`<div class="card svc"><h3>${s.n}</h3><p>${s.d}</p><p style="margin-top:8px"><span class="pill">from ${fmt(s.fee)}</span> <span class="sub" style="font-size:12.5px">${s.stages.length} visit${s.stages.length>1?'s':''}</span></p></div>`).join('');
+$('#bSvc').innerHTML=SERVICES.map(s=>`<option value="${s.id}">${s.n}</option>`).join('');
+$('#bDate').min=today();$('#bDate').value=today();
+let pick=null;
+function drawSlots(){const d=$('#bDate').value;pick=null;if(!d){return}const taken=db.appts.filter(a=>a.date===d&&a.status!=='Cancelled').map(a=>a.time);const now=new Date();$('#bSlots').innerHTML=slotsFor(d).map(t=>{const past=d===today()&&(+t.slice(0,2)*60+ +t.slice(3))<=now.getHours()*60+now.getMinutes();return`<button ${taken.includes(t)||past?'disabled':''} data-s="${t}">${t12(t)}</button>`}).join('');document.querySelectorAll('#bSlots button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#bSlots button').forEach(x=>x.classList.remove('on'));b.classList.add('on');pick=b.dataset.s})}
+$('#bDate').onchange=drawSlots;drawSlots();
+function book(){const name=$('#bName').value.trim(),phone=$('#bPhone').value.replace(/\D/g,''),d=$('#bDate').value;if(!name||phone.length<11||!d||!pick){alert('Please fill your name, an 11-digit phone number, a date and a slot.');return}
+ const a={id:db.nextId++,name,phone,svc:$('#bSvc').value,date:d,time:pick,status:'Booked',src:'Online',note:$('#bNote').value.trim()};db.appts.push(a);
+ const s=svc(a.svc);if(s.stages.length>1&&!db.plans.find(p=>p.phone===phone&&p.svc===a.svc)){db.plans.push({phone,name,svc:a.svc,done:0,total:s.fee,paid:0,next:d})}save();
+ const serial=db.appts.filter(x=>x.date===d&&x.status!=='Cancelled').sort((x,y)=>x.time.localeCompare(y.time)).findIndex(x=>x.id===a.id)+1;
+ $('#bDone').innerHTML=`<div class="ok"><b>✅ Booking confirmed, ${name}!</b><br>${s.n} · ${new Date(d+'T12:00').toDateString()} · ${t12(pick)}<br>Your serial: <b>#${serial}</b><br><span style="font-size:13.5px">In the real system you'd get a WhatsApp/SMS confirmation now and a reminder 3 hours before your visit.</span></div>`;drawSlots()}
+
+function lookup(){const p=$('#mPhone').value.replace(/\D/g,'');const list=db.appts.filter(a=>a.phone===p&&a.status!=='Cancelled'&&a.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));const plans=db.plans.filter(x=>x.phone===p);
+ if(!list.length&&!plans.length){$('#mOut').innerHTML='<p class="sub">No booking found. Try 01811000002 (sample patient).</p>';return}
+ let h=list.map(a=>`<div class="card" style="margin-bottom:10px"><b>${svc(a.svc).n}</b><br>${new Date(a.date+'T12:00').toDateString()} · ${t12(a.time)} <span class="st ${a.status}">${a.status}</span><div class="row" style="margin-top:8px"><button class="btn ghost sm" onclick="cancelA(${a.id})">Cancel</button></div></div>`).join('');
+ h+=plans.map(pl=>{const s=svc(pl.svc);return`<div class="card" style="margin-bottom:10px"><b>Treatment plan: ${s.n}</b><div class="stages">${s.stages.map((st,i)=>`<span class="${i<pl.done?'d':''}">${i<pl.done?'✓ ':''}${st}</span>`).join('')}</div><p style="margin-top:8px;font-size:14px">Paid ${fmt(pl.paid)} of ${fmt(pl.total)} · <b>Due ${fmt(pl.total-pl.paid)}</b></p><div class="bar"><i style="width:${Math.round(pl.paid/pl.total*100)}%"></i></div></div>`}).join('');
+ $('#mOut').innerHTML=h}
+function cancelA(id){const a=db.appts.find(x=>x.id===id);if(a&&confirm('Cancel this appointment?')){a.status='Cancelled';save();lookup();drawSlots()}}
+
+function unlock(){if($('#pin').value==='1234'){$('#lock').classList.add('hide');$('#panel').classList.remove('hide');$('#sDate').value=today();drawStaff()}else alert('Wrong PIN (demo PIN is 1234)')}
+$('#sDate').onchange=()=>drawStaff();
+function wa(phone,msg){return'https://wa.me/88'+phone+'?text='+encodeURIComponent(msg)}
+function drawStaff(){const d=$('#sDate').value||today();const list=db.appts.filter(a=>a.date===d).sort((a,b)=>a.time.localeCompare(b.time));
+ $('#k1').textContent=list.filter(a=>a.status!=='Cancelled').length;$('#k2').textContent=list.filter(a=>a.src==='Online'&&a.status!=='Cancelled').length;$('#k3').textContent=list.filter(a=>a.status==='No-show').length;$('#k4').textContent=fmt(db.plans.reduce((s,p)=>s+(p.total-p.paid),0));
+ $('#sRows').innerHTML=list.length?list.map(a=>{const msg=`Assalamu Alaikum ${a.name}, reminder from Signature Smile: your ${svc(a.svc).n} appointment is on ${new Date(a.date+'T12:00').toDateString()} at ${t12(a.time)}. Masjid Market, Allama Iqbal Rd. Thank you.`;const rev=`Thank you for visiting Signature Smile, ${a.name}! If you're happy with your treatment, a short Google review would help us a lot.`;return`<tr><td><b>${t12(a.time)}</b></td><td>${a.name}<br><span class="sub" style="font-size:12.5px">${a.phone} · ${a.src}</span>${a.note?`<br><span class="sub" style="font-size:12.5px">📝 ${a.note}</span>`:''}</td><td>${svc(a.svc).n}</td><td><span class="st ${a.status}">${a.status}</span></td><td><div class="row">${['Arrived','Done','No-show'].map(s=>`<button class="btn ghost sm" onclick="setSt(${a.id},'${s}')">${s}</button>`).join('')}<a class="btn sm" target="_blank" href="${wa(a.phone,msg)}">Remind</a>${a.status==='Done'?`<a class="btn sm" target="_blank" href="${wa(a.phone,rev)}">Ask review</a>`:''}</div></td></tr>`}).join(''):'<tr><td colspan="5" class="sub">No appointments on this day.</td></tr>';
+ $('#plans').innerHTML=db.plans.map((p,i)=>{const s=svc(p.svc);return`<div style="padding:12px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between"><div><b>${p.name}</b> · ${s.n} <span class="sub" style="font-size:12.5px">${p.phone}</span></div><div class="row"><button class="btn ghost sm" onclick="pay(${i})">+ Payment</button><a class="btn sm" target="_blank" href="${wa(p.phone,`Assalamu Alaikum ${p.name}, this is Signature Smile. Your next step (${s.stages[Math.min(p.done,s.stages.length-1)]}) is due. Please book a slot here: ${location.href.split('#')[0]}`)}">Remind next visit</a></div></div><div class="stages">${s.stages.map((st,j)=>`<span class="${j<p.done?'d':''}" onclick="stage(${i},${j})">${j<p.done?'✓ ':''}${st}</span>`).join('')}</div><p style="font-size:13.5px;margin-top:6px">Paid ${fmt(p.paid)} / ${fmt(p.total)} · <b style="color:${p.total-p.paid>0?'var(--bad)':'var(--ok)'}">Due ${fmt(p.total-p.paid)}</b></p></div>`}).join('')}
+function setSt(id,s){db.appts.find(a=>a.id===id).status=s;save();drawStaff()}
+function stage(i,j){const p=db.plans[i];p.done=(p.done===j+1)?j:j+1;save();drawStaff()}
+function pay(i){const v=prompt('Payment received (৳):');const n=parseInt(v,10);if(n>0){db.plans[i].paid=Math.min(db.plans[i].total,db.plans[i].paid+n);save();drawStaff()}}
+function resetDemo(){if(confirm('Reset all demo data?')){db=seed();save();drawStaff();drawSlots()}}
+</script>
+</body>
+</html>
