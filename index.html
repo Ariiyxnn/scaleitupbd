@@ -85,6 +85,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 @media (max-width: 1024px){ [style*="minmax(min(240px, 100%), 1fr)); gap: 0"]{grid-template-columns:repeat(2,minmax(0,1fr)) !important} }
 @media (max-width: 520px){ [style*="minmax(min(240px, 100%), 1fr)); gap: 0"]{grid-template-columns:1fr !important} }
 @media (max-width:600px){#work article>div{padding-left:22px !important;padding-right:22px !important}#work article>div:first-child{padding-top:30px !important}}button:disabled{opacity:.7;cursor:wait}</style>
+<script src="/track.js" defer></script>
 </head>
 <body>
 
@@ -916,6 +917,7 @@ Now taking our first 10 founding clients
       lines.push('Contact: ' + contact);
       if ((f.get('link') || '').trim()) lines.push('Page/website: ' + f.get('link').trim());
       lines.push('Interested in: ' + f.get('service'));
+      if (window.siuTrackLead) window.siuTrackLead({ name: name, business: (f.get('business') || '').trim(), contact: contact, link: (f.get('link') || '').trim(), service: f.get('service') });
       window.open('https://wa.me/8801601227435?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
       form.hidden = true;
       document.getElementById('thanks').hidden = false;
