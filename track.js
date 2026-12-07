@@ -74,4 +74,21 @@
     px('Lead', { content_name: d.service || '' });
     sheet({ type: 'lead', name: d.name, business: d.business, contact: d.contact, link: d.link, service: d.service });
   };
+
+  // ---- Popup form (assets/lead.js -> /api/lead.php): mirror successful leads ----
+  if (window.fetch) {
+    var _fetch = window.fetch;
+    window.fetch = function (url, opts) {
+      var p = _fetch.apply(this, arguments);
+      try {
+        if (String(url).indexOf('/api/lead.php') !== -1 && opts && opts.body) {
+          var d = JSON.parse(opts.body);
+          p.then(function (r) { return r.clone().json(); }).then(function (r) {
+            if (r && r.ok) window.siuTrackLead({ name: d.name, business: d.business, contact: d.phone, link: d.message, service: d.type });
+          }).catch(function () {});
+        }
+      } catch (e) {}
+      return p;
+    };
+  }
 })();

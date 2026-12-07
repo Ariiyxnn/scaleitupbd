@@ -1,0 +1,6 @@
+# Runtime lead data from api/lead.php (personal data, never commit)
+api/leads/*
+!api/leads/.htaccess
+# Server-only backups
+.bak-*/
+index.backup-*.html
