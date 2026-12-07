@@ -4,7 +4,7 @@
 (function () {
   var GA4_ID = '';      // e.g. 'G-XXXXXXXXXX'  (GA4 > Admin > Data streams)
   var PIXEL_ID = '';    // e.g. '1234567890123456'  (Meta Events Manager)
-  var SHEET_URL = '';   // Apps Script web app URL ending in /exec
+  var SHEET_URL = 'https://script.google.com/macros/s/AKfycbzuTZaoSjbo03VswtwY1szzM-mJtEmBjsFf8WLVXwMvRrYcFxoSZM6ZFSEDz8t51A0i/exec';   // Apps Script web app URL ending in /exec
 
   var qs = new URLSearchParams(location.search);
   try {
