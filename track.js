@@ -19,16 +19,24 @@
   window.dataLayer = window.dataLayer || [];
   function gtag() { dataLayer.push(arguments); }
   window.gtag = window.gtag || gtag;
+  // Third-party scripts load after the page has painted (keeps phones fast); events queue until then.
+  function later(fn) {
+    if (document.readyState === 'complete') setTimeout(fn, 1);
+    else window.addEventListener('load', function () { setTimeout(fn, 1); });
+  }
   if (GA4_ID) {
-    var s = document.createElement('script');
-    s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
-    document.head.appendChild(s);
     gtag('js', new Date()); gtag('config', GA4_ID);
+    later(function () {
+      var s = document.createElement('script');
+      s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+      document.head.appendChild(s);
+    });
   }
 
   // ---- Meta Pixel ----
+  if (!/^\d{10,20}$/.test(PIXEL_ID)) PIXEL_ID = '';
   if (PIXEL_ID) {
-    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; later(function () { t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s) }) }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     fbq('init', PIXEL_ID); fbq('track', 'PageView');
   }
 
@@ -54,6 +62,7 @@
     if (first) {
       ga('demo_open', { demo: demo });
       px('ViewContent', { content_name: demo, content_category: 'demo' });
+      px('DemoOpen', { demo: demo }, true);   // custom event: build a 'opened their demo' audience
       sheet({ type: 'demo_open', demo: demo });
     }
   }
