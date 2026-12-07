@@ -15,18 +15,19 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://scaleitupbd.com/og.jpg">
 
-<meta name="theme-color" content="#0B1B33">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%221024%22%20height%3D%221024%22%20viewBox%3D%22-6%20-6%2060%2060%22%3E%3Crect%20x%3D%22-6%22%20y%3D%22-6%22%20width%3D%2260%22%20height%3D%2260%22%20fill%3D%22%234F46E5%22/%3E%3Cg%20transform%3D%22translate%280.5%201%29%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M9%2023V32.5Q9%2040%2016.5%2040H28.5Q36%2040%2036%2032.5V23%22%20stroke%3D%22%23C7D2FE%22%20stroke-width%3D%226.5%22/%3E%3Cpath%20d%3D%22M33%2024.5H19Q13%2024.5%2013%2018.5V16Q13%2010%2019%2010H29%22%20stroke%3D%22%234F46E5%22%20stroke-width%3D%2211%22/%3E%3Cpath%20d%3D%22M32%2024.5H19Q13%2024.5%2013%2018.5V16Q13%2010%2019%2010H29%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%226.5%22/%3E%3Cpath%20d%3D%22M28.5%204L39%2010L28.5%2016Z%22%20fill%3D%22%23FFFFFF%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.6%22/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#0A1428">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon-180.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=Hind+Siliguri:wght@500;600;700&amp;family=Instrument+Serif:ital@0;1&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#F7F6F3}
-a{color:#4F46E5}a:hover{color:#3730A3}
+body{margin:0;background:#FAF7F0}
+a{color:#3B33B5}a:hover{color:#2A2390}
 @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes flow{0%{top:0;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:100%;opacity:0}}
 @keyframes tick{0%,18%{opacity:0;transform:scale(.8)}26%,100%{opacity:1;transform:none}}
-@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.45)}50%{box-shadow:0 0 0 10px rgba(99,102,241,0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 0 0 rgba(76,68,200,.45)}50%{box-shadow:0 0 0 10px rgba(76,68,200,0)}}
 @keyframes marq{to{transform:translateX(-50%)}}
 @keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-20px)}}
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
@@ -36,12 +37,17 @@ a{color:#4F46E5}a:hover{color:#3730A3}
 .dot{animation:flow 4s cubic-bezier(.6,0,.4,1) infinite}.tick{animation:tick 4s ease infinite}.glow{animation:glow 2.4s ease-out infinite}
 .marq{animation:marq 38s linear infinite}.drift{animation:drift 14s ease-in-out infinite}.pop{animation:pop .45s cubic-bezier(.2,.7,.2,1) both}
 .draw{stroke-dasharray:90;animation:draw 1.4s cubic-bezier(.6,0,.2,1) .2s both}.b1{animation:blink 1.2s infinite}.b2{animation:blink 1.2s .2s infinite}.b3{animation:blink 1.2s .4s infinite}
-.card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px rgba(11,27,51,.22);border-color:#C7C9F5 !important}
-.btn{transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(79,70,229,.6)}
+.card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px rgba(10,20,40,.22);border-color:#D9C59B !important}
+.btn{transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px -10px rgba(201,149,47,.45)}
 .lnk{transition:color .2s ease}.lnk:hover{color:#FFFFFF !important}.flnk{transition:color .2s ease}.flnk:hover{color:#FFFFFF !important}
 @supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
 input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{color:#8A93A6}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
+
+.serif{font-family:'Instrument Serif',Georgia,serif !important;font-style:italic;font-weight:400 !important;letter-spacing:-0.01em !important}
+.grain::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.btn:hover{box-shadow:0 14px 30px -12px rgba(201,149,47,.55)}
+::selection{background:#EBCB86;color:#0A1428}
 </style>
 
 <style>html{scroll-behavior:smooth}section[id],div[id="top"]{scroll-margin-top:80px}[hidden]{display:none !important}
@@ -53,7 +59,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
   #menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
   #menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
   #menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
-  #nav{display:none !important;position:absolute;left:0;right:0;top:100%;flex-direction:column !important;align-items:stretch !important;gap:0 !important;background:#0B1B33;border-bottom:1px solid rgba(255,255,255,.1);padding:8px 20px 20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+  #nav{display:none !important;position:absolute;left:0;right:0;top:100%;flex-direction:column !important;align-items:stretch !important;gap:0 !important;background:#0A1428;border-bottom:1px solid rgba(255,255,255,.1);padding:8px 20px 20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
   #nav.open{display:flex !important}
   #nav a{padding:14px 4px;font-size:17px !important;border-bottom:1px solid rgba(255,255,255,.07)}
   #nav a.btn{margin-top:14px;text-align:center;border-bottom:0;padding:14px !important}
@@ -89,22 +95,23 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 </head>
 <body>
 
-<div style="background: #F7F6F3; color: #0B1B33; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
+<div style="background: #FAF7F0; color: #0A1428; font-family: Inter, system-ui, sans-serif; overflow-x: clip">
 
-<header style="position: sticky; top: 0; z-index: 50; background: rgba(11,27,51,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08)">
+<header style="position: sticky; top: 0; z-index: 50; background: rgba(10,20,40,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.08)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 32px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
 <a href="/#top" aria-label="ScaleItUp home" style="display: flex; align-items: center; gap: 11px; text-decoration: none; color: #FFFFFF">
-<svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(0.5 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23V32.5Q9 40 16.5 40H28.5Q36 40 36 32.5V23" stroke="#6366F1" stroke-width="6.5"></path><path d="M33 24.5H19Q13 24.5 13 18.5V16Q13 10 19 10H29" stroke="#0B1B33" stroke-width="11"></path><path class="draw" d="M32 24.5H19Q13 24.5 13 18.5V16Q13 10 19 10H29" stroke="#C7D2FE" stroke-width="6.5"></path><path d="M28.5 4L39 10L28.5 16Z" fill="#C7D2FE" stroke="#C7D2FE" stroke-width="1.6"></path></g></svg>
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.045em">ScaleIt<span style="color: #A5B4FC">Up</span><sup style="font-family: Inter, sans-serif; font-size: 9px; font-weight: 600; color: #8A97B0; letter-spacing: 0; margin-left: 2px">TM</sup></span>
+<svg width="36" height="36" aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="siu1b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A41D0"/><stop offset="1" stop-color="#1F1A73"/></linearGradient><linearGradient id="siu1g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0CB7A"/><stop offset="1" stop-color="#C9952F"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#siu1b)"/><path d="M15 47H37.5Q46 47 46 39.5Q46 32 37.5 32H26.5Q18 32 18 24.5Q18 17 26.5 17H38" fill="none" stroke="#FBF7EE" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 8.5L51 17L37 25.5Z" fill="url(#siu1g)" stroke="url(#siu1g)" stroke-width="3" stroke-linejoin="round"/></svg>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 22px; letter-spacing: -0.045em">ScaleItUp<span style="color: #D4A246; font-size: .55em; letter-spacing: .04em; margin-left: .25em; vertical-align: .55em">BD</span></span>
 </a>
 <button id="menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
 <nav id="nav" aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 30px; align-items: center; font-size: 15px">
 <a href="/#services" class="lnk" style="color: #B8C2D6; text-decoration: none">Services</a>
 <a href="/systems/" class="lnk" style="color: #B8C2D6; text-decoration: none">Our Work</a>
 <a href="/#usecases" class="lnk" style="color: #B8C2D6; text-decoration: none">Use cases</a>
+<a href="/#pricing" class="lnk" style="color: #B8C2D6; text-decoration: none">Pricing</a>
 <a href="/#process" class="lnk" style="color: #B8C2D6; text-decoration: none">Process</a>
 <a href="/#faq" class="lnk" style="color: #B8C2D6; text-decoration: none">FAQ</a>
-<a href="/#contact" class="btn" style="background: #4F46E5; color: #FFFFFF; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 10px">Get a free demo</a>
+<a href="/#contact" class="btn" style="background: linear-gradient(180deg,#E2B65E,#C9952F); color: #0A1428; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 10px">Get a free demo</a>
 </nav>
 </div>
 </header>
@@ -112,7 +119,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 <section id="work" style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 48px">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
 <div style="max-width: 680px">
-<div class="rv" style="font-size: 14px; font-weight: 600; color: #4F46E5">Our work</div>
+<div class="rv" style="font-size: 14px; font-weight: 600; color: #3B33B5">Our work</div>
 <h2 class="rv" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 3.8vw, 48px); letter-spacing: -0.03em; line-height: 1.12; margin: 12px 0 0">Real systems we've built.</h2>
 </div>
 <p class="rv" style="max-width: 400px; font-size: 17px; line-height: 1.65; color: #4B5468; margin: 0">Not mockups. Working tools and websites, built end to end by our team.</p>
@@ -133,7 +140,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 <div style="display: flex; gap: 10px"><span style="color: #F5C518">✓</span><span>Staff desk, rider app and a Google Sheet that fills itself</span></div>
 <div style="display: flex; gap: 10px"><span style="color: #F5C518">✓</span><span>Costs nothing to run each month</span></div>
 </div>
-<a href="/#contact" class="btn" style="align-self: flex-start; margin-top: 8px; background: #F5C518; color: #15100B; text-decoration: none; font-weight: 700; padding: 13px 20px; border-radius: 11px">Get a system like this →</a> <a href="/demo/odbhoot/" style="margin-left:14px;font-weight:600;color:#4F46E5;text-decoration:none">See it live →</a>
+<a href="/#contact" class="btn" style="align-self: flex-start; margin-top: 8px; background: #F5C518; color: #15100B; text-decoration: none; font-weight: 700; padding: 13px 20px; border-radius: 11px">Get a system like this →</a> <a href="/demo/odbhoot/" style="margin-left:14px;font-weight:600;color:#3B33B5;text-decoration:none">See it live →</a>
 </div>
 <div style="flex: 1.3 1 440px; min-width: 0; position: relative; padding: 32px 32px 0; display: flex; align-items: flex-end; background: radial-gradient(circle at 70% 30%, rgba(245,197,24,.16), rgba(245,197,24,0) 60%)">
 <img src="/work/od-site.jpg" alt="Odbhoot restaurant website with menu and Order now button" loading="lazy" style="width: 100%; display: block; border-radius: 14px 14px 0 0; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7)">
@@ -171,7 +178,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 <section id="demos" style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 112px">
 <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: flex-end">
 <div style="max-width: 680px">
-<div class="rv" style="font-size: 14px; font-weight: 600; color: #4F46E5">Systems for local businesses</div>
+<div class="rv" style="font-size: 14px; font-weight: 600; color: #3B33B5">Systems for local businesses</div>
 <h2 class="rv" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(32px, 3.8vw, 48px); letter-spacing: -0.03em; line-height: 1.12; margin: 12px 0 0">Systems we've built for Narayanganj businesses.</h2>
 </div>
 <p class="rv" style="max-width: 420px; font-size: 17px; line-height: 1.65; color: #4B5468; margin: 0">Each system was built around what that business's own customers say. Open one and try it: every button works.</p>
@@ -203,7 +210,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 <ul><li><span style="color:#0ea5e9">✓</span>Online appointment booking</li><li><span style="color:#0ea5e9">✓</span>Doctor profiles, services and prices</li><li><span style="color:#0ea5e9">✓</span>Reminders before every visit</li><li><span style="color:#0ea5e9">✓</span>Bangla and English</li></ul>
 <div class="dlinks"><small>See it working:</small><a href="/demo/smile-zone/">Smile Zone Dental →</a><a href="/demo/xenith/">Dr. Xenith's Dent →</a></div></div></article></div>
 <p class="rv" style="margin: 28px 0 0; font-size: 14px; color: #6B7385">These are free sample demos made for each business. Sample prices and data; not the official websites.</p>
-<a href="/#contact" class="btn rv" style="display: inline-block; margin-top: 18px; background: #4F46E5; color: #FFFFFF; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 11px">Get a free demo for your business →</a>
+<a href="/#contact" class="btn rv" style="display: inline-block; margin-top: 18px; background: linear-gradient(180deg,#E2B65E,#C9952F); color: #0A1428; text-decoration: none; font-weight: 700; padding: 14px 22px; border-radius: 11px">Get a free demo for your business →</a>
 </section>
 <style>
 .dgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:48px}
@@ -224,14 +231,14 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 @media(max-width:860px){.dgrid{grid-template-columns:1fr}}
 @media(max-width:480px){#demos{padding-left:18px!important;padding-right:18px!important}.dbody{padding:22px 20px 24px}.dshot{padding:16px 16px 0}}
 </style>
-<section style="max-width:1200px;margin:0 auto;padding:0 32px 96px;text-align:center"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);margin:0 0 12px">Want one for your business?</h2><p style="color:#4B5468;font-size:17px;margin:0 0 22px">We build a free working demo in 24 hours. You only pay if you want it.</p><a href="/#contact" style="display:inline-block;background:#4F46E5;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:16px 26px;border-radius:12px">Get your free demo</a></section>
-<footer style="background: #08142A; color: #9AA6BD">
+<section style="max-width:1200px;margin:0 auto;padding:0 32px 96px;text-align:center"><h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(26px,3vw,36px);margin:0 0 12px">Want one for your business?</h2><p style="color:#4B5468;font-size:17px;margin:0 0 22px">We build a free working demo in 24 hours. You only pay if you want it.</p><a href="/#contact" style="display:inline-block;background:#3B33B5;color:#fff;text-decoration:none;font-weight:600;font-size:16px;padding:16px 26px;border-radius:12px">Get your free demo</a></section>
+<footer style="background: #060E1E; color: #9AA6BD">
 <div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 28px">
 <div style="display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between">
 <div style="flex: 1 1 280px; max-width: 340px">
 <div style="display: flex; align-items: center; gap: 10px">
-<svg width="34" height="34" viewBox="0 0 48 48" aria-hidden="true"><g transform="translate(0.5 1)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M9 23V32.5Q9 40 16.5 40H28.5Q36 40 36 32.5V23" stroke="#6366F1" stroke-width="6.5"></path><path d="M33 24.5H19Q13 24.5 13 18.5V16Q13 10 19 10H29" stroke="#08142A" stroke-width="11"></path><path d="M32 24.5H19Q13 24.5 13 18.5V16Q13 10 19 10H29" stroke="#C7D2FE" stroke-width="6.5"></path><path d="M28.5 4L39 10L28.5 16Z" fill="#C7D2FE" stroke="#C7D2FE" stroke-width="1.6"></path></g></svg>
-<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #FFFFFF; font-size: 20px; letter-spacing: -0.045em">ScaleIt<span style="color: #A5B4FC">Up</span><sup style="font-family: Inter, sans-serif; font-size: 9px; font-weight: 600; color: #8A97B0; letter-spacing: 0; margin-left: 2px">TM</sup></span>
+<svg width="32" height="32" aria-hidden="true" viewBox="0 0 64 64"><defs><linearGradient id="siu2b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4A41D0"/><stop offset="1" stop-color="#1F1A73"/></linearGradient><linearGradient id="siu2g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0CB7A"/><stop offset="1" stop-color="#C9952F"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#siu2b)"/><path d="M15 47H37.5Q46 47 46 39.5Q46 32 37.5 32H26.5Q18 32 18 24.5Q18 17 26.5 17H38" fill="none" stroke="#FBF7EE" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M37 8.5L51 17L37 25.5Z" fill="url(#siu2g)" stroke="url(#siu2g)" stroke-width="3" stroke-linejoin="round"/></svg>
+<span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; color: #FFFFFF; font-size: 20px; letter-spacing: -0.045em">ScaleItUp<span style="color: #D4A246; font-size: .55em; letter-spacing: .04em; margin-left: .25em; vertical-align: .55em">BD</span></span>
 </div>
 <p style="font-size: 14px; line-height: 1.65; margin: 16px 0 0">AI chatbots, automation, websites and content for small businesses that want to work smarter.</p>
 </div>
@@ -242,6 +249,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 <a href="/#services" class="flnk" style="color: #9AA6BD; text-decoration: none">Automation</a>
 <a href="/#services" class="flnk" style="color: #9AA6BD; text-decoration: none">Websites</a>
 <a href="/#services" class="flnk" style="color: #9AA6BD; text-decoration: none">Content</a>
+<a href="/#pricing" class="flnk" style="color: #9AA6BD; text-decoration: none">Pricing</a>
 </div>
 <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
 <span style="color: #FFFFFF; font-weight: 600">Company</span>
@@ -255,25 +263,20 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 <a href="https://wa.me/8801601227435?text=Hi%20ScaleItUp%2C%20I%27d%20like%20a%20free%20demo" target="_blank" rel="noopener" class="flnk" style="color: #9AA6BD; text-decoration: none">WhatsApp: +880 1601-227435</a>
 <a href="mailto:contact@scaleitupbd.com" class="flnk" style="color: #9AA6BD; text-decoration: none">contact@scaleitupbd.com</a>
 <a href="https://www.instagram.com/scaleitupbd/" target="_blank" rel="noopener" class="flnk" style="color: #9AA6BD; text-decoration: none">Instagram: @scaleitupbd</a>
-</div>
-<div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
-<span style="color: #FFFFFF; font-weight: 600">Get in touch</span>
-<a href="https://wa.me/8801601227435?text=Hi%20ScaleItUp%2C%20I%27d%20like%20a%20free%20demo" target="_blank" rel="noopener" class="flnk" style="color: #9AA6BD; text-decoration: none">WhatsApp: +880 1601-227435</a>
-<a href="mailto:contact@scaleitupbd.com" class="flnk" style="color: #9AA6BD; text-decoration: none">contact@scaleitupbd.com</a>
 <a href="https://www.facebook.com/scaleitup.bd" target="_blank" rel="noopener" class="flnk" style="color: #9AA6BD; text-decoration: none">Facebook: ScaleItUp BD</a>
 </div>
 </div>
 </div>
 <div style="margin-top: 48px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.08); display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 13px">
 <span>© 2026 ScaleItUp BD. All rights reserved.</span>
-<span>Made in Dhaka, Bangladesh</span>
+<span>Made in Narayanganj, Bangladesh</span>
 </div>
 </div>
 </footer>
 <a href="https://wa.me/8801601227435?text=Hi%20ScaleItUp%2C%20I%27d%20like%20a%20free%20demo" target="_blank" rel="noopener" aria-label="Chat with ScaleItUp on WhatsApp" class="btn" style="position: fixed; right: 24px; bottom: 24px; z-index: 60; display: flex; align-items: center; gap: 10px; background: #16A34A; color: #FFFFFF; text-decoration: none; font-weight: 600; font-size: 15px; padding: 14px 20px 14px 16px; border-radius: 999px; box-shadow: 0 16px 36px -12px rgba(22,163,74,.6)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20.5l1.6-5.2A8.5 8.5 0 1 1 21 11.5z"></path></svg>WhatsApp us</a>
 </div>
 
-<script>window.__ROW_TPL__ = "\n<div class=\"pop\" style=\"display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; animation-delay: {{r.delay}}\">\n<div style=\"flex: 1 1 280px; display: flex; gap: 14px; align-items: center; background: #F7F6F3; border: 1px solid #EEECE7; border-radius: 14px; padding: 18px 20px; color: #5B6478; font-size: 16px; line-height: 1.5\">\n<span style=\"flex: none; width: 26px; height: 26px; border-radius: 50%; background: #FDECEC; color: #B42318; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700\">\u00d7</span><span>{{r.before}}</span>\n</div>\n<div style=\"flex: none; width: 40px; display: flex; align-items: center; justify-content: center\">\n<span style=\"width: 36px; height: 36px; border-radius: 50%; background: #EEF0FF; color: #4F46E5; display: flex; align-items: center; justify-content: center\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg></span>\n</div>\n<div style=\"flex: 1 1 280px; display: flex; gap: 14px; align-items: center; background: #F4F5FF; border: 1px solid #D9DBFB; border-radius: 14px; padding: 18px 20px; color: #1E1B4B; font-size: 16px; font-weight: 500; line-height: 1.5\">\n<span style=\"flex: none; width: 26px; height: 26px; border-radius: 50%; background: #4F46E5; color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700\">\u2713</span><span>{{r.after}}</span>\n</div>\n</div>\n";</script>
+<script>window.__ROW_TPL__ = "\n<div class=\"pop\" style=\"display: flex; flex-wrap: wrap; align-items: stretch; gap: 14px; animation-delay: {{r.delay}}\">\n<div style=\"flex: 1 1 280px; display: flex; gap: 14px; align-items: center; background: #FAF7F0; border: 1px solid #EFE8DA; border-radius: 14px; padding: 18px 20px; color: #5B6478; font-size: 16px; line-height: 1.5\">\n<span style=\"flex: none; width: 26px; height: 26px; border-radius: 50%; background: #FDECEC; color: #B42318; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 700\">\u00d7</span><span>{{r.before}}</span>\n</div>\n<div style=\"flex: none; width: 40px; display: flex; align-items: center; justify-content: center\">\n<span style=\"width: 36px; height: 36px; border-radius: 50%; background: #F3EDE1; color: #3B33B5; display: flex; align-items: center; justify-content: center\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"></path></svg></span>\n</div>\n<div style=\"flex: 1 1 280px; display: flex; gap: 14px; align-items: center; background: #F8F4EB; border: 1px solid #E5D9C2; border-radius: 14px; padding: 18px 20px; color: #1E1B4B; font-size: 16px; font-weight: 500; line-height: 1.5\">\n<span style=\"flex: none; width: 26px; height: 26px; border-radius: 50%; background: #D4A246; color: #0A1428; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700\">\u2713</span><span>{{r.after}}</span>\n</div>\n</div>\n";</script>
 <script>
 (function () {
 
@@ -294,8 +297,8 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
     { who: 's', text: 'Order #1042 saved to Google Sheets' }
   ];
   var styles = {
-    c: { align: 'flex-end', bg: '#4F46E5', fg: '#FFFFFF', border: '0', radius: '16px 16px 4px 16px' },
-    b: { align: 'flex-start', bg: '#FFFFFF', fg: '#0B1B33', border: '1px solid #E6E4DF', radius: '16px 16px 16px 4px' },
+    c: { align: 'flex-end', bg: '#3B33B5', fg: '#FFFFFF', border: '0', radius: '16px 16px 4px 16px' },
+    b: { align: 'flex-start', bg: '#FFFFFF', fg: '#0A1428', border: '1px solid #E8E1D3', radius: '16px 16px 16px 4px' },
     s: { align: 'center', bg: '#ECFDF5', fg: '#166534', border: '1px solid #BBF7D0', radius: '999px' }
   };
   var chat = document.getElementById('chat');
@@ -314,7 +317,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
   function typing() {
     var t = document.createElement('div');
     t.className = 'pop';
-    t.style.cssText = 'display:flex;gap:5px;padding:12px 14px;background:#FFFFFF;border:1px solid #E6E4DF;border-radius:16px 16px 16px 4px;align-self:flex-start';
+    t.style.cssText = 'display:flex;gap:5px;padding:12px 14px;background:#FFFFFF;border:1px solid #E8E1D3;border-radius:16px 16px 16px 4px;align-self:flex-start';
     t.innerHTML = '<span class="b1" style="width:7px;height:7px;border-radius:50%;background:#6B7488"></span><span class="b2" style="width:7px;height:7px;border-radius:50%;background:#6B7488"></span><span class="b3" style="width:7px;height:7px;border-radius:50%;background:#6B7488"></span>';
     return t;
   }
@@ -344,9 +347,9 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
     document.querySelectorAll('[data-tab]').forEach(function (b) {
       var on = Number(b.getAttribute('data-tab')) === i;
       b.setAttribute('aria-selected', on ? 'true' : 'false');
-      b.style.background = on ? '#0B1B33' : '#FFFFFF';
+      b.style.background = on ? '#0A1428' : '#FFFFFF';
       b.style.color = on ? '#FFFFFF' : '#3F4A5F';
-      b.style.borderColor = on ? '#0B1B33' : '#DAD8D2';
+      b.style.borderColor = on ? '#0A1428' : '#DDD4C3';
     });
     rows.innerHTML = inds[i].before.map(function (b, k) {
       return rowTpl.replace('{{r.before}}', esc(b)).replace('{{r.after}}', esc(inds[i].after[k])).replace('{{r.delay}}', (k * 0.08) + 's');
