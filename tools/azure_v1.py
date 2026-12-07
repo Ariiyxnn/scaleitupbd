@@ -171,6 +171,20 @@ section h2{text-wrap:balance}
 @supports (animation-timeline:scroll()){.scroll-bar{animation:azBar linear both;animation-timeline:scroll(root)}}
 @keyframes azBar{to{transform:scaleX(1)}}
 
+/* motion v2 */
+.hx-az-w{color:var(--azl);-webkit-text-fill-color:var(--azl)}
+.hx h1 .hw{display:inline-block;opacity:0;transform:translateY(60%) rotate(2deg);filter:blur(8px);animation:hxWord .95s var(--ease) forwards}
+@keyframes hxWord{to{opacity:1;transform:none;filter:blur(0)}}
+header .lnk{position:relative}header .lnk::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--azl);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+header .lnk:hover::after{transform:scaleX(1);transform-origin:left}
+.mag{transition:transform .5s var(--ease)!important}
+@supports (animation-timeline:view()){
+  .wk-frame img{animation:azClip linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+  .ab-num{animation:azPop linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+}
+@keyframes azClip{from{clip-path:inset(0 0 100% 0);transform:scale(1.08)}to{clip-path:inset(0 0 0 0);transform:none}}
+@keyframes azPop{from{opacity:0;transform:translateY(20px);letter-spacing:.02em}to{opacity:1;transform:none}}
+section svg{transition:transform .5s var(--ease)}div:hover>svg,div:hover>div>svg{transform:translateY(-2px) rotate(-6deg)}
 /* responsive hero */
 @media (max-width:1060px){
   #top.hx-wrap{grid-template-columns:1fr;padding:64px 28px 72px!important;gap:48px!important}
@@ -189,6 +203,7 @@ section h2{text-wrap:balance}
 }
 @media (prefers-reduced-motion:reduce){
   .hx-glow,.hx-az,.hx-shot,.hx-chip,.hx-pill i{animation:none!important}
+  .hx h1 .hw{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}.wk-frame img,.ab-num{animation:none!important}
   .hx-par{transition:none}.rv{animation:none!important;opacity:1!important;transform:none!important;filter:none!important}
 }
 </style>
@@ -206,6 +221,11 @@ var st=d.querySelector('.hx-stage');if(st&&!rm&&matchMedia('(pointer:fine)').mat
 d.querySelector('.hx').addEventListener('mousemove',function(e){var r=this.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
 L.forEach(function(l){var k=+l.dataset.depth;l.style.transform='translate3d('+(-x*k)+'px,'+(-y*k)+'px,0)'})});
 d.querySelector('.hx').addEventListener('mouseleave',function(){L.forEach(function(l){l.style.transform=''})})}
+/* hero headline: word-by-word */
+var h1=d.querySelector('.hx h1');if(h1&&!rm){var i=0;(function walk(n){[].slice.call(n.childNodes).forEach(function(c){if(c.nodeType===3){var f=d.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(t){if(!t)return;if(/^\s+$/.test(t)){f.appendChild(d.createTextNode(t));return}var s=d.createElement('span');s.className='hw';s.textContent=t;s.style.animationDelay=(.15+i++*.09)+'s';f.appendChild(s)});n.replaceChild(f,c)}else if(c.nodeType===1&&c.tagName!=='BR'){walk(c)}})})(h1);
+var az=h1.querySelector('.hx-az');if(az){az.style.animation='none';az.style.background='none';az.querySelectorAll('.hw').forEach(function(w){w.classList.add('hx-az-w')})}}
+/* magnetic buttons */
+if(!rm&&matchMedia('(pointer:fine)').matches){d.querySelectorAll('.hx-btn,.hx-ghost,.btn-az').forEach(function(b){b.classList.add('mag');b.addEventListener('mousemove',function(e){var r=b.getBoundingClientRect();b.style.transform='translate('+((e.clientX-r.left-r.width/2)*.18)+'px,'+((e.clientY-r.top-r.height/2)*.28)+'px)'});b.addEventListener('mouseleave',function(){b.style.transform=''})})}
 /* card spotlight tilt */
 if(!rm&&matchMedia('(pointer:fine)').matches){d.querySelectorAll('.wk-card').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(900px) rotateX('+(-y*3)+'deg) rotateY('+(x*4)+'deg) translateY(-4px)'});c.addEventListener('mouseleave',function(){c.style.transform=''})})}
 })();</script>
