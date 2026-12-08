@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SUMAC · Premium Turkish Doner, Uttor Chashara (demo by ScaleItUp BD)</title>
+<meta name="description" content="Demo website and ordering system built for SUMAC Turkish Doner, Uttor Chashara, Narayanganj by ScaleItUp BD.">
+<meta name="theme-color" content="#0b0908">
+<meta property="og:title" content="SUMAC · Order Turkish doner direct, book a table">
+<meta property="og:description" content="A full demo website and ordering system built for SUMAC by ScaleItUp BD.">
+<meta property="og:image" content="https://scaleitupbd.com/og.jpg">
+<meta name="robots" content="noindex">
+<style id="nofouc">html{background:#0b0908}body{opacity:0}</style><script>setTimeout(function(){if(document.body)document.body.style.opacity="1"},2500)</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Kaushan+Script&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="sumac.css?v=1">
+<script src="/track.js?v=2" defer></script>
+</head>
+<body>
+<div class="demo" id="demoBar">Demo built for SUMAC by <a href="https://scaleitupbd.com">ScaleItUp BD</a>. Not the official SUMAC site; orders and bookings stay on this device.</div>
+
+<header id="hdr"><div class="bar">
+  <a class="logo" href="#/">Sümac<i></i></a>
+  <span class="open" id="openTag"></span>
+  <nav class="links" id="links">
+    <a href="#/menu" data-k="nav_menu">Menu</a>
+    <a href="#/deals" data-k="nav_deals">Deals</a>
+    <a href="#/book" data-k="nav_book">Book a table</a>
+    <a href="#/party" data-k="nav_party">Groups & office</a>
+    <a href="#/about" data-k="nav_about">About</a>
+  </nav>
+  <div class="sp"></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">বাংলা</button>
+  <a class="ghost" href="#/track" data-k="track">Track order</a>
+  <button class="cartbtn" onclick="openCart()"><span data-k="cart">Cart</span> <b id="cc">0</b></button>
+  <button class="burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button>
+</div></header>
+
+<div id="tableBar" class="tablebar" hidden></div>
+<div id="app"></div>
+
+<footer id="ftr">
+  <div class="fgrid">
+    <div><div class="logo">Sümac<i></i></div><p class="mut" data-k="tagline">One bite. You're hooked.</p></div>
+    <div><b data-k="visit">Visit</b><p class="mut">Uttor Chashara, beside Labaid Hospital<br>Narayanganj 1430</p></div>
+    <div><b data-k="hours">Hours</b><p class="mut">Open daily<br>4 PM – 10 PM</p></div>
+    <div><b data-k="contact">Contact</b><p class="mut">01346-953889<br><a href="https://www.facebook.com/sumacbd/" target="_blank" rel="noopener">facebook.com/sumacbd</a><br>Also on Foodi &amp; foodpanda</p></div>
+  </div>
+  <p class="built">Website & ordering system by <a href="https://scaleitupbd.com">ScaleItUp BD</a> · <a href="#/admin">Staff login</a></p>
+</footer>
+
+<div class="fab" id="fab"><button class="cartbtn wide" onclick="openCart()"><span data-k="viewcart">View cart</span> · <span id="fabTot">৳0</span> <b id="cc2">0</b></button></div>
+
+<div class="drawer" id="drawer"><div class="shade" onclick="closeCart()"></div><div class="panel">
+  <div class="ph"><h3 id="ptitle">Your order</h3><button class="x" onclick="closeCart()">×</button></div>
+  <div class="pb" id="pb"></div>
+  <div class="sum" id="sum"></div>
+</div></div>
+
+<div class="modal" id="modal"><div class="shade" onclick="closeModal()"></div><div class="mbox" id="mbox"></div></div>
+
+<button class="chatfab" id="chatfab" onclick="toggleChat()">💬</button>
+<div class="chat" id="chat">
+  <div class="chead"><div class="cav">S</div><div><b>SUMAC</b><small>● <span data-k="replies">Replies instantly</span></small></div><button class="x" onclick="toggleChat()">×</button></div>
+  <div class="cmsgs" id="cmsgs"></div>
+  <div class="cchips" id="cchips"></div>
+  <form class="cform" onsubmit="event.preventDefault();chatSend(cin.value);cin.value=''"><input id="cin" placeholder="Type a message…" autocomplete="off"><button>➤</button></form>
+</div>
+
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
