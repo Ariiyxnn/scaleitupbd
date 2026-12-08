@@ -172,3 +172,5 @@ h1,h2{overflow-wrap:anywhere}
 .wabub{background:#0b3d2a;border-radius:14px 14px 14px 4px;padding:12px 14px;white-space:pre-wrap;font-size:14.5px;margin:12px 0}
 @media(max-width:1000px){.lanes{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.lanes,.cards2{grid-template-columns:1fr}.fbrow{grid-template-columns:1fr}.svc{flex-direction:column;align-items:flex-start}.sr{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}
+
+body{opacity:1;transition:opacity .15s}

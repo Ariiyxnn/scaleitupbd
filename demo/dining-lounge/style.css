@@ -233,3 +233,5 @@ body.has-fab .chatfab{bottom:88px}
 .fbrow{display:grid;grid-template-columns:110px 1fr auto;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px solid var(--line);font-size:14px}.fbrow:last-child{border:0}.fbrow b{color:var(--acc2)}
 .fbrow.bad{background:rgba(255,93,93,.07)}
 @media(max-width:560px){.fbrow{grid-template-columns:1fr}}
+
+body{opacity:1;transition:opacity .15s}

@@ -186,3 +186,5 @@ footer .logo small{color:#d9b3c6}
 @media(max-width:620px){.opts{grid-template-columns:1fr 1fr}.opt{padding:11px}.opt b{font-size:14px}.slots{grid-template-columns:repeat(3,1fr)}.slot{font-size:13px}}
 .fgrid>*{min-width:0;overflow-wrap:anywhere}
 .feebox .line{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:7px 0;border-bottom:1px dashed var(--line)}.feebox .line span{color:var(--mut)}
+
+body{opacity:1;transition:opacity .15s}
