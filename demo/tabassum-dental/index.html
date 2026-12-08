@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dr. Tabassum Dental · Book a dentist in Narayanganj (demo by ScaleItUp BD)</title>
+<meta name="description" content="Demo website and clinic system built for Dr. Tabassum Dental, Narayanganj, by ScaleItUp BD.">
+<meta name="theme-color" content="#9d174d">
+<meta property="og:title" content="Dr. Tabassum Dental · See the fee, book online, pay by bKash">
+<meta property="og:description" content="A demo website and clinic system built for Dr. Tabassum Dental by ScaleItUp BD.">
+<meta property="og:image" content="https://scaleitupbd.com/og.jpg">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<script src="/track.js?v=2" defer></script>
+</head>
+<body>
+<div class="demo">Demo built for Dr. Tabassum Dental by <a href="https://scaleitupbd.com">ScaleItUp BD</a>. Not the official site; bookings stay on this device. Prices are samples.</div>
+<header><div class="bar">
+  <a class="logo" href="#/"><span class="tooth">🦷</span><b>Dr. Tabassum</b><small>Dental</small></a>
+  <nav class="links" id="links">
+    <a href="#/services" data-k="services">Services</a>
+    <a href="#/branches" data-k="branches">Location</a>
+    <a href="#/doctors" data-k="doctors">Doctors</a>
+    <a href="#/my" data-k="my">My appointments</a>
+  </nav>
+  <div class="sp"></div>
+  <button class="lang" id="langBtn" onclick="toggleLang()">বাংলা</button>
+  <a class="btn sm" href="#/book" data-k="book">Book appointment</a>
+  <button class="burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button>
+</div></header>
+<div id="app"></div>
+<footer id="ftr"><div class="fgrid">
+  <div><div class="logo"><span class="tooth">🦷</span><b>Dr. Tabassum</b><small>Dental</small></div><p class="mut" style="margin-top:8px">Gentle dental care on Sher-e-Bangla Road, Narayanganj.</p></div>
+  <div><b data-k="contact">Contact</b><p class="mut">📞 <a href="tel:+8801721191219">01721-191219</a><br>💬 WhatsApp 01721-191219</p></div>
+  <div><b data-k="hours">Hours</b><p class="mut">Every day<br>4 PM – 10 PM<br><small>(sample hours)</small></p></div>
+  <div><b data-k="branches">Location</b><p class="mut">Narayanganj<br><a href="https://www.google.com/maps/search/?api=1&query=Dr.%20Tabassum%20Dental%20Narayanganj&query_place_id=ChIJeaLtQW6xVTcRzkyFW_b1-xo" target="_blank" rel="noopener">Open in Google Maps</a></p></div>
+</div><p class="built">Website & clinic system by <a href="https://scaleitupbd.com">ScaleItUp BD</a> · <a href="#/admin">Staff login</a></p></footer>
+<div class="modal" id="modal"><div class="shade" onclick="closeModal()"></div><div class="mbox" id="mbox"></div></div>
+<button class="chatfab" id="chatfab" onclick="toggleChat()">💬</button>
+<div class="chat" id="chat">
+  <div class="chead"><div class="cav">🦷</div><div><b>Tabassum Dental</b><small>● Replies instantly</small></div><button class="x" onclick="toggleChat()">×</button></div>
+  <div class="cmsgs" id="cmsgs"></div><div class="cchips" id="cchips"></div>
+  <form class="cform" onsubmit="event.preventDefault();chatSend(cin.value);cin.value=''"><input id="cin" placeholder="Type a message…" autocomplete="off"><button>➤</button></form>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>

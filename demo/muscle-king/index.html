@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muscle King Gym · Narayanganj (demo by ScaleItUp BD)</title>
+<meta name="description" content="Demo website and membership system built for Muscle King Gym, Narayanganj by ScaleItUp BD.">
+<meta name="theme-color" content="#0b0b0c">
+<meta property="og:title" content="Muscle King Gym · Your own trainer and workout plan, on your phone">
+<meta property="og:description" content="A demo website and membership system built for Muscle King Gym by ScaleItUp BD.">
+<meta property="og:image" content="https://scaleitupbd.com/demo/muscle-king/og.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="style.css">
+<script src="/track.js?v=2" defer></script>
+</head>
+<body>
+<div class="demo">Demo built for Muscle King Gym by <a href="https://scaleitupbd.com">ScaleItUp BD</a>. Not the official site; sample prices, and all data stays on this device.</div>
+<header><div class="bar">
+  <a class="logo" href="#/">MUSCLE<span>KING</span></a>
+  <span class="open" id="openTag"></span>
+  <nav class="links" id="links">
+    <a href="#/plans">Plans</a><a href="#/trial">Free trial</a><a href="#/member">My membership</a><a href="#/about">Location</a>
+  </nav>
+  <div class="sp"></div>
+  <a class="btn sm" href="#/join">Join now</a>
+  <button class="burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button>
+</div></header>
+<div id="app"></div>
+<footer>
+  <div class="fgrid">
+    <div><div class="logo">MUSCLE<span>KING</span></div><p class="mut">Serious training on Narayanganj Highway.</p></div>
+    <div><b>Visit</b><p class="mut">Narayanganj Highway, near Chashara<br>Narayanganj</p></div>
+    <div><b>Hours</b><p class="mut">Sat–Thu 6 AM – 11 PM<br>Friday 3 – 10 PM<br><small>(sample hours)</small></p></div>
+    <div><b>Contact</b><p class="mut">01817-100822</p></div>
+  </div>
+  <p class="built">Website & membership system by <a href="https://scaleitupbd.com">ScaleItUp BD</a> · <a href="#/admin">Staff login</a></p>
+</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body>
+</html>
