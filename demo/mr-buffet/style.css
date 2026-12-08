@@ -249,3 +249,5 @@ body.has-fab .chatfab{bottom:88px}
 .slotb b{display:block}.slotb small{color:var(--mut)}
 .meter{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:8px}.meter i{display:block;height:100%;background:var(--acc)}
 .stars button{background:none;border:0;font-size:34px;filter:grayscale(1);opacity:.5}.stars button.on{filter:none;opacity:1}
+
+body{opacity:1;transition:opacity .15s}

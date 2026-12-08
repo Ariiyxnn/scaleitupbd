@@ -185,3 +185,5 @@ footer .logo small{color:#9db5b6}
 .book>*,.admin>*,.split>*,.hero>*{min-width:0}
 @media(max-width:620px){.opts{grid-template-columns:1fr 1fr}.opt{padding:11px}.opt b{font-size:14px}.slots{grid-template-columns:repeat(3,1fr)}.slot{font-size:13px}}
 .fgrid>*{min-width:0;overflow-wrap:anywhere}
+
+body{opacity:1;transition:opacity .15s}

@@ -140,3 +140,5 @@ textarea.f{resize:vertical}
 .hero>div,.split>div{min-width:0}
 h1,h2{overflow-wrap:anywhere}
 @media(max-width:400px){h1{font-size:32px;letter-spacing:-1.4px}.logo{font-size:18px}.bar{gap:8px;padding:10px 12px}.bar .btn.sm{padding:8px 10px;font-size:12.5px}.wrap{padding:0 14px}.eyebrow{letter-spacing:.08em}.lead{font-size:16px}.facts{gap:18px}.facts b{font-size:22px}}
+
+body{opacity:1;transition:opacity .15s}

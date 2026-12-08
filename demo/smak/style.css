@@ -218,3 +218,5 @@ body.has-fab .chatfab{bottom:88px}
 .bars .br div{height:10px;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 @media(max-width:980px){.links{display:none}body.nav-open .links{display:flex;position:fixed;top:62px;left:0;right:0;flex-direction:column;background:var(--bg2);padding:10px 14px 16px;border-bottom:1px solid var(--line);margin:0}.burger{display:block}.ghost{display:none}.hero{grid-template-columns:1fr}.plate{max-width:420px;width:100%;margin:auto}.cards3{grid-template-columns:1fr}.split{grid-template-columns:1fr}.fgrid{grid-template-columns:1fr 1fr}.admin{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;position:static}.side button{flex:none}.stats{grid-template-columns:1fr 1fr}.kcols{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.bar .cartbtn{display:none}.open{display:none}h1{letter-spacing:-2px}.kcols{grid-template-columns:1fr}form.f2 .row2{grid-template-columns:1fr}.bars .br{grid-template-columns:110px 1fr 60px}.tbl .hm{display:none}.cats{top:59px}}
+
+body{opacity:1;transition:opacity .15s}
