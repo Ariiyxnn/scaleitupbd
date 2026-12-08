@@ -33,7 +33,7 @@ let DB={orders:S.get('orders',[]),bookings:S.get('bookings',[]),menu:S.get('menu
 const save=k=>S.set(k,DB[k]);
 const price=i=>DB.menu[i.id]?.price??i.base;
 const soldOut=i=>!!DB.menu[i.id]?.out;
-let cart=S.get('cart',[]),mode=S.get('mode','pickup'),promo=null,lang=S.get('lang','en');
+let cart=S.get('cart',[]),mode=S.get('mode','pickup'),promo=null,lang='en';
 const TABLE=(()=>{const t=new URLSearchParams(location.search).get('table');if(t){try{sessionStorage.setItem('sumac_table',t)}catch(e){}return t}try{return sessionStorage.getItem('sumac_table')}catch(e){return null}})();
 if(TABLE)mode='dinein';
 const ZONES=[['Chashara / Uttor Chashara',30],['Narayanganj city (other areas)',50],['Fatullah',70],['Siddhirganj / Hirajheel',90]];
@@ -47,7 +47,7 @@ bn:{nav_menu:'মেনু',nav_deals:'অফার',nav_book:'টেবিল �
  h_title:'এক কামড়েই<br><em>প্রেম।</em>',h_lead:'উত্তর চাষাড়া থেকে টাটকা কাটা টার্কিশ ডোনার, ছয়টি সিগনেচার সস। সরাসরি SUMAC থেকে অর্ডার দিন, রেডি টাইম বেছে নিন, লাইনে দাঁড়াতে হবে না। এখন ডাইন-ইনও।',order_now:'এখনই অর্ডার',book_table:'টেবিল বুক করুন',
  open:'এখন খোলা',closed:'বন্ধ · খুলবে',best:'সবচেয়ে বেশি অর্ডার হচ্ছে',why:'কেন সরাসরি SUMAC থেকে অর্ডার?',seeall:'পুরো মেনু দেখুন',your:'আপনার অর্ডার',empty:'কার্ট খালি।',pickup:'পিকআপ',delivery:'ডেলিভারি',dinein:'টেবিল',place:'অর্ডার কনফার্ম',sub:'সাবটোটাল',total:'মোট',add:'অর্ডারে যোগ করুন'}};
 const t=k=>T[lang][k]||T.en[k]||k;
-function applyLang(){document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));$('langBtn').textContent=lang==='en'?'বাংলা':'English';document.documentElement.lang=lang==='en'?'en':'bn'}
+function applyLang(){document.querySelectorAll('[data-k]').forEach(e=>e.textContent=t(e.dataset.k));if($('langBtn'))$('langBtn').textContent=lang==='en'?'বাংলা':'English';document.documentElement.lang=lang==='en'?'en':'bn'}
 function toggleLang(){lang=lang==='en'?'bn':'en';S.set('lang',lang);applyLang();route()}
 
 /* ---------- hours ---------- */
