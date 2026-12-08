@@ -22,8 +22,10 @@ $type     = clean($in['type'] ?? '', 60);
 $message  = clean($in['message'] ?? '', 800);
 $page     = clean($in['page'] ?? '', 200);
 
+// "phone" holds either an email or a phone number (any country).
+$isEmail = (bool)filter_var($phone, FILTER_VALIDATE_EMAIL);
 $digits = preg_replace('/\D/', '', $phone);
-if ($name === '' || strlen($digits) < 10) { http_response_code(400); echo json_encode(['ok'=>false,'error'=>'Please add your name and a valid phone number.']); exit; }
+if ($name === '' || (!$isEmail && strlen($digits) < 8)) { http_response_code(400); echo json_encode(['ok'=>false,'error'=>'Please add your name and an email or phone number.']); exit; }
 
 // Simple rate limit: 5 requests per IP per hour.
 $dir = __DIR__ . '/leads';
@@ -50,11 +52,20 @@ if ($fh) {
 
 $to = 'contact@scaleitupbd.com';
 $subject = '=?UTF-8?B?' . base64_encode('New demo request: ' . ($business !== '' ? $business : $name)) . '?=';
-$wa = 'https://wa.me/88' . ltrim(substr($digits, -11), '+');
+// WhatsApp link: BD local numbers (01XXXXXXXXX) get 880; numbers typed with + or 00 keep their own country code.
+$wa = '';
+if (!$isEmail) {
+  $intl = $digits;
+  if (preg_match('/^\s*00/', $phone)) { $intl = substr($digits, 2); }
+  elseif (preg_match('/^01\d{9}$/', $digits)) { $intl = '88' . $digits; }
+  elseif (preg_match('/^1\d{9}$/', $digits) && strpos(trim($phone), '+') !== 0) { $intl = '880' . $digits; }
+  $wa = 'https://wa.me/' . $intl;
+}
 $body = "New demo request from scaleitupbd.com\n\n"
-      . "Name: $name\nPhone/WhatsApp: $phone\nBusiness: $business\nType: $type\n\nMessage:\n$message\n\n"
-      . "Reply on WhatsApp: $wa\nPage: $page\nTime (Dhaka): $when\n";
+      . "Name: $name\n" . ($isEmail ? "Email: $phone\n" : "Phone/WhatsApp: $phone\n") . "Business: $business\nType: $type\n\nMessage:\n$message\n\n"
+      . ($isEmail ? "Reply by email: $phone\n" : "Reply on WhatsApp: $wa\n") . "Page: $page\nTime (Dhaka): $when\n";
 $headers = "From: ScaleItUp Website <contact@scaleitupbd.com>\r\n"
+         . ($isEmail ? "Reply-To: $phone\r\n" : '')
          . "Content-Type: text/plain; charset=UTF-8\r\n";
 $sent = @mail($to, $subject, $body, $headers, '-fcontact@scaleitupbd.com');
 

@@ -48,10 +48,10 @@
         '<b id="su-t">Get your free demo</b>' +
         '<p>Tell us about your business. We build a working demo in 24 hours, and you only pay if you want it.</p></div>' +
       '<form class="su-f" novalidate>' +
-        '<div class="su-2"><label>Your name<input name="name" autocomplete="name" required placeholder="e.g. Rahim Uddin"></label>' +
-        '<label>Phone / WhatsApp<input name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="01XXXXXXXXX"></label></div>' +
-        '<div class="su-2"><label>Business name<input name="business" placeholder="e.g. Rahim Fashion"></label>' +
-        '<label>Business type<select name="type"><option value="">Choose one</option><option>Restaurant / café</option><option>Clinic / dental</option><option>Beauty parlour / salon</option><option>Gym / fitness</option><option>Coaching / school</option><option>Online shop</option><option>Other</option></select></label></div>' +
+        '<div class="su-2"><label>Your name<input name="name" autocomplete="name" required placeholder="Your name"></label>' +
+        '<label>Email or WhatsApp<input name="phone" type="text" autocomplete="email" required placeholder="you@company.com or +880…"></label></div>' +
+        '<div class="su-2"><label>Business name<input name="business" placeholder="Business name"></label>' +
+        '<label>Business type<select name="type"><option value="">Choose one</option><option>Restaurant / café</option><option>Clinic / dental</option><option>Beauty parlour / salon</option><option>Gym / fitness</option><option>Coaching / school</option><option>Online shop / e-commerce</option><option>Agency / service business</option><option>Startup / SaaS</option><option>Other</option></select></label></div>' +
         '<label>What should it do? <span style="font-weight:400;color:#8A8A8A">(optional)</span><textarea name="message" rows="3" placeholder="e.g. take orders online, book appointments, send reminders"></textarea></label>' +
         '<div class="su-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
         '<div class="su-err" aria-live="polite"></div>' +
@@ -59,7 +59,7 @@
         '<div class="su-tr"><span>Free demo in 24 hours</span><span>Pay only if you like it</span><span>30 days of free fixes</span></div>' +
         '<a class="su-or" href="' + WA + '" target="_blank" rel="noopener">Prefer WhatsApp? Chat with us →</a>' +
       '</form>' +
-      '<div class="su-ok" hidden><div class="ic">✓</div><b>Request received!</b><p>Thank you. We\'ll contact you on WhatsApp or phone within 24 hours to talk about your demo.</p>' +
+      '<div class="su-ok" hidden><div class="ic">✓</div><b>Request received!</b><p>Thank you. We\'ll reply within 24 hours by email or WhatsApp to talk about your demo.</p>' +
         '<a class="su-go" style="display:inline-block;text-decoration:none" href="' + WA + '" target="_blank" rel="noopener">Message us on WhatsApp</a></div>' +
     '</div>';
   document.body.appendChild(ov);
@@ -87,7 +87,7 @@
     e.preventDefault();
     var d = {}; new FormData(form).forEach(function (v, k) { d[k] = String(v).trim(); });
     if (!d.name) { err.textContent = 'Please add your name.'; return; }
-    if ((d.phone || '').replace(/\D/g, '').length < 10) { err.textContent = 'Please add a valid phone number.'; return; }
+    var pv = d.phone || ''; if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(pv) && pv.replace(/\D/g, '').length < 8) { err.textContent = 'Please add an email, or a phone number with country code.'; return; }
     d.page = location.pathname;
     go.disabled = true; go.textContent = 'Sending…'; err.textContent = '';
     fetch('/api/lead.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
