@@ -8,7 +8,7 @@
   .su-ov.on .su-m{transform:none}
   .su-hd{background:#111628;color:#fff;padding:26px 28px 22px;border-radius:22px 22px 0 0;position:relative;overflow:hidden}
   .su-hd:after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.10),transparent 70%)}
-  .su-hd b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:23px;font-weight:800;letter-spacing:-.02em}
+  .su-hd b{display:block;font-family:Manrope,Inter,sans-serif;font-size:23px;font-weight:800;letter-spacing:-.02em}
   .su-hd p{margin:6px 0 0;color:#BDBDBD;font-size:14.5px;line-height:1.5}
   .su-x{position:absolute;right:14px;top:14px;z-index:2;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer}
   .su-x:hover{background:rgba(255,255,255,.26)}
@@ -28,7 +28,7 @@
   .su-tr span:before{content:"✓ ";color:#111628;font-weight:700}
   .su-ok{padding:34px 28px 30px;text-align:center}
   .su-ok .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#ECFDF3;color:#16a34a;display:grid;place-items:center;font-size:32px;animation:supop .5s cubic-bezier(.2,.9,.3,1.4)}
-  .su-ok b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:22px;margin-bottom:8px}
+  .su-ok b{display:block;font-family:Manrope,Inter,sans-serif;font-size:22px;margin-bottom:8px}
   .su-ok p{color:#525252;margin:0 0 20px;line-height:1.55}
   @keyframes supop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
   @media(max-width:520px){.su-2{grid-template-columns:1fr}.su-hd{padding:22px 22px 18px}.su-f{padding:18px 22px 22px}.su-m{border-radius:20px}}

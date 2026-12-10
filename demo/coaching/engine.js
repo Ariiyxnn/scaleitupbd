@@ -1,4 +1,4 @@
-/* Coaching centre website + student management system (demo) — built by ScaleItUp BD
+/* Coaching centre website + student management system (demo) — built by ScaleItUp
    Each client page sets window.CFG before loading this file. */
 'use strict';
 const C=window.CFG;
@@ -17,13 +17,13 @@ const pv=id=>($(id)?.querySelector('.on')||{}).dataset?.v;
 const B=C.batches; const batch=id=>B.find(b=>b.id===id);
 
 /* ---------- shell ---------- */
-document.title=C.name+' · '+C.city+' (demo by ScaleItUp BD)';
+document.title=C.name+' · '+C.city+' (demo by ScaleItUp)';
 document.documentElement.style.setProperty('--acc',C.acc);
-document.body.innerHTML=`<div class="demo">Demo built for ${esc(C.name)} by <a href="https://scaleitupbd.com">ScaleItUp BD</a>. Not the official site; sample batches, fees and students. Data stays on this device.</div>
+document.body.innerHTML=`<div class="demo">Demo built for ${esc(C.name)} by <a href="https://scaleitupbd.com">ScaleItUp</a>. Not the official site; sample batches, fees and students. Data stays on this device.</div>
 <header><div class="bar"><a class="logo" href="#/">${C.logo}</a><nav class="links"><a href="#/courses">Courses</a><a href="#/results">Results</a><a href="#/parent">Parent portal</a>${C.cert?'<a href="#/verify">Verify certificate</a>':''}<a href="#/contact">Contact</a></nav><div class="sp"></div><a class="btn sm" href="#/admission">Admission</a><button class="burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button></div></header>
 <div id="app"></div>
 <footer><div class="fgrid"><div><div class="logo">${C.logo}</div><p class="mut">${esc(C.tagline)}</p></div><div><b>Address</b><p class="mut">${esc(C.addr)}</p></div><div><b>Office hours</b><p class="mut">${esc(C.hours)}</p></div><div><b>Call</b><p class="mut">${esc(C.phone)}</p></div></div>
-<p class="built">Website & student system by <a href="https://scaleitupbd.com">ScaleItUp BD</a> · <a href="#/admin">Teacher login</a></p></footer>
+<p class="built">Website & student system by <a href="https://scaleitupbd.com">ScaleItUp</a> · <a href="#/admin">Teacher login</a></p></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div><div class="toast" id="toast"></div>`;
 
 /* ---------- data ---------- */

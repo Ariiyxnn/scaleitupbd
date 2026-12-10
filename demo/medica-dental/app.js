@@ -1,4 +1,4 @@
-/* Medica Dental Care — demo website + clinic system by ScaleItUp BD */
+/* Medica Dental Care — demo website + clinic system by ScaleItUp */
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -113,7 +113,7 @@ function pageAppt(id){const a=DB.appts.find(x=>x.id===id);if(!a)return `<div cla
  <p class="mut" style="font-size:13.5px;margin-top:12px">📍 ${esc(b.addr)}</p>
  ${a.status!=='cancelled'?`<div class="ctas" style="margin-top:16px"><button class="btn sm" onclick="ics('${a.id}')">📅 Add to calendar</button><a class="btn alt sm" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.q)}">🧭 Directions</a><button class="btn alt sm" onclick="cancelAppt('${a.id}')">Cancel</button></div><p class="note">In the live version you'd get an SMS/WhatsApp confirmation now and a reminder the day before. Staff see this booking instantly on their dashboard (Staff login at the bottom, PIN 1234).</p>`:''}</div></div></div>`}
 function ics(id){const a=DB.appts.find(x=>x.id===id);const s=svc(a.svc),b=br(a.branch);const st=a.date.replace(/-/g,'')+'T'+a.time.replace(':','')+'00';const [H,M]=a.time.split(':').map(Number);const e=new Date(a.date+'T'+a.time+':00');e.setMinutes(e.getMinutes()+s.min);const en=iso(e).replace(/-/g,'')+'T'+pad(e.getHours())+pad(e.getMinutes())+'00';
- const txt=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ScaleItUp BD//Medica Dental demo//EN\r\nBEGIN:VEVENT\r\nUID:${a.id}@medica-dental-demo\r\nDTSTAMP:${st}\r\nDTSTART:${st}\r\nDTEND:${en}\r\nSUMMARY:Medica Dental Care: ${s.n}\r\nLOCATION:${b.addr.replace(/,/g,'\\,')}\r\nDESCRIPTION:Booking code ${a.id}. Call ${PHONE} to change.\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Dental appointment\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+ const txt=`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//ScaleItUp//Medica Dental demo//EN\r\nBEGIN:VEVENT\r\nUID:${a.id}@medica-dental-demo\r\nDTSTAMP:${st}\r\nDTSTART:${st}\r\nDTEND:${en}\r\nSUMMARY:Medica Dental Care: ${s.n}\r\nLOCATION:${b.addr.replace(/,/g,'\\,')}\r\nDESCRIPTION:Booking code ${a.id}. Call ${PHONE} to change.\r\nBEGIN:VALARM\r\nTRIGGER:-PT2H\r\nACTION:DISPLAY\r\nDESCRIPTION:Dental appointment\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
  const u=URL.createObjectURL(new Blob([txt],{type:'text/calendar'}));const l=document.createElement('a');l.href=u;l.download='medica-dental-'+a.id+'.ics';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000)}
 function cancelAppt(id){const a=DB.appts.find(x=>x.id===id);if(!a)return;a.status='cancelled';save('appts');toast('Appointment cancelled');route()}
 function pageMy(){const ph=S.get('pphone','');const list=ph?DB.appts.filter(a=>a.phone===ph).sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)):[];
