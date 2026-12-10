@@ -15,10 +15,10 @@
   .su-f{padding:22px 28px 26px;display:grid;gap:14px}
   .su-f label{display:grid;gap:6px;font-size:13.5px;font-weight:600;color:#2A3045}
   .su-f input,.su-f select,.su-f textarea{width:100%;box-sizing:border-box;border:1.5px solid #E5E5E5;border-radius:12px;padding:12px 14px;font:15px Inter,system-ui,sans-serif;color:#111628;background:#FAFAFA;transition:border-color .15s,box-shadow .15s}
-  .su-f input:focus,.su-f select:focus,.su-f textarea:focus{outline:0;border-color:#3A6BFF;box-shadow:0 0 0 4px rgba(58,107,255,.18);background:#fff}
+  .su-f input:focus,.su-f select:focus,.su-f textarea:focus{outline:0;border-color:#4F46E5;box-shadow:0 0 0 4px rgba(79,70,229,.18);background:#fff}
   .su-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
   .su-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  .su-go{border:0;border-radius:12px;padding:15px;font:700 16px Inter,system-ui,sans-serif;color:#fff;background:#3A6BFF;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
+  .su-go{border:0;border-radius:12px;padding:15px;font:700 16px Inter,system-ui,sans-serif;color:#fff;background:#4F46E5;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.35);transition:transform .15s,box-shadow .15s}
   .su-go:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(0,0,0,.45)}
   .su-go[disabled]{opacity:.65;cursor:wait;transform:none}
   .su-or{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#5C5C5C;text-decoration:none;font-weight:600}
