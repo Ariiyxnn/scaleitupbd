@@ -1,4 +1,4 @@
-/* Beauty parlour website + booking system (demo) — built by ScaleItUp BD. Each client page sets window.CFG. */
+/* Beauty parlour website + booking system (demo) — built by ScaleItUp. Each client page sets window.CFG. */
 'use strict';
 const C=window.CFG;
 const $=id=>document.getElementById(id);
@@ -29,13 +29,13 @@ const ST=C.staff||[['Senior makeup artist',C.owner||'Sumi','Bridal & party makeu
 const SLOTS=[];for(let m=C.open*60;m<C.close*60-30;m+=30)SLOTS.push(m);
 
 /* ---------- shell ---------- */
-document.title=C.name+' (demo by ScaleItUp BD)';
+document.title=C.name+' (demo by ScaleItUp)';
 document.documentElement.style.setProperty('--acc',C.acc);
-document.body.innerHTML=`<div class="demo">Demo built for ${esc(C.name)} by <a href="https://scaleitupbd.com">ScaleItUp BD</a>. Not the official site; sample prices and clients. Data stays on this device.</div>
+document.body.innerHTML=`<div class="demo">Demo built for ${esc(C.name)} by <a href="https://scaleitupbd.com">ScaleItUp</a>. Not the official site; sample prices and clients. Data stays on this device.</div>
 <header><div class="bar"><a class="logo" href="#/">${C.logo}</a><nav class="links"><a href="#/services">Services</a><a href="#/bridal">Bridal</a><a href="#/looks">Bridal looks</a><a href="#/mybooking">My booking</a><a href="#/contact">Contact</a></nav><div class="sp"></div><a class="btn sm" href="#/book">Book now</a><button class="burger" onclick="document.body.classList.toggle('nav-open')" aria-label="Menu">☰</button></div></header>
 <div id="app"></div>
 <footer><div class="fgrid"><div><div class="logo">${C.logo}</div><p class="mut">${esc(C.tagline)}</p></div><div><b>Address</b><p class="mut">${esc(C.addr)}</p></div><div><b>Hours</b><p class="mut">${esc(C.hours)}</p></div><div><b>Call</b><p class="mut">${esc(C.phone)}</p></div></div>
-<p class="built">Website & booking system by <a href="https://scaleitupbd.com">ScaleItUp BD</a> · <a href="#/admin">Staff login</a></p></footer>
+<p class="built">Website & booking system by <a href="https://scaleitupbd.com">ScaleItUp</a> · <a href="#/admin">Staff login</a></p></footer>
 <div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div><div class="toast" id="toast"></div>`;
 
 /* ---------- data ---------- */

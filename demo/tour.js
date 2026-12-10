@@ -1,4 +1,4 @@
-/* "Start here" guide card shown on every ScaleItUp BD demo. Config: window.TOUR={name,color,steps:[[title,hint,hash]]} */
+/* "Start here" guide card shown on every ScaleItUp demo. Config: window.TOUR={name,color,steps:[[title,hint,hash]]} */
 (function(){
  var T=window.TOUR;if(!T)return;var K='tour_'+location.pathname;
  var css='.tour{position:fixed;left:16px;bottom:16px;z-index:80;width:330px;max-width:calc(100vw - 32px);background:#fff;color:#111;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.45);font:14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow:hidden}'
@@ -22,7 +22,7 @@
   if(st==='min'){el.innerHTML='<button class="tourpill">👋 Built for '+T.name+': start here</button>';el.firstChild.onclick=open}
   else{var d=done();el.className='tour';el.innerHTML='<div class="th"><span>👋 Built for '+T.name+'</span><button aria-label="Close">×</button></div><div class="tb">'+(T.why?'<p class="why">💡 '+T.why+'</p>':'')+'<p>A working demo you can try right now. Tap through these:</p>'
    +T.steps.map(function(x,i){return '<a class="st'+(d.indexOf(i)>=0?' done':'')+'" href="'+x[2]+'" data-i="'+i+'"><span class="n">'+(d.indexOf(i)>=0?'✓':i+1)+'</span><span><b>'+x[0]+'</b><small>'+x[1]+'</small></span></a>'}).join('')
-   +'</div><div class="ft">Made by ScaleItUp BD · 01601-227435</div>';
+   +'</div><div class="ft">Made by ScaleItUp · 01601-227435</div>';
    el.querySelector('.th button').onclick=close;
    [].forEach.call(el.querySelectorAll('a.st'),function(a){a.onclick=function(){mark(+a.dataset.i);if(innerWidth<700)setTimeout(close,50);else setTimeout(draw,50)}})}
   document.body.appendChild(el)}

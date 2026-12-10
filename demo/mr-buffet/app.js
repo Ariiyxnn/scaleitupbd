@@ -1,4 +1,4 @@
-/* Mr. Buffet demo website + buffet booking system — built by ScaleItUp BD */
+/* Mr. Buffet demo website + buffet booking system — built by ScaleItUp */
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
