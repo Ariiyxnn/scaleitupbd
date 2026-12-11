@@ -1,7 +1,7 @@
 /* Pricing section loader (home page only). Runs before the owner check so it shows for everyone. */
 (function () {
   if (location.pathname !== '/' && location.pathname !== '/index.html') return;
-  var s = document.createElement('script'); s.src = '/assets/pricing-v8.js?v=1'; s.defer = true;
+  var s = document.createElement('script'); s.src = '/assets/pricing-v9.js?v=1'; s.defer = true;
   document.head.appendChild(s);
 })();
 /* ScaleItUp BD tracking: GA4 + Meta Pixel + lead/demo-open log to Google Sheet.
