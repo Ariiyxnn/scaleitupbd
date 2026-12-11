@@ -25,7 +25,7 @@ const base = process.argv[2] || 'http://localhost:8099/';
         days30: /\b30\s+days\b/.test(document.body.innerText)
       }));
       // plan button -> form
-      await p.evaluate(() => { const t = document.querySelector('#pricing .pr-toggle'); if (t) t.click(); document.querySelector('#pricing a[data-plan="sell"]').click(); });
+      await p.evaluate(() => { const t = document.querySelector('#pricing .pr-toggle'); document.querySelector('#pricing a[data-plan="shop"]').click(); });
       const picked = await p.evaluate(() => document.querySelector('#demo-form select[name="service"]').value);
       const ok = r.check.ok && r.overflow <= 0 && r.region === region && r.nav && r.more && picked === 'Online shop' && !r.days30 && !errs.length
         && ['Online shop', 'Ads and marketing'].every(v => r.opts.includes(v));
