@@ -1,3 +1,9 @@
+/* Pricing section loader (home page only). Runs before the owner check so it shows for everyone. */
+(function () {
+  if (location.pathname !== '/' && location.pathname !== '/index.html') return;
+  var s = document.createElement('script'); s.src = '/assets/pricing-v12.js?v=1'; s.defer = true;
+  document.head.appendChild(s);
+})();
 /* ScaleItUp BD tracking: GA4 + Meta Pixel + lead/demo-open log to Google Sheet.
    Fill the three IDs below. Any one left empty is simply skipped.
    Your own visits: open any page once with ?owner=1 to stop logging this browser (?owner=0 to undo). */
