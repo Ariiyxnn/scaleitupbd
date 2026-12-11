@@ -199,6 +199,8 @@
     '#pricing .pr-small{font-size:14px;line-height:1.6;color:#6B7183;margin:28px 0 0;max-width:780px}' +
     '#pricing .pr-small b{color:#111628}' +
     '#pricing .pr-toggle-wrap{margin-top:40px}' +
+    '#pricing .pr-promise{margin:24px 0 0;padding:16px 20px;border-radius:16px;background:#EEF2FF;color:#3730A3;font-size:15px;line-height:1.55;max-width:780px}' +
+    '#pricing .pr-promise b{color:#111628}' +
     '#pricing .pr-toggle{font:600 16px Inter,system-ui,sans-serif;color:#111628;background:#fff;border:1px solid #D9DEEA;border-radius:999px;padding:14px 24px;cursor:pointer;transition:border-color .2s,background .2s}' +
     '#pricing .pr-toggle:hover{border-color:#4F46E5;background:#F5F6FF}' +
     '@media (max-width:980px){#pricing .pr-grid,#pricing .pr-month{grid-template-columns:1fr;max-width:560px}#pricing .pr-grid{gap:28px}#pricing .pr-kit{grid-template-columns:1fr;max-width:560px}#pricing .pr-list,#pricing .pr-why{max-width:560px}}' +
@@ -312,6 +314,7 @@
       '<h3>Why not just do it yourself with AI?</h3>' +
       '<p class="pr-sub">You can. Here is what that really takes, and what you get with us instead.</p>' +
       '<div class="pr-why">' + whyTable() + '</div>' +
+      '<p class="pr-promise"><b>Our promise:</b> if a free tool can do it for you, we’ll tell you on the free call and show you how.</p>' +
       '<p class="pr-wnote">We use AI too, that’s how we build fast and keep prices low. The difference: a person plans it, connects it, tests it and looks after it, so you get a result instead of a project.</p>' +
       '<div class="pr-toggle-wrap"><button type="button" class="pr-toggle" aria-expanded="false" aria-controls="pr-more">' + (BD ? 'See monthly plans and all prices' : 'See monthly plans and all services') + ' <span aria-hidden="true">↓</span></button></div>' +
       '<div id="pr-more" hidden>' +
