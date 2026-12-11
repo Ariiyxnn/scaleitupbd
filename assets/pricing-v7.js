@@ -21,15 +21,17 @@
   var P = {
     website: 4999, shop: 12999, ordering: 6999, custom: 14999,
     aiSetup: 4999, aiPlan: 1500, automation: 2999,
-    ads: 3999, reels: 8000, seo: 4999, care: 999
+    ads: 3999, reels: 8000, care: 999
   };
   // Names used wherever a service's price is shown. The check below makes sure each appears with one price.
   var NAME = {
     website: 'Business website', shop: 'Online shop', ordering: 'Ordering or booking system', custom: 'Custom tool',
     aiSetup: 'AI agent setup', aiPlan: 'AI plan', automation: 'Automation',
-    ads: 'Facebook and Instagram ads', reels: 'Short-form videos', seo: 'Local SEO', care: 'Care plan'
+    ads: 'Facebook and Instagram ads', reels: 'Short-form videos', care: 'Care plan'
   };
-  var MONTHLY_KEYS = { aiPlan: 1, ads: 1, reels: 1, seo: 1, care: 1 };
+  var MONTHLY_KEYS = { aiPlan: 1, ads: 1, reels: 1, care: 1 };
+  // Only sold inside bundles (easy enough to do yourself, so never sold alone).
+  var BUNDLE_ONLY = { website: 1 };
 
   // One-time bundles. parts = single services inside (ai1/ai3 = 1 or 3 months of AI plan).
   var BUNDLES = [
@@ -68,7 +70,6 @@
   ];
   var GROUPS = [
     { title: 'Websites and systems', rows: [
-      { key: 'website', note: 'Up to 5 pages, hosting, SEO, WhatsApp and Google Maps set up' },
       { key: 'shop', note: 'Up to 50 products, {pay} and cash on delivery, order alerts' },
       { key: 'ordering', note: 'QR menu, online orders or bookings, staff dashboard' },
       { key: 'custom', note: 'Trackers, dashboards, stock systems. Fixed quote after a short call', from: true }
@@ -81,7 +82,6 @@
     { title: 'Getting customers', rows: [
       { key: 'ads', note: 'Targeting, testing and tracking. Ad spend paid separately' },
       { key: 'reels', note: '8 videos a month, filmed at your business and edited. {FILM}' },
-      { key: 'seo', note: 'Rank higher on Google and Maps in your area' },
       { key: 'care', note: 'Updates, fixes and support after launch' }
     ] }
   ];
@@ -89,7 +89,7 @@
     ['Time', 'Weeks of learning tools, prompting and fixing', 'Live in days. You keep running your business'],
     ['The hard part', 'AI writes a draft. Domain, hosting, {PAYLOW}, WhatsApp API, Google Maps and forms are still on you', 'We connect everything and test it end to end'],
     ['When it breaks', 'You search for answers at midnight', '90 days of free fixes and a real person on WhatsApp'],
-    ['Getting customers', 'A page nobody finds', 'SEO, Google Maps, ads and videos that bring people in'],
+    ['Getting customers', 'A page nobody finds', 'Google Maps, ads and videos that bring people in'],
     ['Risk', 'Tool subscriptions and your time, with no result guaranteed', 'Free working demo first. Pay only if you like it']
   ];
   // Plan button -> contact form service
@@ -226,7 +226,7 @@
     if (!BD) return quoteBox();
     var sum = sumParts(b.parts);
     return '<div class="pr-price"><span class="pr-now" data-bundle="' + b.id + '" data-price="' + b.price + '">' + tk(b.price) + '</span><span class="pr-per">one-time</span></div>' +
-      '<div class="pr-offer"><span>As single services <b>' + tk(sum) + '</b></span><em>Save ' + Math.round((1 - b.price / sum) * 100) + '%</em></div>';
+      '<div class="pr-offer"><span>Parts priced separately <b>' + tk(sum) + '</b></span><em>Save ' + Math.round((1 - b.price / sum) * 100) + '%</em></div>';
   }
   function cta(label, id) {
     return '<div class="pr-cta"><a class="pr-btn" href="#contact" data-plan="' + id + '">' + label + '</a></div>';
@@ -275,6 +275,7 @@
     });
     Object.keys(seen).forEach(function (k) { if (Object.keys(seen[k]).length > 1) errors.push(NAME[k] + ' has more than one price'); });
     Object.keys(P).forEach(function (k) {
+      if (BUNDLE_ONLY[k]) return;
       var n = root.querySelectorAll('[data-svc-name="' + k + '"]').length;
       if (n !== 1) errors.push(NAME[k] + ' is listed ' + n + ' times in the service list');
     });
@@ -342,7 +343,7 @@
     // New services in the contact form's list, before "Not sure yet".
     document.querySelectorAll('select[name="service"]').forEach(function (sel) {
       var notSure = Array.prototype.find.call(sel.options, function (o) { return o.value === 'Not sure yet'; });
-      ['Online shop', 'Ads and marketing', 'SEO and Google Maps'].forEach(function (v) {
+      ['Online shop', 'Ads and marketing'].forEach(function (v) {
         if (Array.prototype.some.call(sel.options, function (o) { return o.value === v; })) return;
         var o = document.createElement('option'); o.value = v; o.textContent = v;
         sel.insertBefore(o, notSure || null);
@@ -355,7 +356,7 @@
       var more = document.createElement('div');
       more.id = 'siu-more';
       more.innerHTML = '<div class="mo-box"><b>We also do</b>' +
-        ['Online shops' + (BD ? ' with bKash' : ''), 'Ordering and booking systems', 'Facebook and Instagram ads', 'Short-form videos', 'Local SEO and Google ranking'].map(function (t) { return '<span class="mo-chip">' + t + '</span>'; }).join('') +
+        ['Online shops' + (BD ? ' with bKash' : ''), 'Ordering and booking systems', 'Facebook and Instagram ads', 'Short-form videos', 'AI agents and automation'].map(function (t) { return '<span class="mo-chip">' + t + '</span>'; }).join('') +
         '<a href="#pricing-all">' + (BD ? 'See all prices →' : 'See all services →') + '</a></div>';
       svcSec.appendChild(more);
     }

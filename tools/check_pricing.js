@@ -28,7 +28,7 @@ const base = process.argv[2] || 'http://localhost:8099/';
       await p.evaluate(() => { const t = document.querySelector('#pricing .pr-toggle'); if (t) t.click(); document.querySelector('#pricing a[data-plan="sell"]').click(); });
       const picked = await p.evaluate(() => document.querySelector('#demo-form select[name="service"]').value);
       const ok = r.check.ok && r.overflow <= 0 && r.region === region && r.nav && r.more && picked === 'Online shop' && !r.days30 && !errs.length
-        && ['Online shop', 'Ads and marketing', 'SEO and Google Maps'].every(v => r.opts.includes(v));
+        && ['Online shop', 'Ads and marketing'].every(v => r.opts.includes(v));
       if (!ok) bad++;
       console.log(`${ok ? 'PASS' : 'FAIL'} ${region} ${label}`, JSON.stringify({ errors: r.check.errors, overflow: r.overflow, picked, days30: r.days30, js: errs }));
       const el = await p.$('#pricing');
