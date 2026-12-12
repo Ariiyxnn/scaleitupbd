@@ -1,0 +1,34 @@
+{
+ "files": [
+  {
+   "target": "favicon-48.png",
+   "src": "favicon-48.png",
+   "sha256": "ba38e3405bfddc9369a7c5bbfa1594f990abbd7b77706b334e0e2c4cc98da760"
+  },
+  {
+   "target": "favicon.ico",
+   "src": "favicon.ico",
+   "sha256": "987a2d81d8be35bba1cee73e4dae18a6418178ac61dad3abb810a4dd26aeef92"
+  },
+  {
+   "target": "assets/v3/icon-192.png",
+   "src": "icon-192.png",
+   "sha256": "19101aea867d1d15fea4887494a810ef642612693cd124a391f64fb2f2290def"
+  },
+  {
+   "target": "assets/icon-180.png",
+   "src": "icon-180.png",
+   "sha256": "ba0a7df242d5988eb0652452666104ee9cf66b830963f35a4dad34ebe85961b2"
+  },
+  {
+   "target": "assets/icon-512.png",
+   "src": "icon-512.png",
+   "sha256": "af3ffa391b4faa3f8fa582670b03947af54bf106c53081171cbcc6511d380f4c"
+  },
+  {
+   "target": "work/index.html",
+   "src": "work-index.html",
+   "sha256": "222bc8998b4a20a18c4bd25b8a5d427319f947bccc02fb432b7ef81e4e4cf6bc"
+  }
+ ]
+}

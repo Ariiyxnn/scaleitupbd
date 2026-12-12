@@ -1,0 +1,62 @@
+[
+ {
+  "file": "index.html",
+  "find": "favicon-48.png?v=10",
+  "replace": "favicon-48.png?v=12",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "icon-192.png?v=11",
+  "replace": "icon-192.png?v=12",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "icon-180.png?v=11",
+  "replace": "icon-180.png?v=12",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "favicon-48.png?v=10",
+  "replace": "favicon-48.png?v=12",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "icon-192.png?v=11",
+  "replace": "icon-192.png?v=12",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "icon-180.png?v=11",
+  "replace": "icon-180.png?v=12",
+  "count": 1
+ },
+ {
+  "file": "systems/index.html",
+  "find": "favicon-48.png?v=10",
+  "replace": "favicon-48.png?v=12",
+  "count": 0
+ },
+ {
+  "file": "systems/index.html",
+  "find": "icon-192.png?v=11",
+  "replace": "icon-192.png?v=12",
+  "count": 0
+ },
+ {
+  "file": "systems/index.html",
+  "find": "icon-180.png?v=11",
+  "replace": "icon-180.png?v=12",
+  "count": 0
+ },
+ {
+  "file": "index.html",
+  "find": "<b>Now open</b>Founding client program, until 31 December <span",
+  "replace": "<b>Now open</b>Founding rates until 31 Dec <span",
+  "count": 1
+ }
+]
