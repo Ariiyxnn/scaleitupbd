@@ -1,0 +1,44 @@
+[
+ {
+  "file": "index.html",
+  "find": "scaleitup-logo.svg?v=3",
+  "replace": "scaleitup-logo.svg?v=4",
+  "count": 3
+ },
+ {
+  "file": "index.html",
+  "find": "og.jpg?v=8",
+  "replace": "og.jpg?v=9",
+  "count": 3
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "scaleitup-logo.svg?v=3",
+  "replace": "scaleitup-logo.svg?v=4",
+  "count": 2
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "og.jpg?v=8",
+  "replace": "og.jpg?v=9",
+  "count": 2
+ },
+ {
+  "file": "systems/index.html",
+  "find": "scaleitup-logo.svg?v=3",
+  "replace": "scaleitup-logo.svg?v=4",
+  "count": 0
+ },
+ {
+  "file": "systems/index.html",
+  "find": "og.jpg?v=8",
+  "replace": "og.jpg?v=9",
+  "count": 0
+ },
+ {
+  "file": "systems/index.html",
+  "find": "<article class=\"case rv\">\n<div>\n<div class=\"chips\"><span>Working demo</span><span>Ordering system</span><span>Website</span><span>Automation</span></div>\n<h3>Odbhoot</h3>\n<p>A demo ordering system we built for a restaurant in Chashara, Narayanganj, to show what is possible. Customers order and pay online, the kitchen manages every order from one screen, and riders get directions on their phone.</p>\n<ul class=\"ck\"><li>Menu, cart and bKash, cash or WhatsApp checkout, in Bangla and English</li><li>Live order tracking with a delivery countdown</li><li>Staff desk, rider app and a Google Sheet that fills itself</li><li>Costs nothing to run each month</li></ul>\n<div class=\"ctas\"><a href=\"/demo/odbhoot/\" class=\"btn btn-p\">Try the demo <span class=\"ar\" aria-hidden=\"true\">→</span></a><a href=\"/#contact\" class=\"btn btn-g\" data-lead>Get a system like this</a></div>\n</div>\n<div class=\"shots\">\n<div class=\"win\"><div class=\"win-bar\"><i></i><i></i><i></i></div><picture><source type=\"image/webp\" srcset=\"/work/od-site-640.webp?v=2 640w, /work/od-site-1280.webp?v=2 1280w\" sizes=\"(max-width:860px) 92vw, 640px\"><img src=\"/work/od-site.jpg?v=2\" alt=\"Odbhoot restaurant website with menu and Order now button\"></picture></div>\n<div class=\"ph\"><img src=\"/work/od-rider.jpg?v=2\" alt=\"Odbhoot rider app showing a delivery on the way\" loading=\"lazy\"></div>\n</div>\n<div class=\"figs\">\n<figure><picture><source type=\"image/webp\" srcset=\"/work/od-staff-640.webp 640w, /work/od-staff-1280.webp 1280w\" sizes=\"(max-width:860px) 92vw, 560px\"><img src=\"/work/od-staff.jpg\" alt=\"Odbhoot staff desk with an order card and delivery timer\" loading=\"lazy\"></picture><figcaption>Staff desk: every order, timer and payment in one place</figcaption></figure>\n<figure><picture><source type=\"image/webp\" srcset=\"/work/od-menu-640.webp 640w, /work/od-menu-1280.webp 1280w\" sizes=\"(max-width:860px) 92vw, 560px\"><img src=\"/work/od-menu.jpg\" alt=\"Odbhoot online menu with dishes and prices\" loading=\"lazy\"></picture><figcaption>Online menu: search, categories and one-tap add to cart</figcaption></figure>\n</div>\n</article>\n\n<article class=\"case rev rv\">",
+  "replace": "<article class=\"case rv\">",
+  "count": 1
+ }
+]

@@ -1,0 +1,14 @@
+{
+ "files": [
+  {
+   "target": "og.jpg",
+   "src": "og.jpg",
+   "sha256": "462a5822e4292d0944f64f9a0affc9911d0fb4f760e783cb3afae3f848797b69"
+  },
+  {
+   "target": "assets/v3/scaleitup-logo.svg",
+   "src": "scaleitup-logo.svg",
+   "sha256": "0ebeff089d729dd14bda6ea8dcb90782da2e2c8afc1e7969dcce64d37bca2a35"
+  }
+ ]
+}
