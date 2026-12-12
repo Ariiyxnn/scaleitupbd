@@ -1,0 +1,272 @@
+[
+ {
+  "file": "index.html",
+  "find": "og.jpg?v=7",
+  "replace": "og.jpg?v=8",
+  "count": 3
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "og.jpg?v=7",
+  "replace": "og.jpg?v=8",
+  "count": 2
+ },
+ {
+  "file": "systems/index.html",
+  "find": "og.jpg?v=7",
+  "replace": "og.jpg?v=8",
+  "count": 0
+ },
+ {
+  "file": "index.html",
+  "find": "icon-192.png?v=10",
+  "replace": "icon-192.png?v=11",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "icon-180.png?v=10",
+  "replace": "icon-180.png?v=11",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "/assets/v3/site.js?v=3",
+  "replace": "/assets/v3/site.js?v=4",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "/assets/v3/brand.css?v=3",
+  "replace": "/assets/v3/brand.css?v=4",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "icon-192.png?v=10",
+  "replace": "icon-192.png?v=11",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "icon-180.png?v=10",
+  "replace": "icon-180.png?v=11",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "/assets/v3/site.js?v=3",
+  "replace": "/assets/v3/site.js?v=4",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "/assets/v3/brand.css?v=3",
+  "replace": "/assets/v3/brand.css?v=4",
+  "count": 1
+ },
+ {
+  "file": "systems/index.html",
+  "find": "icon-192.png?v=10",
+  "replace": "icon-192.png?v=11",
+  "count": 0
+ },
+ {
+  "file": "systems/index.html",
+  "find": "icon-180.png?v=10",
+  "replace": "icon-180.png?v=11",
+  "count": 0
+ },
+ {
+  "file": "systems/index.html",
+  "find": "/assets/v3/site.js?v=3",
+  "replace": "/assets/v3/site.js?v=4",
+  "count": 0
+ },
+ {
+  "file": "systems/index.html",
+  "find": "/assets/v3/brand.css?v=3",
+  "replace": "/assets/v3/brand.css?v=4",
+  "count": 0
+ },
+ {
+  "file": "index.html",
+  "find": "<a href=\"#founding\" class=\"pill rv\" data-founding><b>Founding</b>Now taking 11 founding clients <span aria-hidden=\"true\">→</span></a>",
+  "replace": "<a href=\"#founding\" class=\"pill\" data-founding><b>Now open</b>Founding client program, until 31 December <span aria-hidden=\"true\">→</span></a>",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<img class=\"lockup rv d1\"",
+  "replace": "<img class=\"lockup\"",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<h1 class=\"rv d1\"><span>Less Busywork.",
+  "replace": "<h1><span>Less Busywork.",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<p class=\"sub rv d2\">AI agents",
+  "replace": "<p class=\"sub\">AI agents",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<p class=\"lead rv d2\">For businesses in Bangladesh",
+  "replace": "<p class=\"lead\">For businesses in Bangladesh",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<div class=\"ctas rv d3\">\n<a href=\"#contact\" class=\"btn btn-p\" data-lead>Get your free demo",
+  "replace": "<div class=\"ctas\">\n<a href=\"#contact\" class=\"btn btn-p\" data-lead>Get your free demo",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<span class=\"url\">odbhoot · order desk</span>",
+  "replace": "<span class=\"url\">dining lounge · kitchen board</span>",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<picture><source type=\"image/webp\" srcset=\"/work/od-site-640.webp?v=2 640w, /work/od-site-1280.webp?v=2 1280w\" sizes=\"(max-width:1100px) 92vw, 1024px\"><img src=\"/work/od-site.jpg?v=2\" alt=\"Odbhoot restaurant website demo\" width=\"1200\" height=\"514\" fetchpriority=\"high\"></picture>",
+  "replace": "<picture><source type=\"image/webp\" srcset=\"/work/demo-restaurant-640.webp?v=2 640w, /work/demo-restaurant-1280.webp?v=2 1280w\" sizes=\"(max-width:1100px) 92vw, 1024px\"><img class=\"crop\" src=\"/work/demo-restaurant.jpg?v=2\" alt=\"Restaurant kitchen board with live orders and table requests\" width=\"1200\" height=\"514\" fetchpriority=\"high\"></picture>",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<img src=\"/work/od-rider.jpg?v=2\" alt=\"Odbhoot rider app demo\" width=\"400\" height=\"694\">",
+  "replace": "<img src=\"/work/gym-phone.jpg?v=1\" alt=\"Gym membership system on a phone\" width=\"400\" height=\"694\">",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<a class=\"big rv\" href=\"/demo/odbhoot/\">\n<div class=\"fr\"><div class=\"win\"><div class=\"win-bar\"><i></i><i></i><i></i></div><picture><source type=\"image/webp\" srcset=\"/work/od-site-640.webp?v=2 640w, /work/od-site-1280.webp?v=2 1280w\" sizes=\"(max-width:860px) 92vw, 700px\"><img src=\"/work/od-site.jpg?v=2\" alt=\"Odbhoot restaurant website with menu and Order now button\" loading=\"lazy\" decoding=\"async\"></picture></div></div>\n<div class=\"mt\"><div><div class=\"kk\">Restaurant · Chashara</div><h3>Odbhoot</h3><p>Demo ordering system with staff desk and rider app. Orders come in without a single phone call.</p><span class=\"go\">Try the demo →</span></div></div>\n</a>",
+  "replace": "<a class=\"big rv\" href=\"/demo/dining-lounge/\">\n<div class=\"fr\"><div class=\"win\"><div class=\"win-bar\"><i></i><i></i><i></i></div><picture><source type=\"image/webp\" srcset=\"/work/demo-restaurant-640.webp?v=2 640w, /work/demo-restaurant-1280.webp?v=2 1280w\" sizes=\"(max-width:860px) 92vw, 700px\"><img src=\"/work/demo-restaurant.jpg?v=2\" alt=\"Restaurant kitchen board with live orders from table QR codes\" loading=\"lazy\" decoding=\"async\"></picture></div></div>\n<div class=\"mt\"><div><div class=\"kk\">Restaurant · Working demo</div><h3>Dining Lounge</h3><p>Guests order from the QR on their table. Every order lands on one kitchen board, and late ones turn red.</p><span class=\"go\">Try the demo →</span></div></div>\n</a>",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<a class=\"rv\" href=\"/demo/dining-lounge/\">\n<div class=\"fr\"><div class=\"win\"><div class=\"win-bar\"><i></i><i></i><i></i></div><picture><source type=\"image/webp\" srcset=\"/work/demo-restaurant-640.webp?v=2 640w, /work/demo-restaurant-1280.webp?v=2 1280w\" sizes=\"(max-width:860px) 92vw, 600px\"><img src=\"/work/demo-restaurant.jpg?v=2\" alt=\"Dining Lounge live order board\" loading=\"lazy\" decoding=\"async\"></picture></div></div>\n<div class=\"mt\"><div><div class=\"kk\">Restaurant · Working demo</div><h3>Dining Lounge</h3><p>Live order board from table QR to kitchen.</p></div></div>\n</a>",
+  "replace": "<a class=\"rv\" href=\"/demo/prianka/\">\n<div class=\"fr\"><div class=\"win\"><div class=\"win-bar\"><i></i><i></i><i></i></div><picture><source type=\"image/webp\" srcset=\"/work/demo-salon-640.webp 640w, /work/demo-salon-1280.webp 1280w\" sizes=\"(max-width:860px) 92vw, 600px\"><img src=\"/work/demo-salon.jpg\" alt=\"Beauty parlour booking dashboard by beautician\" loading=\"lazy\" decoding=\"async\"></picture></div></div>\n<div class=\"mt\"><div><div class=\"kk\">Beauty parlour · Working demo</div><h3>Prianka</h3><p>Online booking by beautician, with WhatsApp reminders.</p></div></div>\n</a>",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<span data-founding>From 15 to 31 December, our first 11 clients get founding prices, locked for 12 months once you pay the 50% advance. <b style=\"color:#fff\">11 of 11 places left.</b> </span>One fixed price for each package, agreed in writing. See your free demo first, and pay only if you are happy.",
+  "replace": "<span data-founding>Until 31 December, our first 11 clients get founding rates, locked for 12 months. </span>One fixed price for each package, agreed in writing. Nothing to pay until you have seen your free demo and said yes. Then 50% to start and 50% at launch.",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<span class=\"spots\">Only 11 spots</span>",
+  "replace": "<span class=\"spots\">Until 31 December</span>",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<p>Founding prices from 15 to 31 December, locked for 12 months.</p>",
+  "replace": "<p>Founding rates until 31 December, locked for 12 months.</p>",
+  "count": 1
+ },
+ {
+  "file": "index.html",
+  "find": "<b>Pay in two parts</b><p>Half to start, the rest only when you’re happy.</p>",
+  "replace": "<b>Pay in two parts</b><p>50% once you approve the demo, 50% at launch.</p>",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "built within 24 hours and free. You decide after you have seen it, and you pay only if you are happy.</p>",
+  "replace": "built within 24 hours and free. You decide after you have seen it, with nothing to pay until you say yes.</p>",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "Free working demo in 24 hours, pay only if you are happy.\">",
+  "replace": "Free working demo in 24 hours, nothing to pay until you approve it.\">",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "<li>Pay only if you are happy</li><li>Half to start, half at launch</li>",
+  "replace": "<li>Nothing to pay before you approve the demo</li><li>50% to start, 50% at launch</li>",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "<p>From 15 to 31 December 2026, our first 11 clients get every package at a founding price, locked for 12 months. Your price is locked when you pay the 50% advance. In return, we ask for a short video review and permission to share your project as a case study. After 31 December, or once the 11 places are taken, regular prices apply.</p>",
+  "replace": "<p>Until 31 December 2026, our first 11 clients get every package at a founding rate, locked for 12 months. In return, we ask for a short video review and permission to share your project as a case study. From 1 January, or once the 11 places are taken, standard rates apply.</p>",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "<span class=\"spots\">11 of 11 places left</span>",
+  "replace": "<span class=\"spots\">Until 31 December</span>",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "<h3>Pay the rest when happy</h3>",
+  "replace": "<h3>Pay the rest at launch</h3>",
+  "count": 1
+ },
+ {
+  "file": "pricing/index.html",
+  "find": "from 15 to 31 December 2026, for our first 11 clients only. Founding prices apply to the packages above, are locked when you pay the 50% advance, and stay locked for 12 months.",
+  "replace": "until 31 December 2026, for our first 11 clients only. Founding rates apply to the packages above and stay locked for 12 months from your first payment.",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/site.js",
+  "find": "var OPEN = Date.now() >= Date.parse('2026-12-15T00:00:00+06:00');",
+  "replace": "var OPEN = true;",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/site.js",
+  "find": "{ id: 'automate', name: 'AI Agent for Your Inbox', form: 'AI agent',",
+  "replace": "{ id: 'automate', name: 'AI Agent for Your Inbox', form: 'AI agent', after: 2,",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/site.js",
+  "find": "{ id: 'full', name: 'Run Everything Online', form: 'AI agent', hl: true,",
+  "replace": "{ id: 'full', name: 'Run Everything Online', form: 'AI agent', hl: true, after: 4,",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/site.js",
+  "find": "'<div class=\"pk-p\"><span class=\"now\">' + now(p) + '</span><span class=\"per\">' + (p.per || 'one-time') + '</span></div>' +",
+  "replace": "'<div class=\"pk-p\"><span class=\"now\">' + now(p) + '</span><span class=\"per\">' + (p.per || 'one-time') + '</span></div>' +\n        (p.after ? '<div class=\"pk-after\">Then AI plan ' + cur(MONTHLY[1].p[R]) + '/month from month ' + p.after + '</div>' : '') +",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/site.js",
+  "find": "(ENDED ? '' : '<div class=\"pk-fp\">Founding price' + (OPEN ? ', until 31 December' : ', 15 to 31 December') + (p.per ? ', first 3 months' : '') + '<span>Regular ' + reg(p) + (p.per ? '/month' : '') + '</span></div>') +",
+  "replace": "(ENDED ? '' : '<div class=\"pk-fp\">Founding rate until 31 December' + (p.per ? ', for your first 3 months' : ', locked for 12 months') + '</div>') +",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/site.js",
+  "find": "'<p class=\"pt-f\">' + (ENDED ? 'All packages and services on the pricing page.' : 'Founding prices shown. Regular prices and all services on the pricing page.') + '</p>'",
+  "replace": "'<p class=\"pt-f\">The AI agent includes its first month of AI plan, then ' + cur(MONTHLY[1].p[R]) + '/month. All packages and services on the pricing page.</p>'",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/site.js",
+  "find": "<span>Pay only if you like it</span>",
+  "replace": "<span>Nothing to pay before you approve</span>",
+  "count": 1
+ },
+ {
+  "file": "assets/v3/brand.css",
+  "find": ".p-hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.08;letter-spacing:-.02em}",
+  "replace": ".p-hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.08;letter-spacing:-.02em}\n/* Dec 12: taka sign in brand fonts, hero crop, monthly fee line */\n@font-face{font-family:\"Montserrat\";src:url(/assets/v3/taka.woff2) format(\"woff2\");font-weight:100 900;unicode-range:U+09F3}\n@font-face{font-family:\"Inter\";src:url(/assets/v3/taka.woff2) format(\"woff2\");font-weight:100 900;unicode-range:U+09F3}\n@font-face{font-family:\"Geist Mono\";src:url(/assets/v3/taka.woff2) format(\"woff2\");font-weight:100 900;unicode-range:U+09F3}\n.stage .win img.crop{aspect-ratio:1200/514;object-fit:cover;object-position:top;width:100%;height:auto}\n.pk-after{font-size:13px;line-height:1.4;color:#A3A3A3;margin-top:6px}",
+  "count": 1
+ }
+]

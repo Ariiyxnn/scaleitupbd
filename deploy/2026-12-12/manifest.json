@@ -1,0 +1,39 @@
+{
+ "files": [
+  {
+   "target": "og.jpg",
+   "src": "og.jpg",
+   "sha256": "139041cbd0fc0c463bcf9cb5d487eb3bffca327201cc59fb1366657afa088b03"
+  },
+  {
+   "target": "favicon.ico",
+   "src": "favicon.ico",
+   "sha256": "15f38955a4c85f3d72fa0b3bd8a17b8ceb1ad7734843787fbed355cf59f6f1ef"
+  },
+  {
+   "target": "assets/v3/icon-192.png",
+   "src": "icon-192.png",
+   "sha256": "4ae82376abc738a0892346e808cbb43313e8cac0306d9602e5466daa54306bc7"
+  },
+  {
+   "target": "assets/icon-512.png",
+   "src": "icon-512.png",
+   "sha256": "562a023733e55395c08d76bac4caf407d3beb46cd912589fafa3780f643c752c"
+  },
+  {
+   "target": "assets/icon-180.png",
+   "src": "icon-180.png",
+   "sha256": "4992ce64ac7a8885ebc4bab632a518672b8064ec67448ebf9fe1adb076f0b65d"
+  },
+  {
+   "target": "assets/v3/taka.woff2",
+   "src": "taka.woff2",
+   "sha256": "a957b976fff0ffe00fa592561519041226fafc95939c2ad09015208f86cd4605"
+  },
+  {
+   "target": "work/gym-phone.jpg",
+   "src": "gym-phone.jpg",
+   "sha256": "64aeb6155fbf4e97f08f2b07fa1c49588282aade163a77ce9d52452a54be38de"
+  }
+ ]
+}
