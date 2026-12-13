@@ -3,19 +3,19 @@
 SERV = [
  ('ai', 'AI agents', '24–48 hours', 'w-insights', 'An AI agent that answers your customers.',
   'It replies on Facebook, WhatsApp, Instagram or your website in seconds, in Bangla or English. It knows your prices, sizes, menu and opening hours, takes orders and bookings, and hands the chat to you when a person is needed.',
-  ['Trained on your own prices, products and FAQs', 'Takes orders, bookings and leads and saves them to a sheet', 'Hands over to you for anything sensitive', 'Monthly report of what customers asked'], 'From ৳3,499 + AI plan ৳2,499/mo'),
+  ['Trained on your own prices, products and FAQs', 'Takes orders, bookings and leads and saves them to a sheet', 'Hands over to you for anything sensitive', 'Monthly report of what customers asked'], 'Package from ৳3,499, first month of AI plan included'),
  ('automation', 'Business automation', '1–3 days', 'w-restaurant', 'Routine work that runs itself.',
   'We connect the tools you already use, such as WhatsApp, Google Sheets, Facebook and your website, so orders, confirmations, reminders and reports happen without anyone copying and pasting.',
-  ['New orders and leads saved automatically', 'WhatsApp confirmations and reminders sent for you', 'Daily or weekly summary of sales and bookings', 'Your team notified the moment something needs them'], 'Included in our systems'),
+  ['New orders and leads saved automatically', 'WhatsApp confirmations and reminders sent for you', 'Daily or weekly summary of sales and bookings', 'Your team notified the moment something needs them'], 'From ৳1,499 per workflow'),
  ('websites', 'Websites', '2–5 days', 'w-clinic', 'A website that brings you customers.',
   'Fast, mobile-first websites that make your business look credible and make it easy to call, message, book or order. Built for phones first, because that is where your customers are.',
-  ['Designed for phones first, loads fast on mobile data', 'WhatsApp, call, booking and order buttons', 'Google Maps, hours and reviews in one place', 'Hosting for 12 months included'], 'From ৳5,499'),
+  ['Designed for phones first, loads fast on mobile data', 'Online booking, ordering or a full online store if you need it', 'WhatsApp, call and direction buttons, Google Maps and hours', 'Hosting for 12 months included'], 'From ৳5,499 · booking site ৳8,499 · online store ৳9,999'),
  ('tools', 'Custom tools', 'From 5 days', 'w-gym', 'Simple software built around how you work.',
   'Member systems, booking calendars, order trackers, stock dashboards and student portals. Built for the way your team already works, and simple enough that nobody needs training.',
   ['Designed around your exact workflow', 'Works on phone and laptop, no app store needed', 'Payment links such as bKash where needed', 'Grows with you as you add branches or staff'], 'Fixed quote after your free demo'),
- ('content', 'Short-form content', 'First videos in 72 hours', 'w-salon', 'Videos that keep your page alive.',
-  'Reels, TikToks and Shorts that show your products and your place the way customers like to see them. Planned, filmed and edited for you, every week.',
-  ['Monthly plan of ideas based on what sells', 'Filmed at your location, edited by us', 'Captions and covers ready to post', 'Simple monthly review of what worked'], 'Fixed monthly quote'),
+ ('content', 'Videos & ads', 'First videos in 72 hours', 'w-salon', 'New customers finding you every month.',
+  'Short videos that show your products and your place, plus Facebook and Instagram ads that put them in front of new customers. Planned, filmed, edited and reported on every month.',
+  ['8 videos a month, scripted, filmed and edited', 'Facebook and Instagram ads run and tested every week', 'Filmed at your business in Narayanganj or Dhaka', 'Monthly report: what you spent and what it brought in'], 'Videos ৳11,999/mo · ads ৳5,999/mo · both ৳10,499/mo'),
 ]
 body = '<section class="wrap sec">' + head2('What we do', 'Five services.<br>One goal: less busywork.', 'Start with the one that hurts most. Each service works on its own, and they work even better together.')
 body += '<div class="g3 stg-src">' + ''.join(
@@ -66,15 +66,15 @@ page('work/', 'Our work', 'Working demos for restaurants, gyms, parlours, clinic
 # ---------------- USE CASES ----------------
 UC = [
  ('shops', 'Online shops', 'w-insights', ['Answering the same price and size questions all day', 'Copying orders into a notebook or spreadsheet', 'Losing customers who message late at night'],
-  ['Questions answered and orders taken around the clock', 'Every order saved to your sheet automatically', 'Customers receive an instant confirmation'], 'AI agent + automation', 'AI agent'),
+  ['Questions answered and orders taken around the clock', 'Every order saved to your sheet automatically', 'Customers receive an instant confirmation'], 'AI Agent for Your Inbox', 'AI agent'),
  ('restaurants', 'Restaurants & cafés', 'w-restaurant', ['Menu and price questions flood your inbox', 'Table bookings taken over the phone', 'Guests wait to order and to pay'],
-  ['Your AI agent shares the menu and takes bookings', 'Reservations confirmed automatically', 'QR ordering at the table, straight to the kitchen screen'], 'Online bookings or the complete system', 'The Dining Lounge'),
+  ['Your AI agent shares the menu and takes bookings', 'Reservations confirmed automatically', 'QR ordering at the table, straight to the kitchen screen'], 'Take Bookings Online', 'The Dining Lounge'),
  ('clinics', 'Clinics & salons', 'w-clinic', ['Reception tied up on the phone all day', 'Clients forget their appointments', 'Bookings written on paper'],
-  ['Clients book online or through chat', 'Automatic reminders before every visit', 'Every booking in one simple dashboard'], 'Online bookings', 'Smile Zone Dental'),
+  ['Clients book online or through chat', 'Automatic reminders before every visit', 'Every booking in one simple dashboard'], 'Take Bookings Online', 'Smile Zone Dental'),
  ('gyms', 'Gyms & fitness', 'w-gym', ['Chasing members for monthly fees', 'No idea who is due or who stopped coming', 'Front desk checks names in a register'],
-  ['Members renew online with bKash', 'WhatsApp reminders before every plan ends', 'Check-in that flags unpaid members instantly'], 'Complete system', 'GYM 71'),
+  ['Members renew online with bKash', 'WhatsApp reminders before every plan ends', 'Check-in that flags unpaid members instantly'], 'Run Everything Online', 'GYM 71'),
  ('coaching', 'Coaching & courses', 'w-coaching', ['Admission questions answered one by one', 'Attendance and fees tracked by hand', 'Parents call to ask about results'],
-  ['Questions answered and sign-ups collected instantly', 'Attendance SMS to parents in seconds', 'Results, ranks and fee status sent to every parent'], 'Complete system', 'Prism Science Academy'),
+  ['Questions answered and sign-ups collected instantly', 'Attendance SMS to parents in seconds', 'Results, ranks and fee status sent to every parent'], 'Run Everything Online', 'Prism Science Academy'),
 ]
 body = '<section class="wrap sec">' + head2('Use cases', 'Pick your business.<br>See what changes.', 'The same problems come up in every industry: repeated questions, manual bookings and missed messages. Here is what we fix for each.')
 body += '<div class="links rv" style="margin-top:28px">' + ''.join(f'<a href="#{i}">{n}</a>' for i, n, *_ in UC) + '</div>'
@@ -83,7 +83,7 @@ for k, (i, n, img, bef, aft, pkg, demo) in enumerate(UC):
     txt = (f'<div class="rv" id="{i}" style="scroll-margin-top:100px"><span class="tag">{n}</span><h2 class="h2" style="margin-top:16px;font-size:clamp(26px,3vw,38px)">{n}</h2>'
            '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px"><span class="lbl">The usual way</span><span class="lbl">With ScaleItUp</span></div>'
            f'<div style="display:flex;flex-direction:column;gap:10px;margin-top:10px">{rows}</div>'
-           f'<p class="p" style="margin-top:22px"><strong style="color:#0B1B33">Best fit:</strong> {pkg}. <a href="{L("work/")}" style="color:#0B1B33;font-weight:600">See the {demo} demo →</a></p></div>')
+           f'<p class="p" style="margin-top:22px"><strong style="color:#0B1B33">Best fit:</strong> <a href="{L("pricing/")}" style="color:#0B1B33;font-weight:600">{pkg}</a>. <a href="{L("work/")}" style="color:#0B1B33;font-weight:600">See the {demo} demo →</a></p></div>')
     im = shot(img, n)
     body += f'<div class="split" style="margin-top:{96 if k == 0 else 110}px">' + (txt + im if k % 2 == 0 else im + txt) + '</div>'
 body += '</section>' + band('Don’t see your business?', 'Tell us what eats your day. If we can fix it, you get a free demo in 24 hours. If we can’t, we will say so.')
@@ -112,36 +112,71 @@ page('process/', 'Process', 'From free call to launch in days: free demo in 24 h
      hero('Process', '', 'From first message', 'to live in days', 'A free demo within 24 hours, a fixed price in writing, and a launch your team is ready for.'), body)
 
 # ---------------- PRICING ----------------
+# Source: last live pricing (assets/v5/pricing.js?v=13). f = founding (until 31 Dec 2026), r = standard. Regions: bd ৳, in ₹, us $.
+def pr(f, r=None):
+    r = r or f
+    return (f'<span class="pr" data-f="{f[0]},{f[1]},{f[2]}" data-r="{r[0]},{r[1]},{r[2]}">৳{f[0]:,}</span>')
 PK = [
- ('AI Agent', '3,499', 'For businesses drowning in the same questions.', ['AI agent on Facebook, WhatsApp, Instagram or your website', 'Trained on your prices, products and FAQs', 'Orders and leads saved to a Google Sheet', 'Bangla and English', 'Hands the chat to you when needed'], '+ AI plan ৳2,499/month', False),
- ('Website', '5,499', 'For businesses that need to look credible online.', ['Mobile-first website, fast on mobile data', 'WhatsApp, call and direction buttons', 'Services, prices, hours and Google Maps', 'Basic Google setup so people can find you', 'Hosting for 12 months included'], 'One-time', False),
- ('Online Bookings', '8,499', 'For clinics, salons, restaurants and gyms.', ['Everything in Website', 'Online booking or ordering', 'Instant WhatsApp confirmations', 'Reminders before every appointment', 'Simple dashboard or sheet for your team'], 'One-time', True),
- ('Complete System', '12,499', 'For businesses ready to run on autopilot.', ['Everything in Online Bookings', 'AI agent on your main chat channel', 'Automations for orders, reminders and reports', 'Weekly summary of bookings and sales', 'Priority support'], '+ AI plan ৳2,499/month', False),
+ ('AI Agent for Your Inbox', (3499, 5499, 179), (4999, 7999, 249), 'Every message answered, day and night.', 'Busy inboxes, any business',
+  ['AI agent on WhatsApp, Messenger, Instagram or your site', 'Trained on your prices, services and policies', 'Hot leads sent to you, every enquiry saved to a sheet', 'First month of AI plan included'], 2, False),
+ ('Launch Your Website', (5499, 9999, 279), (7999, 14999, 399), 'A professional home for your brand, live in days.', 'Startups and new brands',
+  ['Custom website up to 5 pages, on your own domain', 'Google Maps, WhatsApp and contact form connected', 'Basic SEO and fast loading on phones', '2 automations, such as enquiries to WhatsApp and a sheet', '12 months of hosting and first month of Care'], 0, False),
+ ('Take Bookings Online', (8499, 14999, 419), (11999, 21999, 599), 'Your website books appointments and takes orders for you.', 'Clinics, salons, gyms, restaurants, studios',
+  ['Website with online booking, ordering or appointments', 'Staff dashboard, and a QR menu if you need one', '3 automations: confirmations, reminders and daily reports', 'First 2 months of Care included'], 0, False),
+ ('Run Everything Online', (12499, 22999, 629), (17999, 32999, 899), 'Website, bookings or store, AI agent and automations, all connected.', 'Growing businesses that want one connected system',
+  ['Booking website or online store with your first 50 products', 'AI agent on every channel, taking bookings or orders', '5 automations built around how you work', 'First 3 months of AI plan included', 'Priority support from the people who built it'], 4, True),
 ]
-body = ('<section class="wrap sec">' + head2('Founding prices until 31 December', 'Pick the system<br>that fits.', 'One fixed price for everyone in Bangladesh. Founding prices stay locked for 12 months from your first payment.')
-        + '<div class="g4">' + ''.join(
-            f'<div class="{"pcd" if rec else "pc"} card rv" style="display:flex;flex-direction:column">' + ('<span class="rec">Recommended</span>' if rec else '') +
-            f'<h3 class="h3">{n}</h3><p class="p" style="font-size:15px">{d}</p><div class="price">৳{p}<small> {"" if note.startswith("+") else "one-time"}</small></div>'
-            f'<div style="font-size:13px;color:{"#9AA6BD" if rec else "#7C879C"};margin-top:6px;min-height:18px">{note if note.startswith("+") else "&nbsp;"}</div>{chk(ul)}'
-            f'<div style="flex:1"></div><a class="{"btnl" if rec else "btno"}" href="{L("contact/")}" style="margin-top:26px;justify-content:center">Get a free demo</a></div>'
-            for n, p, d, ul, note, rec in PK) + '</div>'
-        + '<p class="p rv" style="margin-top:28px;font-size:15px">Outside Bangladesh? You get the same systems with a fixed quote in USD after your free demo.</p></section>')
-body += ('<section class="bg-w sec"><div class="wrap"><div class="split" style="align-items:start">' +
+AIP = (2499, 3999, 99)
+SINGLE = [('Single automation', (1499, 2499, 79), 'per workflow', 'One automated task, such as leads to a sheet, reminders or reports', False),
+          ('AI agent', (2999, 4999, 179), 'setup', 'Answers customers on WhatsApp, Messenger, Instagram or your site', True),
+          ('Website, build only', (5999, 9999, 299), 'one-time', 'Up to 5 pages on your domain, hosting for 12 months', False),
+          ('Booking website, build only', (6999, 11999, 349), 'one-time', 'Online booking or ordering, hosting for 12 months', False),
+          ('Online store, build only', (9999, 17999, 499), 'one-time', 'bKash and cash on delivery, hosting for 12 months. You add the products', False),
+          ('Custom tool', None, 'fixed quote', 'Member systems, portals, dashboards and trackers, quoted after your free demo', False)]
+MONTHLY = [('Care', (699, 1199, 39), 'Updates, fixes and WhatsApp support after launch'),
+           ('AI plan', AIP, 'Keeps your AI agent running and improving. Needed with an AI agent'),
+           ('Facebook and Instagram ads', (5999, 9999, 299), 'We plan, run, test and report on your ads every week. Ad spend paid separately, directly to Meta'),
+           ('Short-form videos', (11999, 19999, 499), '8 videos a month, scripted, filmed and edited')]
+def pk_card(n, f, r, tag, best, ul, after, hl):
+    return (f'<div class="{"pcd" if hl else "pc"} card rv" style="display:flex;flex-direction:column">' + ('<span class="rec">Most complete</span>' if hl else '') +
+            f'<h3 class="h3">{n}</h3><p class="p" style="font-size:15px">{tag}</p><div class="lbl" style="margin-top:14px">Best for: {best}</div>'
+            f'<div class="price">{pr(f, r)}<small> one-time</small></div>'
+            + (f'<div class="pnote">Then AI plan {pr(AIP)}/month from month {after}</div>' if after else '<div class="pnote fnote">Founding rate, locked for 12 months</div>')
+            + chk(ul) + f'<div style="flex:1"></div><a class="{"btnl" if hl else "btno"}" href="{L("contact/")}" style="margin-top:26px;justify-content:center">Get a free demo</a></div>')
+grow = ('<div class="pcd card rv grow"><div><span class="tag">Monthly</span><h3 class="h3" style="margin-top:16px">Grow Every Month</h3><p class="p">New people finding you, every month. A great website does nothing if nobody sees it.</p>'
+        f'<div class="price">{pr((10499, 17499, 449), (14999, 24999, 649))}<small> /month</small></div><div class="pnote fnote">Founding rate for your first 3 months</div></div>'
+        + chk(['Facebook and Instagram ads, run and tested every week', '8 short videos a month, 2 a week, scripted and edited', 'Monthly report: what you spent and what it brought in', 'Ad spend paid separately, directly to Meta']) + '</div>')
+def row(n, p, unit, note, plus=False):
+    price = (pr(p) + f' <i>{unit}</i>') if p else f'<i>{unit}</i>'
+    return f'<div class="prow rv"><div><b>{n}</b><span>{note}</span></div><div class="rp">{price}' + (f'<small>plus AI plan {pr(AIP)}/month</small>' if plus else '') + '</div></div>'
+body = ('<section class="wrap sec">' + head2('Packages', 'Pick the package<br>that fits.', 'Founding prices until 31 December, locked for 12 months from your first payment. Every package starts with a free working demo.')
+        + '<div class="g4">' + ''.join(pk_card(*x) for x in PK) + '</div>' + grow
+        + '<p class="p rv" id="region-note" style="margin-top:28px;font-size:15px">Prices in Bangladeshi taka. Outside Bangladesh? Prices show in your currency and are confirmed in writing after your free demo.</p></section>')
+body += ('<section class="bg-w sec"><div class="wrap">' + head2('Individual services', 'Need just one thing?', 'One fixed price for each. Build-only items do not include the automations and alerts that come with a package.')
+         + '<div class="plist"><div class="gh">One-time</div>' + ''.join(row(n, p, u, no, pl) for n, p, u, no, pl in SINGLE)
+         + '<div class="gh">Monthly</div>' + ''.join(row(n, p, '/month', no) for n, p, no in MONTHLY) + '</div></div></section>')
+body += ('<section class="wrap sec"><div class="split" style="align-items:start">' +
          head2('How payment works', 'Nothing to pay<br>until you say yes.', 'The demo is free. You pay half only after you have seen your demo and decided to go ahead, and the rest at launch.') +
-         '<div class="g2" style="margin-top:0;grid-template-columns:1fr">' + ''.join(f'<div class="pc card rv"><div class="num">{n}</div><h3 class="h3" style="margin-top:10px">{t}</h3><p class="p">{d}</p></div>' for n, t, d in [
+         '<div style="display:flex;flex-direction:column;gap:20px">' + ''.join(f'<div class="pc card rv"><div class="num">{n}</div><h3 class="h3" style="margin-top:10px">{t}</h3><p class="p">{d}</p></div>' for n, t, d in [
              ('01', 'See it working', 'Within 24 hours you get a working demo built for your business. Free.'), ('02', 'Pay 50% to start', 'Like it? Pay half and we connect everything and launch in 2 to 5 days.'),
-             ('03', 'Pay 50% at launch', 'Then 90 days of free fixes and a real person on WhatsApp.')]) + '</div></div></div></section>')
-body += ('<section class="wrap sec">' + head2('Monthly plans', 'Optional, and only<br>when you need them.') + '<div class="g2">' + ''.join(
-    f'<div class="pc card rv"><h3 class="h3">{n}</h3><div class="price" style="font-size:32px">{("৳"+p+"<small> /month</small>") if p[0].isdigit() else p}</div><p class="p">{d}</p></div>' for n, p, d in [
-        ('AI plan', '2,499', 'Keeps your AI agent running, covers its usage and improves its answers every month based on what customers ask.'),
-        ('Care', 'Ask us', 'Updates, fixes and WhatsApp support after your first 90 days. Many clients never need it.')]) + '</div>'
-         + '<div class="faq-cat rv" style="margin-top:80px"><div class="eyb">Pricing questions</div>' + faq_items([
-             ('Are these prices final?', 'Yes. Each package has one fixed price, and you get a written quote before we start. If your project needs something extra, we tell you the price before any work begins.'),
+             ('03', 'Pay 50% at launch', 'Then 90 days of free fixes and a real person on WhatsApp.')]) + '</div></div>'
+         + '<div class="faq-cat rv" style="margin-top:96px"><div class="eyb">Pricing questions</div>' + faq_items([
+             ('Are these prices final?', 'Yes. Each service has one fixed price, and you get a written quote before we start. If your project needs something extra, we tell you the price before any work begins.'),
              ('What do I pay before seeing anything?', 'Nothing. The demo is free. You pay half only after you have seen your demo and decided to go ahead.'),
-             ('How can I pay?', 'bKash, bank transfer or cash. Clients outside Bangladesh can pay by card or bank transfer in USD.'),
-             ('What happens after 31 December?', 'Founding prices end and standard rates apply to new clients. If you start before then, your founding price stays locked for 12 months.')]) + '</div></section>')
+             ('What are the monthly fees for?', 'The AI plan keeps your AI agent running, covers its usage and improves it over time. Care covers updates, fixes and WhatsApp support after your first 90 days. Websites include 12 months of hosting.'),
+             ('Which currency will I pay in?', 'Prices show in Bangladeshi taka in Bangladesh, Indian rupees in India and US dollars everywhere else. Your final price is confirmed in writing after your free demo.'),
+             ('How can I pay?', 'bKash, bank transfer or cash in Bangladesh. Bank transfer or card abroad. Half to start, the rest at launch.'),
+             ('What happens after 31 December?', 'Founding rates end and standard rates apply to new clients. If you start before then, your founding price stays locked for 12 months.')]) + '</div></section>')
 body += band()
-page('pricing/', 'Pricing', 'Fixed founding prices: AI agent ৳3,499, website ৳5,499, online bookings ৳8,499, complete system ৳12,499. Free demo first.',
+body += r"""<script>(function(){var n="";try{n=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+var t=/^Asia\/(Dhaka|Dacca)$/.test(n)?0:/^Asia\/(Kolkata|Calcutta)$/.test(n)?1:2,m=location.search.match(/[?&]region=(bd|in|intl)\b/);if(m)t={bd:0,'in':1,intl:2}[m[1]];
+var late=Date.now()>=Date.parse("2027-01-01T00:00:00+06:00");
+function f(v){return t===0?"৳"+v.toLocaleString("en-US"):t===1?"₹"+v.toLocaleString("en-IN"):"$"+v.toLocaleString("en-US")}
+document.querySelectorAll(".pr").forEach(function(e){var a=e.getAttribute(late?"data-r":"data-f").split(",").map(Number);e.textContent=f(a[t])});
+if(late)document.querySelectorAll(".fnote").forEach(function(e){e.style.display="none"});
+var r=document.getElementById("region-note");if(r&&t===1)r.textContent="Prices in Indian rupees, confirmed in writing after your free demo. We work remotely on WhatsApp and video calls.";
+if(r&&t===2)r.textContent="Prices in US dollars, confirmed in writing after your free demo. We work remotely across time zones. No hourly billing.";})();</script>"""
+page('pricing/', 'Pricing', 'Fixed founding prices for AI agents, websites, booking systems, online stores, automation, ads and videos. Free demo first.',
      hero('Pricing', '', 'Clear, fixed pricing.', 'No surprises', 'Every project starts with a free working demo. You decide after you have seen it, with nothing to pay until you say yes.'), body)
 
 # ---------------- ABOUT ----------------
@@ -169,10 +204,10 @@ CATS = [
               ('Who do you work with?', 'Growing businesses such as shops, restaurants, clinics, salons, gyms and coaching centres, in Bangladesh and abroad.'),
               ('Will this increase my sales?', 'We don’t promise sales figures. We promise systems that work as agreed: faster replies, fewer missed messages and less manual work. Those usually help a business grow, but results depend on many factors.'),
               ('Do you work with clients outside Bangladesh?', 'Yes. We work remotely over WhatsApp, email and video calls, and quote in USD after your free demo.')]),
- ('Pricing & payment', [('How much does a project cost?', f'Founding prices start at ৳3,499 for an AI agent, ৳5,499 for a website, ৳8,499 for online bookings and ৳12,499 for the complete system. <a href="{L("pricing/")}" style="color:#0B1B33;font-weight:600">See full pricing →</a>'),
+ ('Pricing & payment', [('How much does a project cost?', f'Founding packages: AI agent ৳3,499, website ৳5,499, online bookings ৳8,499 and everything connected ৳12,499. Single services start at ৳1,499, and monthly plans at ৳699. <a href="{L("pricing/")}" style="color:#0B1B33;font-weight:600">See full pricing →</a>'),
               ('What do I pay before seeing anything?', 'Nothing. The demo is free. You pay 50% after you approve it and 50% at launch.'),
               ('How can I pay?', 'bKash, bank transfer or cash in Bangladesh. Card or bank transfer for clients abroad.'),
-              ('Are there monthly fees?', 'Only if your system needs them. AI agents have an AI plan of ৳2,499 a month that covers their running and usage. Websites include 12 months of hosting.')]),
+              ('Are there monthly fees?', 'Only if you need them. AI agents need the AI plan (৳2,499/month) after the included months. Care is ৳699/month after your first 90 days. Websites include 12 months of hosting.')]),
  ('Process & timing', [('How long does it take?', 'You get a free demo within 24 hours. Most AI agents and automations go live in 1–3 days, and full websites in 3–5 days.'),
               ('What do you need from me?', 'A short call, your prices or menu, and access to the pages or accounts we connect. We guide you through each step.'),
               ('What happens after launch?', 'Every project includes 90 days of free fixes. After that, you can choose a small monthly plan or manage it yourself.')]),
