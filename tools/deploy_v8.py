@@ -23,6 +23,7 @@ for f in ['fx.css', 'fx.js', 'lead.js']: w('assets/v8/' + f, open(os.path.join(S
 for f in os.listdir(os.path.join(SRC, 'fav')): w('assets/v8/fav/' + f, open(os.path.join(SRC, 'fav', f), 'rb').read())
 for f in os.listdir(IMG):
     if f.startswith('w-'): w('assets/v8/img/' + f, open(os.path.join(IMG, f), 'rb').read())
+for f in ['og.png', 'og.jpg']: w(f, open(os.path.join(R, 'tools', 'og', f), 'rb').read())
 w('favicon.ico', open(os.path.join(SRC, 'fav', 'favicon.ico'), 'rb').read())
 w('favicon-48.png', open(os.path.join(SRC, 'fav', 'icon-48.png'), 'rb').read())
 urls = [('', '1.0', 'weekly')] + [(p + '/', '0.8' if p in ('services', 'work', 'pricing') else '0.6', 'monthly') for p in PAGES]

@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}html,body{width:1200px;height:630px;overflow:hidden;background:#0A0A0A}
+.c{position:relative;width:1200px;height:630px;padding:64px 72px;background:radial-gradient(700px 380px at 10% 0%,rgba(199,243,4,.07),transparent 62%),radial-gradient(800px 500px at 100% 100%,rgba(255,255,255,.05),transparent 60%),linear-gradient(180deg,#0C0C0C,#080808);font-family:Inter,sans-serif;color:#fff;overflow:hidden}
+.g{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+canvas{position:absolute;left:0;bottom:0}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center}
+.top img{height:46px}
+.pill{font-size:17px;color:#A3A3A3;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:9px 18px;background:rgba(255,255,255,.03)}
+h1{position:relative;font-family:'Plus Jakarta Sans';font-weight:800;font-size:92px;line-height:1.02;letter-spacing:-.045em;margin-top:70px;background:linear-gradient(180deg,#fff 40%,#BDBDBD);-webkit-background-clip:text;color:transparent}
+h1 i{font-style:normal;-webkit-text-fill-color:#C7F304}
+p{position:relative;font-size:28px;color:#A3A3A3;margin-top:24px;letter-spacing:-.01em}
+.b{position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:19px;color:#8F8F8F}
+.b span b{color:#fff;font-weight:600}
+.t{display:flex;gap:10px}.t span{border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:8px 14px;background:rgba(255,255,255,.035);color:#D4D4D4;font-size:17px}
+</style></head><body><div class="c"><canvas id="w" width="1200" height="330"></canvas><div class="g"></div>
+<div class="top"><img src="logo.svg"><span class="pill">Free working demo in 24 hours</span></div>
+<h1>Less Busywork.<br>More Business<i>.</i></h1>
+<p>We build what your business runs on.</p>
+<div class="b"><div class="t"><span>AI agents</span><span>Automation</span><span>Websites</span><span>Custom tools</span></div><span><b>scaleitupbd.com</b></span></div></div>
+<script>
+const c=document.getElementById('w'),x=c.getContext('2d');const W=1200,H=330;
+for(let r=0;r<22;r++){x.beginPath();const z=r/21;const y0=40+z*z*300;for(let i=0;i<=120;i++){const u=i/120;const X=u*W;const Y=y0-Math.sin(u*6+r*.5)*18*(1-z*.4)-Math.sin(u*13-r*.3)*7;i?x.lineTo(X,Y):x.moveTo(X,Y)}
+x.strokeStyle=`rgba(255,255,255,${.025+z*.07})`;x.lineWidth=1;x.stroke()}
+[[880,150],[1010,200],[760,240],[1100,120]].forEach(([a,b])=>{x.beginPath();x.arc(a,b,2.4,0,7);x.fillStyle='rgba(199,243,4,.8)';x.fill()});
+</script></body></html>
