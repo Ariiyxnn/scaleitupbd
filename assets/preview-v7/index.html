@@ -78,6 +78,27 @@ html.anim .stg:not(.in)>*{opacity:0;transform:translateY(18px)}.stg>*{transition
 .ck-a{position:absolute;right:4px;top:22px;font-size:14px;color:#7C879C;transition:transform .3s cubic-bezier(.2,.7,.2,1),color .25s ease}
 a.ck:hover .ck-v{color:#fff}a.ck:hover .ck-a{color:#C7F304;transform:translate(2px,-2px)}
 @media (max-width:520px){.cks{grid-template-columns:1fr}.ck:nth-child(even){padding-left:0;border-left:0}}
+
+.ck-w{grid-column:1/-1;padding-right:0 !important}
+.ck-ls{display:flex;gap:10px;margin-top:8px}
+.ck-ls a{font-size:13px;font-weight:600;color:#E6EAF2;text-decoration:none;padding:7px 12px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);transition:all .25s ease}
+.ck-ls a:first-child{background:#C7F304;color:#0B1B33;box-shadow:none}
+.ck-ls a:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.ck-full{grid-column:1/-1;padding-left:0 !important;border-left:0 !important}
+.cks>.ck:not(.ck-w):not(.ck-full):nth-child(odd){padding-left:24px;padding-right:28px;border-left:1px solid rgba(255,255,255,.1)}
+.cks>.ck:not(.ck-w):not(.ck-full):nth-child(even){padding-left:0;border-left:0}
+@media (max-width:520px){.cks>.ck:not(.ck-w):not(.ck-full):nth-child(odd){padding-left:0;border-left:0}}
+/* 3D layer */
+html.anim .rv:not(.in):not(.stg>.rv){transform:perspective(1200px) translateY(28px) rotateX(10deg) !important}
+html.anim .stg:not(.in)>*{transform:perspective(1200px) translateY(28px) rotateX(10deg)}
+.rv,.stg>*{transform-origin:50% 100%}
+.t3d{transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.t3d.tracking{transition:transform .08s linear}
+.t3d .glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(500px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.10),transparent 45%);opacity:0;transition:opacity .3s ease}
+.t3d:hover .glare{opacity:1}
+.tilt{transform-style:preserve-3d}
+.tilt .z1{transform:translateZ(26px)}.tilt .z2{transform:translateZ(46px)}
+#hero3d{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 </style>
 
 <style>html{scroll-behavior:smooth}section[id],div[id="top"]{scroll-margin-top:80px}[hidden]{display:none !important}
@@ -201,11 +222,11 @@ Founding rates until 31 December
 
 <div class="rise d3" style="flex: 1 1 380px; min-width: 0">
 <div style="background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 24px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.6)">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px">
+<div class="z2" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px">
 <span style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 15px">Automation · New order</span>
 <span style="display: flex; align-items: center; gap: 8px; font-size: 12px; color: #C7F304"><span class="glow" style="width: 8px; height: 8px; border-radius: 50%; background: #C7F304"></span>Live</span>
 </div>
-<div style="position: relative; display: flex; flex-direction: column; gap: 14px">
+<div class="z1" style="position: relative; display: flex; flex-direction: column; gap: 14px">
 <div style="position: absolute; left: 21px; top: 22px; bottom: 22px; width: 2px; background: rgba(255,255,255,.12)">
 <span class="dot" style="position: absolute; left: -4px; width: 10px; height: 10px; border-radius: 50%; background: #FFFFFF; box-shadow: 0 0 10px rgba(255,255,255,.6)"></span>
 </div>
@@ -687,7 +708,7 @@ Founding rates until 31 December
 <div class="rv" style="flex: 999 1 440px; min-width: 0">
 <h2 style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(34px, 4.4vw, 58px); letter-spacing: -0.04em; line-height: 1.04; margin: 0">Tell us the task<br>that eats your day.</h2>
 <p style="font-size: 18px; line-height: 1.65; color: #B8C2D6; margin: 20px 0 0">Within 24 hours you'll get a short video of a working demo built around your business. No cost and no obligation.</p>
-<div class="cks"><a class="ck" href="https://wa.me/8801863615267?text=Hi%20ScaleItUp%2C%20I%27d%20like%20a%20free%20demo" target="_blank" rel="noopener"><span class="ck-l">WhatsApp</span><span class="ck-v">+880 1863-615267</span><span class="ck-a" aria-hidden="true">↗</span></a><a class="ck" href="tel:+8801863615267"><span class="ck-l">Phone</span><span class="ck-v">+880 1863-615267</span><span class="ck-a" aria-hidden="true">↗</span></a><a class="ck" href="mailto:contact@scaleitupbd.com"><span class="ck-l">Email</span><span class="ck-v">contact@scaleitupbd.com</span><span class="ck-a" aria-hidden="true">↗</span></a><a class="ck" href="https://www.instagram.com/scaleitupbd/" target="_blank" rel="noopener"><span class="ck-l">Instagram</span><span class="ck-v">@scaleitupbd</span><span class="ck-a" aria-hidden="true">↗</span></a><a class="ck" href="https://www.facebook.com/scaleitup.bd" target="_blank" rel="noopener"><span class="ck-l">Facebook</span><span class="ck-v">scaleitup.bd</span><span class="ck-a" aria-hidden="true">↗</span></a><div class="ck"><span class="ck-l">Studio</span><span class="ck-v">Narayanganj, Bangladesh</span></div></div>
+<div class="cks"><div class="ck ck-w"><span class="ck-l">WhatsApp / Call</span><span class="ck-v">+880 1863-615267</span><span class="ck-ls"><a href="https://wa.me/8801863615267?text=Hi%20ScaleItUp%2C%20I%27d%20like%20a%20free%20demo" target="_blank" rel="noopener">WhatsApp ↗</a><a href="tel:+8801863615267">Call ↗</a></span></div><a class="ck" href="mailto:contact@scaleitupbd.com"><span class="ck-l">Email</span><span class="ck-v">contact@scaleitupbd.com</span><span class="ck-a" aria-hidden="true">↗</span></a><a class="ck" href="https://www.instagram.com/scaleitupbd/" target="_blank" rel="noopener"><span class="ck-l">Instagram</span><span class="ck-v">@scaleitupbd</span><span class="ck-a" aria-hidden="true">↗</span></a><a class="ck" href="https://www.facebook.com/scaleitup.bd" target="_blank" rel="noopener"><span class="ck-l">Facebook</span><span class="ck-v">scaleitup.bd</span><span class="ck-a" aria-hidden="true">↗</span></a><div class="ck ck-full"><span class="ck-l">Studio</span><span class="ck-v">Narayanganj, Bangladesh</span></div></div>
 </div>
 <div class="rv" style="flex: 1 1 420px; min-width: 0; background: #FFFFFF; color: #0B1B33; border-radius: 22px; padding: 32px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.5)">
 <div id="thanks" class="pop" hidden style="padding: 48px 0; text-align: center">
@@ -905,17 +926,25 @@ Founding rates until 31 December
   // tilt the hero automation card
   var hero=d.querySelector('.hero-x'),card=null;
   if(hero){hero.querySelectorAll('div').forEach(function(el){if(!card&&/Automation\s*·\s*New order/.test(el.textContent)&&el.querySelectorAll('div').length>8&&el.querySelectorAll('div').length<60&&el.getBoundingClientRect().width<520)card=el;});}
-  if(hero&&card&&matchMedia('(hover:hover)').matches){card.classList.add('tilt');hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(1000px) rotateY('+(x*10)+'deg) rotateX('+(-y*8)+'deg) translateZ(0)';});hero.addEventListener('mouseleave',function(){card.style.transform='';});}
-  // hero network animation
-  var cv=d.getElementById('hero-fx');if(!cv)return;var ctx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),P=[],mx=-999,my=-999,run=true;
-  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);var n=Math.round(Math.min(70,W*H/16000));P=[];for(var i=0;i<n;i++)P.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.4+.6});}
+  if(hero&&card&&matchMedia('(hover:hover)').matches){card.classList.add('tilt');hero.addEventListener('mousemove',function(e){var r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(1000px) rotateY('+(x*16)+'deg) rotateX('+(-y*12)+'deg) translateZ(0)';});hero.addEventListener('mouseleave',function(){card.style.transform='';});}
+  // 3D card tilt
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){d.querySelectorAll('.card').forEach(function(c){if(c.closest('#work'))return;c.classList.add('t3d');if(getComputedStyle(c).position==='static')c.style.position='relative';var g=d.createElement('span');g.className='glare';c.appendChild(g);
+    c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tracking');c.style.transform='perspective(900px) rotateX('+((.5-y)*7)+'deg) rotateY('+((x-.5)*9)+'deg) translateY(-4px)';c.style.setProperty('--gx',x*100+'%');c.style.setProperty('--gy',y*100+'%');});
+    c.addEventListener('mouseleave',function(){c.classList.remove('tracking');c.style.transform='';});});}
+  // 3D wave field in the hero (perspective-projected points)
+  var cv=d.getElementById('hero-fx');if(!cv)return;var ctx=cv.getContext('2d'),W,H,dpr=Math.min(devicePixelRatio||1,2),run=true,t=0,tx=0,ty=0,cx=0,cy=0;
+  var small=innerWidth<700||(navigator.hardwareConcurrency||4)<4,NX=small?34:64,NZ=small?18:30;
+  function size(){W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
   size();addEventListener('resize',size);
-  cv.parentNode.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;});
+  cv.parentNode.addEventListener('mousemove',function(e){var r=cv.getBoundingClientRect();tx=(e.clientX-r.left)/r.width-.5;ty=(e.clientY-r.top)/r.height-.5;});
   new IntersectionObserver(function(es){run=es[0].isIntersecting;if(run)requestAnimationFrame(draw);}).observe(cv);
-  function draw(){if(!run)return;ctx.clearRect(0,0,W,H);for(var i=0;i<P.length;i++){var p=P[i];p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;
-    for(var j=i+1;j<P.length;j++){var q=P[j],dx=p.x-q.x,dy=p.y-q.y,dd=dx*dx+dy*dy;if(dd<16000){ctx.strokeStyle='rgba(255,255,255,'+(.06*(1-dd/16000))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.stroke();}}
-    var md=(p.x-mx)*(p.x-mx)+(p.y-my)*(p.y-my);if(md<26000){ctx.strokeStyle='rgba(255,255,255,'+(.12*(1-md/26000))+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mx,my);ctx.stroke();}
-    ctx.fillStyle=i%5===0?'rgba(255,255,255,.45)':'rgba(255,255,255,.22)';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,6.283);ctx.fill();}
+  function draw(){if(!run)return;t+=.012;cx+=(tx-cx)*.04;cy+=(ty-cy)*.04;ctx.clearRect(0,0,W,H);
+    var f=Math.min(W,1400)*.9,hz=H*(.52+cy*.05),ry=cx*.5,cs=Math.cos(ry),sn=Math.sin(ry);
+    for(var k=NZ-1;k>=0;k--){var a=Math.pow(1-k/NZ,1.4)*.5;ctx.beginPath();var hl=[];
+      for(var i=0;i<NX;i++){var x=(i/(NX-1)-.5)*18,z=1.6+k*.6,y=Math.sin(x*.5+t*1.5)*.35+Math.cos(z*.8-t*1.1)*.35+Math.sin((x+z)*.3+t)*.2;
+        var X=x*cs-z*sn*.2,Z=z+x*sn*.2;var px=W/2+X*f/Z/2.4,py=hz+(2.1-y)*f/Z/2.4;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);if((i*7+k*13)%61===0)hl.push([px,py,Z]);}
+      ctx.strokeStyle='rgba(255,255,255,'+a*.6+')';ctx.lineWidth=1;ctx.stroke();
+      for(var m=0;m<hl.length;m++){ctx.fillStyle='rgba(199,243,4,'+(a+.15)+')';ctx.beginPath();ctx.arc(hl[m][0],hl[m][1],Math.max(1,3/hl[m][2]*2),0,6.283);ctx.fill();}}
     requestAnimationFrame(draw);}
   requestAnimationFrame(draw);
 })();
