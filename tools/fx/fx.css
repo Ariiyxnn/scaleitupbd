@@ -77,3 +77,17 @@ html.fxon .stk .fx3.on{transform:none}
 @media (max-width:520px){.stat{padding:22px 20px}.fxst{gap:12px}}
 @media (prefers-reduced-motion:reduce){html.fxon .fx3{opacity:1 !important;transform:none !important;transition:none}.stat .fxg{display:none}.btnl::after,.btn-go::after{display:none}}
 .pcd.card:hover,.stat.card:hover,.bg-d .card:hover{border-color:rgba(199,243,4,.28) !important}
+/* touch devices: 44px tap targets, no hover-only effects */
+@media (pointer:coarse){
+ .flnk,.fcol a,.ft-bot a{display:inline-flex !important;align-items:center;min-height:44px}
+ .fcol{gap:0 !important}
+ .ck-ls a,.links a,.crumb a,.lead a,.su-or{display:inline-flex !important;align-items:center;min-height:44px}
+ .ck-ls a{padding-left:18px !important;padding-right:18px !important}
+ #nav a.lnk{display:inline-flex;align-items:center;min-height:44px}
+ .btnl.sm{padding-top:13px !important;padding-bottom:13px !important}
+ input,select,textarea{min-height:46px}
+ .su-x{min-width:44px;min-height:44px}
+ header a[aria-label="ScaleItUp home"]{display:inline-flex;align-items:center;min-height:44px}
+ .card:hover{transform:none !important}
+ .card::after{display:none}
+}

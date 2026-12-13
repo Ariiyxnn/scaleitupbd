@@ -23,7 +23,7 @@ def compare():
             ('WhatsApp, sheets and website connected', [Y, S, Y, N]),
             ('Fixes and support after launch', ['<b>90 days free</b>', S, '<b>Paid</b>', N]),
             ('Every account and file is yours', [Y, S, S, Y]),
-            ('Bangla and English', [Y, S, S, S]),
+            ('Bangla, English and Hindi', [Y, S, S, S]),
             ('Cost for a growing business', ['<b>From ৳1,499</b>', '<b>Varies</b>', '<b>High</b>', '<b>Your time</b>'])]
     head = '<div class="cmp-r cmp-h"><div></div>' + ''.join(f'<div{" class=\"me\"" if k == 0 else ""}>{c}</div>' for k, c in enumerate(cols)) + '</div>'
     body = ''.join(f'<div class="cmp-r fx3" style="--i:{k}"><div class="cmp-l">{t}</div>' + ''.join(f'<div{" class=\"me\"" if j == 0 else ""} data-c="{cols[j]}">{v}</div>' for j, v in enumerate(vals)) + '</div>' for k, (t, vals) in enumerate(rows))
@@ -36,7 +36,7 @@ def stack():
 # ---------------- SERVICES ----------------
 SERV = [
  ('ai', 'AI agents', '24–48 hours', 'w-insights', 'An AI agent that answers your customers.',
-  'It replies on Facebook, WhatsApp, Instagram or your website in seconds, in Bangla or English. It knows your prices, sizes, menu and opening hours, takes orders and bookings, and hands the chat to you when a person is needed.',
+  'It replies on Facebook, WhatsApp, Instagram or your website in seconds, in Bangla, English or Hindi. It knows your prices, sizes, menu and opening hours, takes orders and bookings, and hands the chat to you when a person is needed.',
   ['Trained on your own prices, products and FAQs', 'Takes orders, bookings and leads and saves them to a sheet', 'Hands over to you for anything sensitive', 'Monthly report of what customers asked'], 'Package from ৳3,499, first month of AI plan included'),
  ('automation', 'Business automation', '1–3 days', 'w-restaurant', 'Routine work that runs itself.',
   'We connect the tools you already use, such as WhatsApp, Google Sheets, Facebook and your website, so orders, confirmations, reminders and reports happen without anyone copying and pasting.',
@@ -90,7 +90,7 @@ for k, (ind, t, img, p, ul, links) in enumerate(DEMOS):
     im = shot(img, t)
     body += f'<div class="split" style="margin-top:{96 if k == 0 else 110}px">' + (txt + im if k % 2 == 0 else im + txt) + '</div>'
 body += ('<p class="p rv" style="margin-top:72px;font-size:14px;color:#5B6478">These are free sample demos we built for each business to show what is possible. Prices and data are samples, and these are not the businesses’ official websites.</p></section>')
-body += stats('By the numbers', 'What a week of demos<br>looks like.', [('25', '+', 'working demos built for named local businesses'), ('24', ' h', 'to build each free demo'), ('5', '', 'industries: food, fitness, beauty, health, education'), ('2', '', 'languages in every system: Bangla and English')])
+body += stats('By the numbers', 'What a week of demos<br>looks like.', [('25', '+', 'working demos built for named local businesses'), ('24', ' h', 'to build each free demo'), ('5', '', 'industries: food, fitness, beauty, health, education'), ('3', '', 'languages in every system: Bangla, English and Hindi')])
 body += ('<section class="wrap sec">' + head2('How a demo is made', 'Built around their<br>customers, not a template.', 'Every demo starts from what that business’s own customers ask for, found on their page, reviews and menu.') + '<div class="g3">' + ''.join(
     f'<div class="pc card rv"><div class="num">{n}</div><h3 class="h3" style="margin-top:10px">{t}</h3><p class="p">{d}</p></div>' for n, t, d in [
         ('01', 'Study the business', 'We read their page, reviews and comments to find the questions and jobs that eat their day.'),
@@ -268,7 +268,7 @@ body += ('<section class="bg-w sec"><div class="wrap"><div class="split" style="
              ('Not long contracts', 'Monthly plans can be cancelled at the end of any month.'),
              ('Not overpromising', 'We don’t promise sales figures. We promise systems that work as agreed.')]) + '</div></div></div></section>')
 body += ('<section class="wrap sec"><div class="split" style="align-items:start">' + head2('Where we are', 'Narayanganj based.<br>Working everywhere.', 'We meet clients in person in Narayanganj and Dhaka, and work remotely with businesses in other cities and countries over WhatsApp, email and video calls.')
-         + '<div class="pc card rv"><div class="lbl">Studio</div><p class="p" style="font-size:18px;margin-top:8px;color:#0B1B33;font-weight:600">Narayanganj, Bangladesh</p><div class="lbl" style="margin-top:22px">Reach us</div><p class="p" style="margin-top:8px">WhatsApp or call +880 1863-615267<br>contact@scaleitupbd.com</p><div class="lbl" style="margin-top:22px">Languages</div><p class="p" style="margin-top:8px">Bangla and English</p></div></div></section>')
+         + '<div class="pc card rv"><div class="lbl">Studio</div><p class="p" style="font-size:18px;margin-top:8px;color:#0B1B33;font-weight:600">Narayanganj, Bangladesh</p><div class="lbl" style="margin-top:22px">Reach us</div><p class="p" style="margin-top:8px">WhatsApp or call +880 1863-615267<br>contact@scaleitupbd.com</p><div class="lbl" style="margin-top:22px">Languages</div><p class="p" style="margin-top:8px">Bangla, English and Hindi</p></div></div></section>')
 body += band('Let’s build something that saves you hours.', 'Tell us about your business. Your free demo is ready within 24 hours.')
 page('about/', 'About', 'ScaleItUp is a young studio in Narayanganj, Bangladesh, building AI agents, automation and websites for growing businesses.',
      hero('About', '', 'We build what your', 'business runs on', 'A young studio from Narayanganj, Bangladesh, working with growing businesses at home and abroad.'), body)
@@ -288,7 +288,7 @@ CATS = [
               ('What happens after launch?', 'Every project includes 90 days of free fixes. After that, you can choose a small monthly plan or manage it yourself.')]),
  ('Ownership & data', [('Who owns the final work?', 'You do. All accounts, files and logins are handed over to you at the end of the project.'),
               ('Is my customer data safe?', f'We only use your data to build and run your system, never share or sell it, and you can ask us to delete it at any time. <a href="{L("privacy/")}" style="color:#0B1B33;font-weight:600">Read our privacy policy →</a>'),
-              ('Does the AI agent speak Bangla?', 'Yes. It replies in Bangla or English, depending on how the customer writes.')]),
+              ('Does the AI agent speak Bangla and Hindi?', 'Yes. It replies in Bangla, English or Hindi, depending on how the customer writes.')]),
  ('AI agents & tech', [('What if the AI agent doesn’t know an answer?', 'It only answers from the information you give it. When it isn’t sure, or a customer asks for a person, it hands the chat to you.'),
               ('Which platforms can it work on?', 'WhatsApp, Facebook Messenger, Instagram and your website.'),
               ('Do my customers need to download an app?', 'No. Everything works in the apps they already use, or in a website that opens on any phone.'),
