@@ -22,12 +22,12 @@
   .su-go:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(79,70,229,.45)}
   .su-go[disabled]{opacity:.65;cursor:wait;transform:none}
   .su-or{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;color:#5B6478;text-decoration:none;font-weight:600}
-  .su-or:hover{color:#16a34a}
+  .su-or:hover{color:#0B1B33}
   .su-err{color:#B91C1C;font-size:13.5px;min-height:1px}
   .su-tr{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#5B6478}
   .su-tr span:before{content:"✓ ";color:#0B1B33;font-weight:700}
   .su-ok{padding:34px 28px 30px;text-align:center}
-  .su-ok .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#ECFDF3;color:#16a34a;display:grid;place-items:center;font-size:32px;animation:supop .5s cubic-bezier(.2,.9,.3,1.4)}
+  .su-ok .ic{width:64px;height:64px;margin:0 auto 14px;border-radius:50%;background:#E8EBF1;color:#0B1B33;display:grid;place-items:center;font-size:32px;animation:supop .5s cubic-bezier(.2,.9,.3,1.4)}
   .su-ok b{display:block;font-family:'Plus Jakarta Sans',Inter,sans-serif;font-size:22px;margin-bottom:8px}
   .su-ok p{color:#4B5468;margin:0 0 20px;line-height:1.55}
   @keyframes supop{from{transform:scale(.4);opacity:0}to{transform:none;opacity:1}}
