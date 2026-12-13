@@ -1,6 +1,6 @@
 /* ScaleItUp BD: demo-request popup + small UI polish. Loaded on every main page. */
 (function () {
-  var WA = 'https://wa.me/8801601227435?text=' + encodeURIComponent("Hi ScaleItUp, I'd like a free demo");
+  var WA = 'https://wa.me/8801863615267?text=' + encodeURIComponent("Hi ScaleItUp, I'd like a free demo");
   var css = `
   .su-ov{position:fixed;inset:0;z-index:1000;background:rgba(6,12,26,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .25s ease}
   .su-ov.on{opacity:1;pointer-events:auto}
