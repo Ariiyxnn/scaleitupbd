@@ -56,7 +56,7 @@
         '<div class="su-hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>' +
         '<div class="su-err" aria-live="polite"></div>' +
         '<button class="su-go" type="submit">Request my free demo</button>' +
-        '<div class="su-tr"><span>Free demo in 24 hours</span><span>Pay only if you like it</span><span>30 days of free fixes</span></div>' +
+        '<div class="su-tr"><span>Free demo in 24 hours</span><span>Pay only if you like it</span><span>90 days of free fixes</span></div>' +
         '<a class="su-or" href="' + WA + '" target="_blank" rel="noopener">Prefer WhatsApp? Chat with us →</a>' +
       '</form>' +
       '<div class="su-ok" hidden><div class="ic">✓</div><b>Request received!</b><p>Thank you. We\'ll contact you on WhatsApp or phone within 24 hours to talk about your demo.</p>' +
