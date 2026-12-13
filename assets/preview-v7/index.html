@@ -42,7 +42,7 @@ a{color:#0B1B33}a:hover{color:#0B1B33}
 .card{transition:transform .3s ease,box-shadow .3s ease,border-color .3s ease}.card:hover{transform:translateY(-6px);box-shadow:0 24px 48px -20px rgba(11,27,51,.22);border-color:#D3DAE8 !important}
 .btn{transition:transform .2s ease,box-shadow .2s ease}.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -14px rgba(0,0,0,.55)}
 .lnk{transition:color .2s ease}.lnk:hover{color:#FFFFFF !important}.flnk{transition:color .2s ease}.flnk:hover{color:#FFFFFF !important}
-@supports (animation-timeline: view()){.rv{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 25%}}
+
 input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{color:#8A93A6}
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important}}
 
@@ -64,7 +64,7 @@ input,textarea,select{font:inherit}input::placeholder,textarea::placeholder{colo
 .lnk:hover{color:#fff !important}.lnk:hover::after{transform:scaleX(1);transform-origin:left}
 .card{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s ease,border-color .3s ease !important}
 .card:hover{transform:translateY(-4px) !important;box-shadow:0 24px 48px -28px rgba(11,27,51,.35) !important;border-color:#D3DAE8 !important}
-.stg>*{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
+html.anim .stg:not(.in)>*{opacity:0;transform:translateY(18px)}.stg>*{transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .stg.in>*{opacity:1;transform:none}
 .stg.in>*:nth-child(2){transition-delay:.08s}.stg.in>*:nth-child(3){transition-delay:.16s}.stg.in>*:nth-child(4){transition-delay:.24s}.stg.in>*:nth-child(5){transition-delay:.32s}.stg.in>*:nth-child(6){transition-delay:.4s}
 .stg>.rv{animation:none !important}
@@ -141,7 +141,7 @@ header.scrolled{box-shadow:0 10px 30px -12px rgba(0,0,0,.55)}
 .stats i{font:700 20px/1 'Plus Jakarta Sans',sans-serif;font-style:normal;color:#C7F304;margin-left:2px}
 .stats span{display:block;margin-top:10px;font-size:14px;color:#B8C2D6}
 @media (max-width:860px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats>div:nth-child(3){border-left:0}.stats>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}}
-@supports not (animation-timeline: view()){.rv{opacity:0;transform:translateY(24px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}}
+html.anim .rv:not(.in):not(.stg>.rv){opacity:0;transform:translateY(18px)}.rv{transition:opacity .8s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1)}
 .tilt{transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;will-change:transform}
 @media (prefers-reduced-motion: reduce){.shine{animation:none}.feat-card::before{animation:none}#hero-fx{display:none}.rv{opacity:1 !important;transform:none !important}}
 </style>
@@ -892,7 +892,7 @@ Founding rates until 31 December
   var pg=d.createElement('div');pg.id='prog';d.body.appendChild(pg);var hd=d.querySelector('header');
   addEventListener('scroll',function(){var h=d.documentElement.scrollHeight-innerHeight;pg.style.transform='scaleX('+(h>0?scrollY/h:0)+')';if(hd)hd.classList.toggle('scrolled',scrollY>10);},{passive:true});
   // reveal fallback (browsers without scroll-driven animations)
-  if(!(window.CSS&&CSS.supports&&CSS.supports('animation-timeline: view()'))){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -6% 0px'});d.querySelectorAll('.rv').forEach(function(el){io.observe(el);});}
+  /* reveal is handled by the v7c script below */
   // counters
   var co=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;co.unobserve(e.target);var el=e.target,n=+el.getAttribute('data-count');if(reduce)return;var t0=null;el.textContent='0';function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1300,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);});},{threshold:.4});
   d.querySelectorAll('[data-count]').forEach(function(el){co.observe(el);});
@@ -925,9 +925,13 @@ function f(){t=0;var y=scrollY,m=d.documentElement.scrollHeight-innerHeight;pb.s
 addEventListener('scroll',function(){if(!t){t=1;requestAnimationFrame(f)}},{passive:true});f();
 var g=[].slice.call(d.querySelectorAll('div[style*="display: grid"]')).filter(function(e){return e.children.length>1&&e.querySelector('.card,.rv')&&!e.closest('#work')});
 g.forEach(function(e){e.classList.add('stg')});
-if(rm||!('IntersectionObserver' in window)){g.forEach(function(e){e.classList.add('in')});return}
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -12% 0px'});
-g.forEach(function(e){io.observe(e)});
+var els=[].slice.call(d.querySelectorAll('.rv')).filter(function(e){return !e.closest('.stg')}).concat(g);
+function show(e){e.classList.add('in')}
+if(rm||!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target)}})},{threshold:0,rootMargin:'0px 0px -40px 0px'});
+d.documentElement.classList.add('anim');
+els.forEach(function(e){var r=e.getBoundingClientRect();if(r.top<innerHeight)show(e);else io.observe(e)});
+var pend=1;addEventListener('scroll',function(){if(!pend)return;pend=0;setTimeout(function(){pend=1;els.forEach(function(e){if(!e.classList.contains('in')&&e.getBoundingClientRect().top<innerHeight)show(e)})},150)},{passive:true});
 })();</script>
 </body>
 </html>
