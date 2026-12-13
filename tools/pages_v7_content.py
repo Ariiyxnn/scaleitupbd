@@ -55,7 +55,7 @@ for k, (ind, t, img, p, ul, links) in enumerate(DEMOS):
            '<div class="lbl" style="margin-top:26px">Open a demo</div><div class="links">' + ''.join(f'<a href="{u}" target="_blank" rel="noopener">{n} ↗</a>' for n, u in links) + '</div></div>')
     im = shot(img, t)
     body += f'<div class="split" style="margin-top:{96 if k == 0 else 110}px">' + (txt + im if k % 2 == 0 else im + txt) + '</div>'
-body += ('<p class="p rv" style="margin-top:72px;font-size:14px;color:#7C879C">These are free sample demos we built for each business to show what is possible. Prices and data are samples, and these are not the businesses’ official websites.</p></section>')
+body += ('<p class="p rv" style="margin-top:72px;font-size:14px;color:#5B6478">These are free sample demos we built for each business to show what is possible. Prices and data are samples, and these are not the businesses’ official websites.</p></section>')
 body += ('<section class="bg-d sec"><div class="wrap">' + head2('By the numbers', 'What a week of demos looks like.') +
          '<div class="g4">' + ''.join(f'<div class="pcd rv"><div class="price" style="margin:0;color:#fff">{a}</div><p class="p">{b}</p></div>' for a, b in [
              ('25+', 'working demos built for named local businesses'), ('24 h', 'to build each free demo'), ('5', 'industries: food, fitness, beauty, health, education'), ('2', 'languages in every system: Bangla and English')]) + '</div></div></section>')
@@ -229,7 +229,7 @@ body = contact + ('<section class="wrap sec">' + head2('What happens next', 'Thr
         ('02', 'A 15-minute call', 'We ask about your business and what slows you down.'),
         ('03', 'Your demo in 24 hours', 'A short video of a working demo, built for you. Free, no obligation.')]) + '</div></section>')
 page('contact/', 'Get a free demo', 'Request a free working demo for your business. Reply within an hour on WhatsApp: +880 1863-615267.',
-     hero('Contact', '', 'Get your free demo', '', 'Tell us about your business and the task that eats your time. Within 24 hours you’ll get a short video of a working demo built for you.', ctas=False), body)
+     hero('Contact', '', 'Contact', '', '', ctas=False, sm=True), body)
 
 # ---------------- LEGAL ----------------
 PRIV = f'''<section class="wrap sec"><div class="prose rv"><p>Last updated: 13 December 2026.</p>

@@ -116,6 +116,11 @@ CSS = '''<style id="pg-css">
 .grow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:24px 48px;align-items:center;margin-top:20px}
 .plist{margin-top:40px;border-top:1px solid #E7E7E4}.gh{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#737373;font-weight:700;padding:28px 0 8px}
 .prow{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #E7E7E4}.prow b{display:block;font-size:17px;color:#0B1B33}.prow span{display:block;font-size:14px;color:#525252;margin-top:4px;max-width:560px}.prow .rp{text-align:right;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:22px;color:#0B1B33}.prow .rp i{font-style:normal;font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:#737373}.prow .rp small{display:block;font-family:Inter,sans-serif;font-weight:500;font-size:12px;color:#737373;margin-top:2px}
+h1,h2,h3,.h2,.band h2{text-wrap:balance}p,.p,.lead,li{text-wrap:pretty}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #C7F304;outline-offset:3px;border-radius:8px}
+.lbl{color:#636363}.bg-d .lbl,.pcd .lbl{color:#8F8F8F}.ck-l{color:#8F8F8F !important}
+.pg-hero.sm .pg-in{padding-top:72px;padding-bottom:24px}.pg-hero.sm .pg-in h1{font-size:clamp(34px,4vw,52px)}
+.prow .rp{white-space:nowrap}.price{font-variant-numeric:tabular-nums}
 .lnk.on{color:#fff !important}.lnk.on::after{transform:scaleX(1) !important}
 @media (max-width:860px){.sec{padding-top:72px;padding-bottom:72px}.pg-in{padding-top:72px;padding-bottom:84px}.band{padding:40px 26px}.split{gap:32px}.split+.split{margin-top:72px}.wrap,.pg-in{padding-left:20px;padding-right:20px}.ft-cols{gap:36px}}
 </style>'''
@@ -125,7 +130,7 @@ else:
     s = s.replace('</head>', CSS + '\n</head>', 1)
 
 for lab, ic in [('WhatsApp / Call', 'wa'), ('Email', 'mail'), ('Instagram', 'ig'), ('Facebook', 'fb'), ('LinkedIn', 'li'), ('Studio', 'pin')]:
-    s = re.sub(r'<span class="ck-l">(?:<svg class="ic".*?</svg>)?' + re.escape(lab) + '</span>', '<span class="ck-l">' + ico(ic, 14) + lab + '</span>', s)
+    s = re.sub(r'<span class="ck-l">(?:<svg class="ic"(?:(?!</svg>|<span).)*</svg>)?' + re.escape(lab) + '</span>', lambda m: '<span class="ck-l">' + ico(ic, 14) + lab + '</span>', s, flags=re.S)
 # homepage: deep links into the new pages
 s = s.replace('href="/systems/"', f'href="{L("work/")}"')
 open(HOME, 'w', encoding='utf-8').write(s)
@@ -143,19 +148,22 @@ def page(slug, title, desc, hero, body):
     h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc), h, count=1)
     h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + html.escape(title + ' | ScaleItUp'), h, count=1)
     h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + 'https://scaleitupbd.com/' + slug, h, count=1)
+    h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + html.escape(desc), h, count=1)
+    h = re.sub(r'<link rel="canonical"[^>]*>\n?', '', h)
+    h = h.replace('</title>', '</title>\n<link rel="canonical" href="https://scaleitupbd.com/' + slug + '">', 1)
     doc = h + TOP + nav(slug) + AFTER_NAV + '\n<main>' + hero + body + '</main>\n' + BOTTOM
     path = os.path.join(ROOT, slug) if slug.endswith('/') else os.path.join(ROOT, slug)
     if slug.endswith('/'):
         os.makedirs(path, exist_ok=True); path = os.path.join(path, 'index.html')
     open(path, 'w', encoding='utf-8').write(doc)
 
-def hero(crumb, eyebrow, l1, l2, sub, ctas=True):
+def hero(crumb, eyebrow, l1, l2, sub, ctas=True, sm=False):
     c = (f'<div class="ctas rise d3"><a class="btnl" href="{L("contact/")}">Get your free demo <span class="arr">→</span></a>'
          f'<a class="btno" href="{WA}" target="_blank" rel="noopener">WhatsApp us <span class="arr">→</span></a></div>') if ctas else ''
-    return (f'<section class="hero-x pg-hero"><canvas id="hero-fx" aria-hidden="true"></canvas><div class="pg-in">'
+    return (f'<section class="hero-x pg-hero{" sm" if sm else ""}"><canvas id="hero-fx" aria-hidden="true"></canvas><div class="pg-in">'
             f'<div class="crumb rise"><a href="{BASE}">Home</a> / {crumb}</div>'
-            f'<h1 class="h1x"><span class="ln"><span>{l1}</span></span>' + (f'<span class="ln"><span>{l2}{LIME}</span></span>' if l2 else '') + '</h1>'
-            f'<p class="sub rise d2">{sub}</p>{c}</div></section>')
+            f'<h1 class="h1x"><span class="ln"><span>{l1}</span></span>' + (f'<span class="ln"><span>{l2}{LIME}</span></span>' if l2 else '') + '</h1>' +
+            (f'<p class="sub rise d2">{sub}</p>' if sub else '') + f'{c}</div></section>')
 
 def band(t='See it working before you pay anything.', p='Tell us what slows your business down. Your free demo is ready within 24 hours.'):
     return (f'<section class="wrap sec tight"><div class="band rv"><div><h2>{t}</h2><p>{p}</p></div>'
