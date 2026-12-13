@@ -14,4 +14,16 @@ for p in ['assets/preview-v8/index.html']+glob.glob('assets/preview-v8/*/index.h
     if '<style id="v8">' not in s: s=s.replace('</head>',css+'\n</head>',1)
     open(p,'w').write(s)
 PY
+cp tools/fx/fx.css tools/fx/fx.js assets/preview-v8/
+V=$(cat tools/fx/fx.css tools/fx/fx.js | md5sum | cut -c1-8)
+python3 - "$V" <<'PY2'
+import glob,re,sys
+v=sys.argv[1]
+tag='<link rel="stylesheet" href="/assets/preview-v8/fx.css?v=%s" id="fxcss"><script src="/assets/preview-v8/fx.js?v=%s" defer id="fxjs"></script>'%(v,v)
+for p in ['assets/preview-v8/index.html']+glob.glob('assets/preview-v8/*/index.html'):
+    s=open(p).read()
+    s=re.sub(r'<link rel="stylesheet" href="/assets/preview-v8/fx\.css[^>]*><script src="/assets/preview-v8/fx\.js[^>]*></script>','',s)
+    s=s.replace('</head>',tag+'\n</head>',1)
+    open(p,'w').write(s)
+PY2
 echo v8 built

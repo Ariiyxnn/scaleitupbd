@@ -1,4 +1,38 @@
 # Page content for tools/pages_v7.py (executed inside it).
+# ---------------- SHARED SECTIONS (styled by assets/preview-v8/fx.css) ----------------
+def stats(eyb, h, items, lead=''):
+    # items: (number, suffix, label)
+    return ('<section class="bg-d sec fx-dark"><div class="wrap">' + head2(eyb, h, lead) + '<div class="fxst">' + ''.join(
+        f'<div class="stat fx3 card" style="--i:{k}"><div class="sn"><span data-count="{n}">{n}</span><em>{suf}</em></div><p>{lab}</p></div>'
+        for k, (n, suf, lab) in enumerate(items)) + '</div></div></section>')
+def includes(eyb='Every project', h='What every project<br>comes with.', lead='No matter the size, these are always included.'):
+    items = [('01', 'A free working demo', 'Built for your business within 24 hours, before you pay anything.'),
+             ('02', 'A fixed written quote', 'One price, agreed before we start. Extras are priced before we do them.'),
+             ('03', 'Built for phones first', 'Fast on mobile data, because that is where your customers are.'),
+             ('04', 'Tested with real messages', 'Every flow is tried end to end before your customers ever see it.'),
+             ('05', 'Handover and training', 'Every account, file and login is yours, and your team knows how to use it.'),
+             ('06', '90 days of free fixes', 'Anything that stops working as agreed is fixed free after launch.')]
+    return ('<section class="wrap sec">' + head2(eyb, h, lead) + '<div class="inc">' + ''.join(
+        f'<div class="inc-i fx3" style="--i:{k}"><span class="inc-n">{n}</span><h3 class="h3">{t}</h3><p class="p">{d}</p></div>' for k, (n, t, d) in enumerate(items)) + '</div></section>')
+def compare():
+    Y, N, S = '<i class="y" role="img" aria-label="Yes"></i>', '<i class="n" role="img" aria-label="No"></i>', '<i class="s" role="img" aria-label="Sometimes"></i>'
+    cols = ['ScaleItUp', 'Freelancer', 'Large agency', 'DIY AI tools']
+    rows = [('Working demo before you pay', [Y, S, N, '<b>You build it</b>']),
+            ('Fixed price in writing', [Y, S, Y, Y]),
+            ('Live in days, not months', [Y, S, N, S]),
+            ('WhatsApp, sheets and website connected', [Y, S, Y, N]),
+            ('Fixes and support after launch', ['<b>90 days free</b>', S, '<b>Paid</b>', N]),
+            ('Every account and file is yours', [Y, S, S, Y]),
+            ('Bangla and English', [Y, S, S, S]),
+            ('Cost for a growing business', ['<b>From ৳1,499</b>', '<b>Varies</b>', '<b>High</b>', '<b>Your time</b>'])]
+    head = '<div class="cmp-r cmp-h"><div></div>' + ''.join(f'<div{" class=\"me\"" if k == 0 else ""}>{c}</div>' for k, c in enumerate(cols)) + '</div>'
+    body = ''.join(f'<div class="cmp-r fx3" style="--i:{k}"><div class="cmp-l">{t}</div>' + ''.join(f'<div{" class=\"me\"" if j == 0 else ""} data-c="{cols[j]}">{v}</div>' for j, v in enumerate(vals)) + '</div>' for k, (t, vals) in enumerate(rows))
+    return ('<section class="bg-d sec fx-dark"><div class="wrap">' + head2('How we compare', 'Why owners pick us<br>over the usual options.', 'An honest look. A good freelancer or agency can be the right choice too, and we will tell you when a free tool is enough.')
+            + '<div class="cmp">' + head + body + '</div><div class="cmp cmp-k" style="border:0;background:none;margin-top:18px"><span>' + Y + 'Yes</span><span>' + S + 'Sometimes</span><span>' + N + 'No</span></div></div></section>')
+def stack():
+    tools = ['WhatsApp', 'Messenger', 'Instagram', 'Facebook Pages', 'Google Sheets', 'Gmail', 'Google Maps', 'Google Calendar', 'bKash', 'Meta Ads', 'Your website', 'Your domain']
+    return ('<section class="wrap sec">' + head2('Works with your tools', 'Built on what you<br>already use.', 'No new app for your customers to download and nothing for your team to learn from scratch.')
+            + '<div class="stk">' + ''.join(f'<span class="fx3" style="--i:{k}">{t}</span>' for k, t in enumerate(tools)) + '</div></section>')
 # ---------------- SERVICES ----------------
 SERV = [
  ('ai', 'AI agents', '24–48 hours', 'w-insights', 'An AI agent that answers your customers.',
@@ -32,7 +66,7 @@ body += ('<section class="wrap sec">' + head2('Honest advice', 'If a free tool c
              ('Connected', 'Your WhatsApp, bookings, sheets and website talk to each other, so nothing is copied by hand.'),
              ('Reliable', 'We test every flow with real messages before launch, and fix anything free for 90 days.'),
              ('Looked after', 'A real person on WhatsApp when something needs changing, not a ticket queue.')]) + '</div></section>')
-body += band()
+body += compare() + includes() + stack() + band()
 page('services/', 'Services', 'AI agents, automation, websites, custom tools and short-form content for growing businesses. Free working demo within 24 hours.',
      hero('Services', '', 'Systems that do', 'the busywork for you', 'AI agents, automations, websites, custom tools and content. Built around how your business already works, and live in days.'), body)
 
@@ -56,9 +90,12 @@ for k, (ind, t, img, p, ul, links) in enumerate(DEMOS):
     im = shot(img, t)
     body += f'<div class="split" style="margin-top:{96 if k == 0 else 110}px">' + (txt + im if k % 2 == 0 else im + txt) + '</div>'
 body += ('<p class="p rv" style="margin-top:72px;font-size:14px;color:#5B6478">These are free sample demos we built for each business to show what is possible. Prices and data are samples, and these are not the businesses’ official websites.</p></section>')
-body += ('<section class="bg-d sec"><div class="wrap">' + head2('By the numbers', 'What a week of demos looks like.') +
-         '<div class="g4">' + ''.join(f'<div class="pcd rv"><div class="price" style="margin:0;color:#fff">{a}</div><p class="p">{b}</p></div>' for a, b in [
-             ('25+', 'working demos built for named local businesses'), ('24 h', 'to build each free demo'), ('5', 'industries: food, fitness, beauty, health, education'), ('2', 'languages in every system: Bangla and English')]) + '</div></div></section>')
+body += stats('By the numbers', 'What a week of demos<br>looks like.', [('25', '+', 'working demos built for named local businesses'), ('24', ' h', 'to build each free demo'), ('5', '', 'industries: food, fitness, beauty, health, education'), ('2', '', 'languages in every system: Bangla and English')])
+body += ('<section class="wrap sec">' + head2('How a demo is made', 'Built around their<br>customers, not a template.', 'Every demo starts from what that business’s own customers ask for, found on their page, reviews and menu.') + '<div class="g3">' + ''.join(
+    f'<div class="pc card rv"><div class="num">{n}</div><h3 class="h3" style="margin-top:10px">{t}</h3><p class="p">{d}</p></div>' for n, t, d in [
+        ('01', 'Study the business', 'We read their page, reviews and comments to find the questions and jobs that eat their day.'),
+        ('02', 'Build the system', 'Real screens with their name, prices and services: ordering, booking, reminders or a dashboard.'),
+        ('03', 'Send a working link', 'The owner opens it on their phone and taps through it. No slides and no mock-ups.')]) + '</div></section>')
 body += band('Want one built for your business?', 'We build a free working demo in 24 hours. You only pay if you want it.')
 page('work/', 'Our work', 'Working demos for restaurants, gyms, parlours, clinics and coaching centres. Open any one on your phone.',
      hero('Our work', '', 'Working demos.', 'Try any one', 'Systems we built for restaurants, gyms, parlours, clinics and coaching centres in Narayanganj. Not screenshots: open them and tap around.'), body)
@@ -86,7 +123,18 @@ for k, (i, n, img, bef, aft, pkg, demo) in enumerate(UC):
            f'<p class="p" style="margin-top:22px"><strong style="color:#0B1B33">Best fit:</strong> <a href="{L("pricing/")}" style="color:#0B1B33;font-weight:600">{pkg}</a>. <a href="{L("work/")}" style="color:#0B1B33;font-weight:600">See the {demo} demo →</a></p></div>')
     im = shot(img, n)
     body += f'<div class="split" style="margin-top:{96 if k == 0 else 110}px">' + (txt + im if k % 2 == 0 else im + txt) + '</div>'
-body += '</section>' + band('Don’t see your business?', 'Tell us what eats your day. If we can fix it, you get a free demo in 24 hours. If we can’t, we will say so.')
+body += '</section>'
+MORE = [('Facebook page sellers', 'Order taking in chat, stock questions answered and every order saved to a sheet.'),
+        ('Real estate & property', 'Listings site, enquiry follow-ups on WhatsApp and viewing bookings.'),
+        ('Travel agencies', 'Package enquiries answered instantly, document checklists and payment reminders.'),
+        ('Pharmacies', 'Medicine availability questions answered and refill reminders sent for regular customers.'),
+        ('Showrooms & retail', 'Product catalogue online, price questions answered and showroom visits booked.'),
+        ('Repair & home services', 'Job requests collected, technicians notified and customers updated automatically.'),
+        ('Event & wedding planners', 'Date availability, package details and deposits handled without endless calls.'),
+        ('Schools & training', 'Admissions, notices, results and fee reminders for parents in one place.')]
+body += ('<section class="bg-w sec"><div class="wrap">' + head2('More businesses', 'Not on the list?<br>We probably fit.', 'If your business answers the same questions, takes bookings or tracks orders by hand, the same systems apply.')
+         + '<div class="g4">' + ''.join(f'<div class="pc card rv"><h3 class="h3">{a}</h3><p class="p" style="font-size:15px">{b}</p></div>' for a, b in MORE) + '</div></div></section>')
+body += band('Don’t see your business?', 'Tell us what eats your day. If we can fix it, you get a free demo in 24 hours. If we can’t, we will say so.')
 page('use-cases/', 'Use cases', 'How shops, restaurants, clinics, salons, gyms and coaching centres use AI agents, automation and websites.',
      hero('Use cases', '', 'Made for how your', 'business actually works', 'Shops, restaurants, clinics, salons, gyms and coaching centres. See the before and after for yours.'), body)
 
@@ -103,6 +151,9 @@ body += '<div class="tl">' + ''.join(
     f'<div class="tl-i rv"><div class="tl-n">{n}</div><div class="tl-c card"><div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between"><h3 class="h3">{t}</h3><span class="tag">{w}</span></div><p class="p">{d}</p>'
     f'<div class="cols"><div><div class="lbl">You</div>{chk(you)}</div><div><div class="lbl">We</div>{chk(we)}</div><div><div class="lbl">You get</div><p class="p" style="font-weight:600;color:#0B1B33">{g}</p></div></div></div></div>'
     for n, t, w, d, you, we, g in ST) + '</div></section>'
+body += stats('At a glance', 'Fast, and you always<br>know what is next.', [('15', ' min', 'first call on WhatsApp or phone'), ('24', ' h', 'until your free working demo'), ('5', ' days', 'or less to build most projects'), ('90', ' days', 'of free fixes after launch')])
+body += ('<section class="wrap sec"><div class="split" style="align-items:start">' + head2('What we need from you', 'A little of your time.<br>We handle the rest.', 'Most owners spend under two hours in total on a project. Here is everything we will ask for.')
+         + '<div class="pc card rv">' + chk(['A 15-minute call about what slows you down', 'Your prices, menu, services or product list, in any format', 'Your logo and a few photos, if you have them', 'Access to the page, WhatsApp or accounts we connect', 'Feedback on the demo, in plain words', 'A short training call at launch for you and your team']) + '</div></div></section>')
 body += ('<section class="bg-d sec"><div class="wrap">' + head2('Our promises', 'What you can count on.') + '<div class="g4">' + ''.join(
     f'<div class="pcd rv"><h3 class="h3">{a}</h3><p class="p">{b}</p></div>' for a, b in [
         ('Demo before payment', 'Nothing to pay until you have seen your system working.'), ('Fixed prices', 'One written quote. Anything extra is priced before we do it.'),
@@ -152,6 +203,20 @@ def row(n, p, unit, note, plus=False):
 body = ('<section class="wrap sec">' + head2('Packages', 'Pick the package<br>that fits.', 'Founding prices until 31 December, locked for 12 months from your first payment. Every package starts with a free working demo.')
         + '<div class="g4">' + ''.join(pk_card(*x) for x in PK) + '</div>' + grow
         + '<p class="p rv" id="region-note" style="margin-top:28px;font-size:15px">Prices in Bangladeshi taka. Outside Bangladesh? Prices show in your currency and are confirmed in writing after your free demo.</p></section>')
+Y, N = '<i class="y" role="img" aria-label="Included"></i>', '<i class="n" role="img" aria-label="Not included"></i>'
+MX = [('AI agent on WhatsApp, Messenger, Instagram or site', [Y, N, N, Y]),
+      ('Website on your own domain', [N, Y, Y, Y]),
+      ('Online booking or ordering', [N, N, Y, Y]),
+      ('Online store option', [N, N, N, Y]),
+      ('Automations included', ['<b>Leads to a sheet</b>', '<b>2</b>', '<b>3</b>', '<b>5</b>']),
+      ('Included after launch', ['<b>1 month AI plan</b>', '<b>1 month Care</b>', '<b>2 months Care</b>', '<b>3 months AI plan</b>']),
+      ('Priority support', [N, N, N, Y]),
+      ('Free demo first + 90 days of fixes', [Y, Y, Y, Y])]
+PCOLS = ['AI Agent', 'Website', 'Bookings', 'Everything']
+body += ('<section class="bg-d sec fx-dark"><div class="wrap">' + head2('Compare packages', 'Everything side by side.', 'Not sure which one fits? Tell us what slows you down and we will recommend one on the free call.')
+         + '<div class="cmp cmp-p"><div class="cmp-r cmp-h"><div></div>' + ''.join(f'<div{" class=\"me\"" if j == 3 else ""}>{c}</div>' for j, c in enumerate(PCOLS)) + '</div>'
+         + ''.join(f'<div class="cmp-r fx3" style="--i:{k}"><div class="cmp-l">{t}</div>' + ''.join(f'<div{" class=\"me\"" if j == 3 else ""} data-c="{PCOLS[j]}">{v}</div>' for j, v in enumerate(vals)) + '</div>' for k, (t, vals) in enumerate(MX))
+         + '<div class="cmp-r cmp-pr"><div class="cmp-l">Founding price</div>' + ''.join(f'<div{" class=\"me\"" if j == 3 else ""} data-c="{PCOLS[j]}"><b>{pr(x[1], x[2])}</b></div>' for j, x in enumerate(PK)) + '</div></div></div></section>')
 body += ('<section class="bg-w sec"><div class="wrap">' + head2('Individual services', 'Need just one thing?', 'One fixed price for each. Build-only items do not include the automations and alerts that come with a package.')
          + '<div class="plist"><div class="gh">One-time</div>' + ''.join(row(n, p, u, no, pl) for n, p, u, no, pl in SINGLE)
          + '<div class="gh">Monthly</div>' + ''.join(row(n, p, '/month', no) for n, p, no in MONTHLY) + '</div></div></section>')
@@ -166,6 +231,7 @@ body += ('<section class="wrap sec"><div class="split" style="align-items:start"
              ('What are the monthly fees for?', 'The AI plan keeps your AI agent running, covers its usage and improves it over time. Care covers updates, fixes and WhatsApp support after your first 90 days. Websites include 12 months of hosting.'),
              ('Which currency will I pay in?', 'Prices show in Bangladeshi taka in Bangladesh, Indian rupees in India and US dollars everywhere else. Your final price is confirmed in writing after your free demo.'),
              ('How can I pay?', 'bKash, bank transfer or cash in Bangladesh. Bank transfer or card abroad. Half to start, the rest at launch.'),
+             ('Is there a contract or lock-in?', 'No long contracts. One-time projects end at launch, and monthly plans can be cancelled at the end of any month.'),
              ('What happens after 31 December?', 'Founding rates end and standard rates apply to new clients. If you start before then, your founding price stays locked for 12 months.')]) + '</div></section>')
 body += band()
 body += r"""<script>(function(){var n="";try{n=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
@@ -192,8 +258,17 @@ body = ('<section class="wrap sec"><div class="split" style="align-items:start">
         '<p class="p" style="font-size:18px">We are new, and we say so. That is why every project starts with a free demo instead of a promise.</p></div></div></section>')
 body += ('<section class="bg-w sec"><div class="wrap">' + head2('The team', 'The people you will<br>actually talk to.', 'No account managers in between. You talk directly to the people building your project.')
          + '<div class="team">' + ''.join(f'<div class="pc card rv"><div class="av">{i}</div><h3 class="h3" style="margin-top:20px">{n}</h3><div style="font-size:14px;font-weight:600;color:#7C879C;margin-top:4px">{t}</div><p class="p" style="font-size:15px">{d}</p></div>' for i, n, t, d in TEAM) + '</div></div></section>')
+body += stats('ScaleItUp today', 'Small team.<br>Real output.', [('6', '', 'people, all reachable on WhatsApp'), ('25', '+', 'working demos built for local businesses'), ('5', '', 'industries we already know well'), ('24', ' h', 'from first call to your free demo')])
 body += ('<section class="wrap sec">' + head2('How we work', 'What we believe.') + '<div class="g4">' + ''.join(f'<div class="pc card rv"><h3 class="h3">{a}</h3><p class="p">{b}</p></div>' for a, b in [
     ('Show, don’t promise', 'A working demo beats any sales pitch.'), ('Honest advice', 'If a free tool can do it, we tell you.'), ('Fast, not rushed', 'Live in days, tested with real messages first.'), ('Yours to keep', 'Every account, file and login is handed to you.')]) + '</div></section>')
+body += ('<section class="bg-w sec"><div class="wrap"><div class="split" style="align-items:start">' + head2('Straight talk', 'What we are not.', 'Being clear about this saves everyone time.')
+         + '<div class="g2">' + ''.join(f'<div class="pc card rv"><h3 class="h3">{a}</h3><p class="p" style="font-size:15px">{b}</p></div>' for a, b in [
+             ('Not a big agency', 'No account managers, no layers. You talk to the people who build your system.'),
+             ('Not hourly billing', 'Every project has one fixed price, agreed in writing before we start.'),
+             ('Not long contracts', 'Monthly plans can be cancelled at the end of any month.'),
+             ('Not overpromising', 'We don’t promise sales figures. We promise systems that work as agreed.')]) + '</div></div></div></section>')
+body += ('<section class="wrap sec"><div class="split" style="align-items:start">' + head2('Where we are', 'Narayanganj based.<br>Working everywhere.', 'We meet clients in person in Narayanganj and Dhaka, and work remotely with businesses in other cities and countries over WhatsApp, email and video calls.')
+         + '<div class="pc card rv"><div class="lbl">Studio</div><p class="p" style="font-size:18px;margin-top:8px;color:#0B1B33;font-weight:600">Narayanganj, Bangladesh</p><div class="lbl" style="margin-top:22px">Reach us</div><p class="p" style="margin-top:8px">WhatsApp or call +880 1863-615267<br>contact@scaleitupbd.com</p><div class="lbl" style="margin-top:22px">Languages</div><p class="p" style="margin-top:8px">Bangla and English</p></div></div></section>')
 body += band('Let’s build something that saves you hours.', 'Tell us about your business. Your free demo is ready within 24 hours.')
 page('about/', 'About', 'ScaleItUp is a young studio in Narayanganj, Bangladesh, building AI agents, automation and websites for growing businesses.',
      hero('About', '', 'We build what your', 'business runs on', 'A young studio from Narayanganj, Bangladesh, working with growing businesses at home and abroad.'), body)
@@ -214,6 +289,11 @@ CATS = [
  ('Ownership & data', [('Who owns the final work?', 'You do. All accounts, files and logins are handed over to you at the end of the project.'),
               ('Is my customer data safe?', f'We only use your data to build and run your system, never share or sell it, and you can ask us to delete it at any time. <a href="{L("privacy/")}" style="color:#0B1B33;font-weight:600">Read our privacy policy →</a>'),
               ('Does the AI agent speak Bangla?', 'Yes. It replies in Bangla or English, depending on how the customer writes.')]),
+ ('AI agents & tech', [('What if the AI agent doesn’t know an answer?', 'It only answers from the information you give it. When it isn’t sure, or a customer asks for a person, it hands the chat to you.'),
+              ('Which platforms can it work on?', 'WhatsApp, Facebook Messenger, Instagram and your website.'),
+              ('Do my customers need to download an app?', 'No. Everything works in the apps they already use, or in a website that opens on any phone.'),
+              ('Can I change my prices or content myself?', 'Yes. We show you how at launch. Or send the change on WhatsApp and we make it for you.'),
+              ('Do I need my own domain?', 'If you don’t have one, we help you register it in your name. We tell you the yearly domain fee before you commit.')]),
 ]
 body = '<section class="wrap sec"><div class="split" style="align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,2fr)">' + head2('FAQ', 'Questions,<br>answered plainly.', f'Something else on your mind? <a href="{WA}" target="_blank" rel="noopener" style="color:#0B1B33;font-weight:600">Message us on WhatsApp</a>. We usually reply within an hour.') + '<div>'
 body += ''.join(f'<div class="faq-cat rv"><div class="eyb">{c}</div>{faq_items(items)}</div>' for c, items in CATS) + '</div></div></section>' + band()
@@ -228,6 +308,10 @@ body = contact + ('<section class="wrap sec">' + head2('What happens next', 'Thr
         ('01', 'We reply within an hour', 'On WhatsApp, during the day. Messages at night are answered first thing in the morning.'),
         ('02', 'A 15-minute call', 'We ask about your business and what slows you down.'),
         ('03', 'Your demo in 24 hours', 'A short video of a working demo, built for you. Free, no obligation.')]) + '</div></section>')
+body += ('<section class="bg-w sec"><div class="wrap"><div class="split" style="align-items:start">' + head2('Before you write', 'Quick answers.', f'Anything else? <a href="{L("faq/")}" style="color:#0B1B33;font-weight:600">See all questions →</a>')
+         + '<div class="faq-cat rv">' + faq_items([('Is the demo really free?', 'Yes. No payment and no obligation. You only pay if you decide to go ahead.'),
+             ('What should I send you?', 'Your page or website link and one sentence on what slows you down. That is enough to start.'),
+             ('Can we meet in person?', 'Yes, in Narayanganj or Dhaka. Everywhere else we use WhatsApp and video calls.')]) + '</div></div></div></section>')
 page('contact/', 'Get a free demo', 'Request a free working demo for your business. Reply within an hour on WhatsApp: +880 1863-615267.',
      hero('Contact', '', 'Contact', '', '', ctas=False, sm=True), body)
 
@@ -250,3 +334,10 @@ TERMS = f'''<section class="wrap sec"><div class="prose rv"><p>Last updated: 13 
 page('terms/', 'Terms', 'The simple terms every ScaleItUp project follows.', hero('Terms', '', 'Terms of service', '', 'Simple, fair terms for every project.', ctas=False), TERMS)
 page('404/', 'Page not found', 'This page does not exist.', hero('404', '', 'This page took', 'a day off', 'The page you were looking for doesn’t exist. Try one of these instead.', ctas=False),
      '<section class="wrap sec"><div class="links rv">' + ''.join(f'<a href="{L(p)}">{t}</a>' for p, t in [('', 'Home')] + NAV_ITEMS + [('contact/', 'Get a free demo')]) + '</div></section>')
+
+# ---------------- HOME additions ----------------
+h = open(HOME, encoding='utf-8').read()
+h = re.sub(r'<!--FX1-->.*?<!--/FX1-->', '', h, flags=re.S); h = re.sub(r'<!--FX2-->.*?<!--/FX2-->', '', h, flags=re.S)
+h = h.replace('<section id="process"', '<!--FX1-->' + stats('By the numbers', 'Small studio.<br>Real output.', [('25', '+', 'working demos built for named local businesses'), ('24', ' h', 'from first message to your free demo'), ('5', ' days', 'or less to launch most projects'), ('90', ' days', 'of free fixes after every launch')]) + '<!--/FX1--><section id="process"', 1)
+h = h.replace('<section id="founding"', '<!--FX2-->' + compare() + '<!--/FX2--><section id="founding"', 1)
+open(HOME, 'w', encoding='utf-8').write(h)
