@@ -1,0 +1,36 @@
+# Render Blueprint (free plan). Render reads this when you choose "New > Blueprint" on this repo.
+services:
+  - type: web
+    name: scaleitup-whatsapp
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: whatsapp-agent
+    buildCommand: "true"
+    startCommand: node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: META_APP_ID
+        sync: false
+      - key: APP_SECRET
+        sync: false
+      - key: META_CONFIG_ID
+        sync: false
+      - key: WHATSAPP_TOKEN
+        sync: false
+      - key: PHONE_NUMBER_ID
+        sync: false
+      - key: VERIFY_TOKEN
+        generateValue: true
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: SHEET_URL
+        value: https://script.google.com/macros/s/AKfycbzuTZaoSjbo03VswtwY1szzM-mJtEmBjsFf8WLVXwMvRrYcFxoSZM6ZFSEDz8t51A0i/exec
+      - key: ADMIN_NUMBERS
+        sync: false
+      - key: BOT_ENABLED
+        value: "true"
+      - key: GRAPH_VERSION
+        value: v27.0
