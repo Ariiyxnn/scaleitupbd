@@ -1,5 +1,5 @@
 // Talking to the outside world: WhatsApp Cloud API and the existing ScaleItUp leads Google Sheet.
-const GRAPH = () => `https://graph.facebook.com/${process.env.GRAPH_VERSION || 'v27.0'}`;
+const GRAPH = () => `https://graph.facebook.com/${process.env.GRAPH_VERSION || 'v25.0'}`;
 const TOKEN = () => process.env.WHATSAPP_TOKEN;
 const PHONE_ID = () => process.env.PHONE_NUMBER_ID;
 
