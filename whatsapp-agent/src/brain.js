@@ -30,6 +30,9 @@ export function createBrain(deps) {
     c.history.push({ role: 'user', text });
     trim(c);
     if (process.env.BOT_ENABLED === 'false') return { skipped: 'bot disabled' };
+    // Test mode: while ONLY_NUMBERS is set, the assistant answers only those numbers.
+    const only = (process.env.ONLY_NUMBERS || '').split(',').map(n => n.replace(/\D/g, '')).filter(Boolean);
+    if (only.length && !only.includes(String(from).replace(/\D/g, ''))) return { skipped: 'test mode' };
     if (paused(c)) return { skipped: 'paused (human handling)' };
     c.pending.push(messageId);
     clearTimeout(c.timer);
