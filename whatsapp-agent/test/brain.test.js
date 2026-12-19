@@ -83,3 +83,14 @@ test('system prompt carries the knowledge and the no-price rule', () => {
   assert.match(p, /Do NOT quote any taka/);
   assert.match(p, /\+880 1863-615267/);
 });
+
+test('test mode: ONLY_NUMBERS limits who gets replies', async () => {
+  process.env.ONLY_NUMBERS = '8801601227435';
+  try {
+    const { brain, sent } = setup([ans({ reply: 'Hi!' })]);
+    const r = await brain.incoming({ from: '8801711111111', text: 'hi', messageId: 'tm1' });
+    assert.equal(r.skipped, 'test mode');
+    await brain.incoming({ from: '+880 1601-227435', text: 'hi', messageId: 'tm2' });
+    assert.equal(sent.length, 1);
+  } finally { delete process.env.ONLY_NUMBERS; }
+});

@@ -18,7 +18,7 @@ Cost: ৳0 to run at our volume. Gemini free tier, Render free plan, and WhatsAp
 | AI down or out of quota | Safe "team will reply shortly" message + `HUMAN NEEDED` row. |
 
 Control from your personal WhatsApp (number listed in `ADMIN_NUMBERS`), by messaging the business number:
-`bot off 8801XXXXXXXXX`, `bot on 8801XXXXXXXXX`, `bot status`. To switch the whole assistant off, set `BOT_ENABLED=false` in Render.
+`bot off 8801XXXXXXXXX`, `bot on 8801XXXXXXXXX`, `bot status`. To switch the whole assistant off, set `BOT_ENABLED=false` in Render. Test mode: set `ONLY_NUMBERS` to a few numbers and only they get replies; empty it to go live.
 
 To change what it says, edit `src/knowledge.md` and push. Render redeploys by itself.
 
