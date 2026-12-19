@@ -1,0 +1,13 @@
+{
+  "name": "scaleitup-whatsapp-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ScaleItUp WhatsApp assistant: answers, qualifies leads, books free demos, hands off to a human.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "chat": "node test/chat.js"
+  }
+}
