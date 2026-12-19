@@ -96,7 +96,7 @@ const server = http.createServer(async (req, res) => {
       if (!isAdmin(url)) return send(res, 403, 'forbidden');
       const html = readFileSync(join(here, '..', 'public', 'connect.html'), 'utf8')
         .replaceAll('{{APP_ID}}', env.META_APP_ID || '').replaceAll('{{CONFIG_ID}}', env.META_CONFIG_ID || '')
-        .replaceAll('{{KEY}}', env.ADMIN_KEY).replaceAll('{{GRAPH_VERSION}}', env.GRAPH_VERSION || 'v27.0');
+        .replaceAll('{{KEY}}', env.ADMIN_KEY).replaceAll('{{GRAPH_VERSION}}', env.GRAPH_VERSION || 'v25.0');
       return send(res, 200, html, 'text/html; charset=utf-8');
     }
     if (req.method === 'POST' && url.pathname === '/connect/complete') {
@@ -104,7 +104,7 @@ const server = http.createServer(async (req, res) => {
       const chunks = []; for await (const c of req) chunks.push(c);
       const { code, waba_id, phone_number_id } = JSON.parse(Buffer.concat(chunks).toString('utf8') || '{}');
       const steps = [];
-      const v = env.GRAPH_VERSION || 'v27.0';
+      const v = env.GRAPH_VERSION || 'v25.0';
       const tok = await fetch(`https://graph.facebook.com/${v}/oauth/access_token?client_id=${env.META_APP_ID}&client_secret=${env.APP_SECRET}&code=${encodeURIComponent(code)}`).then(r => r.json());
       if (!tok.access_token) return send(res, 400, JSON.stringify({ error: tok.error?.message || 'token exchange failed' }), 'application/json');
       steps.push('token ok');
