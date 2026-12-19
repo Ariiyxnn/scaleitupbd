@@ -49,7 +49,7 @@ Lines starting with "TODO" are things the owner has not confirmed yet; the assis
 
 ## Business details
 - Location: Narayanganj, Bangladesh (no walk-in office address shared publicly).
-- TODO(owner): working hours for human replies (for example 10 AM to 10 PM, Saturday to Thursday).
+- Hours: open 24/7. The team replies to messages at any time of day.
 - Typical human reply time: usually within an hour during working hours.
 - Languages: Bangla, Banglish, English, Hindi.
 
