@@ -76,21 +76,24 @@ const API = 'https://generativelanguage.googleapis.com/v1beta';
 let modelList = null; // ordered list of models to try
 
 // Picks free-tier-friendly models automatically unless GEMINI_MODEL is set (comma-separated list allowed).
-async function models(key) {
+// Tested 2026-12-19 on a new free key: flash-lite models answer in ~2 s; full flash models took 30 s+ or 404'd,
+// so lite comes first and every call has a timeout.
+export async function models(key) {
   if (modelList) return modelList;
   if (process.env.GEMINI_MODEL) return (modelList = process.env.GEMINI_MODEL.split(',').map(s => s.trim()).filter(Boolean));
   try {
-    const r = await fetch(`${API}/models?pageSize=200&key=${key}`);
+    const r = await fetch(`${API}/models?pageSize=200`, { headers: { 'x-goog-api-key': key }, signal: AbortSignal.timeout(10000) });
     const j = await r.json();
     const names = (j.models || [])
       .filter(m => (m.supportedGenerationMethods || []).includes('generateContent'))
       .map(m => m.name.replace('models/', ''))
       .filter(n => /^gemini-[\d.]+-flash(-lite)?$/.test(n)); // stable flash models only, no previews
     const ver = n => parseFloat(n.split('-')[1]);
-    names.sort((a, b) => ver(b) - ver(a) || (a.includes('lite') ? 1 : -1)); // newest first, flash before lite
+    const lite = (n) => n.endsWith('-lite');
+    names.sort((a, b) => (lite(b) - lite(a)) || ver(b) - ver(a)); // lite first, newest first
     if (names.length) return (modelList = names.slice(0, 4));
   } catch { /* fall through */ }
-  return (modelList = ['gemini-2.5-flash', 'gemini-2.5-flash-lite']);
+  return (modelList = ['gemini-3.5-flash-lite', 'gemini-3.1-flash-lite']);
 }
 
 // history: [{ role: 'user' | 'model', text }]
@@ -104,8 +107,9 @@ export async function think(history, { key = process.env.GEMINI_API_KEY, now = n
   let lastErr;
   for (const model of await models(key)) {
     try {
-      const r = await fetch(`${API}/models/${model}:generateContent?key=${key}`, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+      const r = await fetch(`${API}/models/${model}:generateContent`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key }, body: JSON.stringify(body),
+        signal: AbortSignal.timeout(Number(process.env.AI_TIMEOUT_MS || 20000))
       });
       if (r.status === 429 || r.status === 404 || r.status >= 500) { lastErr = new Error(`${model}: HTTP ${r.status}`); continue; }
       const j = await r.json();

@@ -52,9 +52,11 @@ export async function logToSheet(row) {
 // Voice notes are common in Bangladesh: turn them into text with Gemini before the agent reads them.
 export async function transcribe({ mime, data }) {
   const key = process.env.GEMINI_API_KEY;
-  const model = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').split(',')[0].trim();
-  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${key}`, {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
+  const { models } = await import('./agent.js');
+  const model = (await models(key))[0];
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+    method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': key },
+    signal: AbortSignal.timeout(30000),
     body: JSON.stringify({
       contents: [{ role: 'user', parts: [
         { text: 'Transcribe this WhatsApp voice note exactly, in the language spoken (Bangla in Bangla script). Output only the transcript.' },
