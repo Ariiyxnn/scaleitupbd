@@ -2619,10 +2619,10 @@ if(typeof module!=='undefined')module.exports={seedData};
 <script>
 /* SUMAC website: menu, live tables, ordering, booking, tracking. Built by ScaleItUp. */
 'use strict';
-const QT=(()=>{const p=new URLSearchParams(location.search);const t=p.get('table');if(t){const v={id:t,k:p.get('k')||''};try{sessionStorage.setItem('sumac_t',JSON.stringify(v))}catch(e){}return v}try{return JSON.parse(sessionStorage.getItem('sumac_t'))}catch(e){return null}})();
+const QT=(()=>{const p=new URLSearchParams(location.search);const t=p.get('table');if(t){const v={id:t,k:p.get('k')||''};try{sessionStorage.setItem('sumac_t',JSON.stringify(v))}catch(e){}return v}return null})();
 let qTable=QT;
 let cart=LS.get('cart',[]),co=LS.get('co',{mode:'pickup',zone:0,pay:'cod'}),mine=LS.get('mine',{orders:[],books:[],wait:null}),pubErr=false,trackData={},sitePart={cat:-1,q:''},book={g:2,d:0,t:null};
-if(qTable)co.mode='dinein';
+if(qTable)co.mode='dinein';else if(co.mode==='dinein')co.mode='pickup';
 const saveCart=()=>LS.set('cart',cart);
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5zM12 2.100l9.900 9.900-9.900 9.900L2.100 12z"/></svg>';
 const LOGO='<span class="logo">Sümac<svg viewBox="0 0 20 26" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e2371d"/><stop offset="1" stop-color="#ffb547"/></linearGradient></defs><path fill="url(#lg)" d="M10 0c1 5 7 8 7 15a7 7 0 0 1-14 0c0-3 2-5 3-6 0 2 1 4 3 4-1-5 0-9 1-13z"/></svg></span>';
